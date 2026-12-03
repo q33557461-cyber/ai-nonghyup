@@ -307,7 +307,8 @@ body.hasbar{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 .box li{margin:5px 0}
 .box b{color:var(--ink)}
 
-footer{padding:24px 0 32px;font-size:13px;color:var(--ink3)}
+footer{padding:24px 0 32px;font-size:13px;color:var(--ink3);line-height:1.8}
+footer a{color:var(--green);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 
 @media (max-width:860px){
   .two{grid-template-columns:minmax(0,1fr);gap:0}
@@ -370,7 +371,7 @@ footer{padding:24px 0 32px;font-size:13px;color:var(--ink3)}
   </nav>
 </div></header>
 <main id="app" tabindex="-1"></main>
-<footer><div class="wrap">AI첫걸음은 김상무가 농협 직원을 위해 만든 개인 교육용 도구입니다. 농협의 공식 서비스가 아닙니다. · v11 (2026-11-17)</div></footer>
+<footer><div class="wrap">AI첫걸음은 김상무가 농협 직원을 위해 만든 개인 교육용 도구입니다. 농협의 공식 서비스가 아닙니다. · v12 (2026-12-03)<br>사용법 영상과 새 소식: <a href="https://www.youtube.com/@nh-ai-note" target="_blank" rel="noopener">유튜브 「김상무의 농협 AI 실무노트」</a></div></footer>
 <div class="gpop" id="gpop" aria-hidden="true"><span class="mascot"></span><p class="bubble" id="gpopt"></p></div>
 <div class="mbar" id="mbar" hidden><button class="btn line" id="mView" type="button">질문 보기</button><button class="copy" id="mCopy" type="button">질문 복사</button></div>
 <script id="core">
@@ -681,6 +682,15 @@ async function copyText(t){
     const ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();
     let ok=false;try{ok=document.execCommand("copy")}catch(_){}ta.remove();return ok}
 }
+/* v12: 사용 횟수 세기 — 날짜별 숫자만 올림(open 열림, copy 복사, real 연습용이 아닌 복사).
+   적은 글·기기 정보는 보내지 않음. 공개 첫 화면 주소에서만 세고, 시험 경로(/v05/)와 자동 시험 브라우저는 뺌. 실패해도 앱은 그대로 동작 */
+function tally(kind){
+  try{
+    if(!/\.github\.io$/.test(location.hostname)||/\/v05\//.test(location.pathname)||navigator.webdriver)return;
+    const d=new Date(Date.now()+9*36e5).toISOString().slice(0,10).replace(/-/g,"");
+    fetch("https://abacus.jasoncameron.dev/hit/ai-nonghyup/"+kind+"-"+d,{mode:"cors",credentials:"omit",referrerPolicy:"no-referrer",keepalive:true}).catch(()=>{});
+  }catch(_){}
+}
 /* 이 기기에만 기억: 우리 조합 부서 이름·최근 업무 3개. 질문·상황 글은 저장하지 않음 */
 const MEMKEY="kimsangmu-ai-nh-v05";
 const mem={get(){try{const o=JSON.parse(localStorage.getItem(MEMKEY)||"{}");return o&&typeof o==="object"?o:{}}catch(e){return {}}},
@@ -972,7 +982,7 @@ function viewAsk(idq){
   const doCopy=async()=>{const b=blank();if(b){ok.classList.add("stale");ok.textContent=b[1];ok.dataset.blank="1";$(b[0]).focus();say(guideMsg(),true);return "blank"}
     const txt=pr.dataset.t;const good=await copyText(txt);if(good)copied=txt;ok.classList.remove("stale");
     ok.textContent=!good?"복사가 안 됐어요. 질문을 길게 눌러 직접 복사해 주세요.":practice()?"복사했어요. 예시 그대로라 연습용 질문이에요. 실제로 쓰실 땐 상황을 내 일로 바꿔 주세요.":"복사했어요. 이제 AI 대화창에 붙여 넣으세요.";
-    if(good){const cp=$("#cp");cp.classList.add("copied");cp.innerHTML=ICON.check+"복사했어요";clearTimeout(cp._t);cp._t=setTimeout(()=>{cp.classList.remove("copied");draw()},1800)}
+    if(good){tally("copy");if(!practice())tally("real");const cp=$("#cp");cp.classList.add("copied");cp.innerHTML=ICON.check+"복사했어요";clearTimeout(cp._t);cp._t=setTimeout(()=>{cp.classList.remove("copied");draw()},1800)}
     say(good?guideMsg():"복사가 안 됐어요 😥 질문을 <b>길게 눌러</b> 직접 복사해 주세요.",true);
     if(good){yay($(".guide .mascot"));yay($(".gpop.show .mascot"));const mb=$("#mCopy");burst(mb&&!$("#mbar").hidden&&mb.getBoundingClientRect().width?mb:$("#cp"))}
     return good};
@@ -1015,6 +1025,7 @@ function viewAbout(){
      <li>실제 고객·조합원 이름, 전화번호, 계좌, 내부 숫자, 업무 파일은 넣지 마세요.</li>
      <li>완성된 질문에서 전화·주민등록·계좌번호, 이메일, 주소로 보이는 것은 [지움]으로 바꾸고, 가린 곳과 한 번 더 볼 곳(이름처럼 보이는 말 등)을 질문 만들기 화면에 보여 드립니다. 모든 형태를 찾지는 못하고 <b>사람 이름은 다 찾지 못합니다.</b></li>
      <li>이 앱은 AI에 직접 보내지 않습니다. 질문·상황 글은 저장하지 않고, 우리 조합 부서 이름과 최근 업무 3개만 이 기기에 기억합니다.</li>
+     <li>앱이 열린 횟수와 질문이 복사된 횟수만 숫자로 셉니다. 적은 글은 어디에도 보내지 않습니다.</li>
      <li>AI 답은 사람이 확인한 뒤에 쓰세요.</li></ul></div>
    <div class="box"><h3>${emo("📢")}알려 드릴 것</h3><ul>
      <li>소속 조합에서 쓰도록 허용한 AI를 쓰세요.</li>
@@ -1026,4 +1037,6 @@ function viewAbout(){
 
 window.__AI={DEPTS,TASKS,OUTS,AUDS,makePrompt,askPrompt,scrub,findAll,follows,doubts,isDate,SRC,INNER};
 route();
+/* v12: 한 번 연 것을 한 번으로 셈(같은 탭에서 새로 고쳐도 다시 세지 않음) */
+try{if(!sessionStorage.getItem("ainh-open")){sessionStorage.setItem("ainh-open","1");tally("open")}}catch(_){tally("open")}
 </script>
