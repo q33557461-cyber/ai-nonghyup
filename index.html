@@ -632,7 +632,8 @@ const FOLLOW_OUT={
 const follows=out=>[...(FOLLOW_OUT[out]||[]),...FOLLOW_BASE];
 
 /* AI 바로가기 (이 앱은 AI에 직접 보내지 않음) */
-const AIS=[["챗지피티","https://chatgpt.com/"],["제미나이","https://gemini.google.com/app"],["클로드","https://claude.ai/new"]];
+/* v14: 세 번째 값은 질문을 입력칸에 넣어 여는 주소(?q=). 제미나이는 주소로 질문을 받지 않아 복사 후 붙여넣기 */
+const AIS=[["챗지피티","https://chatgpt.com/","https://chatgpt.com/?q="],["제미나이","https://gemini.google.com/app",""],["클로드","https://claude.ai/new","https://claude.ai/new?q="]];
 
 /* ===== 화면 ===== */
 const $=s=>document.querySelector(s);
@@ -677,10 +678,12 @@ function say(msg,pop){
   lastSay=msg;
 }
 
+/* v14: 바로 복사(새 창이 열리기 전, 누른 그 순간에 끝내야 할 때). 아이폰은 setSelectionRange가 있어야 골라짐 */
+function copyNow(t){
+  const ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.top="0";ta.style.opacity="0";document.body.appendChild(ta);
+  let ok=false;try{ta.select();ta.setSelectionRange(0,t.length);ok=document.execCommand("copy")}catch(_){}ta.remove();return ok}
 async function copyText(t){
-  try{await navigator.clipboard.writeText(t);return true}catch(e){
-    const ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();
-    let ok=false;try{ok=document.execCommand("copy")}catch(_){}ta.remove();return ok}
+  try{await navigator.clipboard.writeText(t);return true}catch(e){return copyNow(t)}
 }
 /* v12: 사용 횟수 세기 — 날짜별 숫자만 올림(open 열림, copy 복사, real 연습용이 아닌 복사).
    적은 글·기기 정보는 보내지 않음. 공개 첫 화면 주소에서만 세고, 시험 경로(/v05/)와 자동 시험 브라우저는 뺌. 실패해도 앱은 그대로 동작 */
@@ -894,9 +897,9 @@ function viewAsk(idq){
         <pre class="prompt" id="pr" aria-live="polite"></pre>
         <div class="cardfoot"><button class="copy" id="cp" type="button">${ICON.copy}질문 복사</button><span class="done" id="ok" role="status"></span></div>
       </div>
-      <div class="next"><h3><span class="num">${ICON.go}</span>복사한 다음, 쓰는 AI를 열고 붙여 넣기${emo("📲")}</h3>
-        <div class="ais">${AIS.map(([nm,u])=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${nm}${ICON.out}</a>`).join("")}</div>
-        <p class="hint">소속 조합에서 쓰도록 허용한 AI를 쓰세요. 휴대폰은 입력칸을 길게 눌러 [붙여넣기].</p></div>
+      <div class="next"><h3><span class="num">${ICON.go}</span>쓰는 AI를 누르면 질문이 들어간 채로 열려요${emo("📲")}</h3>
+        <div class="ais">${AIS.map(([nm,u],i)=>`<a href="${u}" data-ai="${i}" target="_blank" rel="noopener noreferrer">${nm}${ICON.out}</a>`).join("")}</div>
+        <p class="hint"><b>챗지피티·클로드</b>는 대화창에 질문이 들어가 있어요. 확인하고 보내기만 누르세요. <b>제미나이</b>는 질문을 복사해 두니, 입력칸을 길게 눌러 [붙여넣기] 하세요. 소속 조합에서 쓰도록 허용한 AI를 쓰세요.</p></div>
       <div class="next"><h3>답을 받은 뒤에는 AI와 대화를 이어 가세요${emo("💬")}</h3>
         <p class="flow" style="margin:0 0 10px"><b>처음 시작만 앱의 도움을 받으세요.</b> 그다음은 AI 안에서 "더 짧게 해 줘"처럼 편하게 말하며 이어 가시면 됩니다. 말이 막힐 때만 아래 문장을 눌러 복사하세요.</p>
         <ul class="follows" id="fl"></ul>
@@ -913,7 +916,7 @@ function viewAsk(idq){
     if(custom&&practice()&&!(copied&&copied===pr.dataset.t))return "예시를 넣었어요. 질문이 어떻게 나오는지 보시고, <b>내 일로 바꿔</b> 보세요 ✏️";
     if(!st.sit.trim())return "상황을 <b>한 줄만</b> 적어 주세요 🙂 누구에게 무엇을 할지면 돼요.";
     if(found&&found.length)return "번호처럼 보이는 건 제가 <b>[지움]</b>으로 가렸어요 🙈 가린 곳을 확인하고, 이름은 직접 빼 주세요.";
-    if(copied&&copied===pr.dataset.t)return practice()?"연습용 질문을 복사했어요 🙂 실제로 쓰실 땐 <b>상황을 내 일로</b> 바꿔 주세요.":"복사 완료! 🎉 이제 <b>AI 앱을 열고 붙여 넣으세요.</b> 그다음은 AI와 대화하시면 돼요.";
+    if(copied&&copied===pr.dataset.t)return practice()?"연습용 질문을 복사했어요 🙂 실제로 쓰실 땐 <b>상황을 내 일로</b> 바꿔 주세요.":"복사 완료! 🎉 아래 <b>[챗지피티]·[클로드]</b>를 누르면 질문이 들어간 채로 열려요. 그다음은 AI와 대화하시면 돼요.";
     if(t&&st.sit===t.s)return needSrc?`예시 상황을 <b>내 일로 바꾸고</b>, ${t.id==="c1"?"회의 메모를":"공개해도 되는 원문이 있으면"} 붙여 주세요 📄`:"지금 적힌 건 예시예요. <b>상황만 내 일로 바꿔</b> 보세요 ✏️";
     return "좋아요! 👍 이제 <b>[질문 복사]</b>를 눌러 주세요.";
   };
@@ -939,6 +942,8 @@ function viewAsk(idq){
       +(r.kept.length?`<div style="margin-top:8px"><b>되살린 것</b> — 실제 번호라면 다시 가려 주세요.<ul>${r.kept.map(k=>`<li>${esc(k.orig)} ${ub(k.orig,"다시 가리기","remask")}</li>`).join("")}</ul></div>`:"")
       +(r.doubt.length?`<div style="margin-top:8px"><b>한 번 더 볼 곳</b> — 가리지 않았어요. 실제 이름·번호면 지워 주세요.<ul>${r.doubt.map(d=>`<li>${esc(d.k)}: ${esc(d.v)}</li>`).join("")}</ul></div>`:"")
       +(w.hidden?"":`<div style="margin-top:6px">사람 이름은 다 찾지 못해요. 복사하기 전에 질문을 한 번 훑어 주세요.</div>`);
+    /* v14: AI 버튼 주소에 지금 질문을 실어 둠(비어 있으면 첫 화면 주소) */
+    document.querySelectorAll(".ais a[data-ai]").forEach(a=>{const ai=AIS[+a.dataset.ai];a.href=ai[2]&&!blank()?ai[2]+encodeURIComponent(r.text):ai[1]});
     $("#nhw").hidden=!NH_OUTS.includes(st.out);
     $("#sumOut").innerHTML=`<small>받을 것</small>${esc(OUTS[st.out].n)}${NH_OUTS.includes(st.out)&&st.nh?" · 농협 기호":""}`;
     $("#sumAud").innerHTML=`<small>읽는 사람</small>${esc(AUDS[st.aud].n)}`;
@@ -987,6 +992,13 @@ function viewAsk(idq){
     if(good){yay($(".guide .mascot"));yay($(".gpop.show .mascot"));const mb=$("#mCopy");burst(mb&&!$("#mbar").hidden&&mb.getBoundingClientRect().width?mb:$("#cp"))}
     return good};
   $("#cp").addEventListener("click",doCopy);
+  /* v14: AI 버튼 — 챗지피티·클로드는 질문을 입력칸에 넣어 열고, 셋 다 질문을 복사해 둠(제미나이·자동 넣기 실패 대비) */
+  $(".ais").addEventListener("click",e=>{const a=e.target.closest("a[data-ai]");if(!a)return;
+    const b=blank();if(b){e.preventDefault();ok.classList.add("stale");ok.textContent=b[1];ok.dataset.blank="1";$(b[0]).focus();say(guideMsg(),true);return}
+    const ai=AIS[+a.dataset.ai],txt=pr.dataset.t;if(ai[2])a.href=ai[2]+encodeURIComponent(txt);
+    if(copied!==txt){tally("copy");if(!practice())tally("real")}
+    if(copyNow(txt))copied=txt;else copyText(txt).then(good=>{if(good)copied=txt});
+    say(ai[2]?`${ai[0]} 대화창에 질문을 넣어 열었어요 🎉 확인하고 <b>보내기</b>만 누르세요.`:`질문을 복사해 뒀어요. ${ai[0]} 입력칸을 <b>길게 눌러 [붙여넣기]</b> 하세요 📋`,true)});
   mobileBar(doCopy,draw);
   drawFollows();syncSit();draw();ready=true;
 }
@@ -1024,7 +1036,7 @@ function viewAbout(){
    <div class="box"><h3>${emo("🔒")}안전하게 쓰기</h3><ul>
      <li>실제 고객·조합원 이름, 전화번호, 계좌, 내부 숫자, 업무 파일은 넣지 마세요.</li>
      <li>완성된 질문에서 전화·주민등록·계좌번호, 이메일, 주소로 보이는 것은 [지움]으로 바꾸고, 가린 곳과 한 번 더 볼 곳(이름처럼 보이는 말 등)을 질문 만들기 화면에 보여 드립니다. 모든 형태를 찾지는 못하고 <b>사람 이름은 다 찾지 못합니다.</b></li>
-     <li>이 앱은 AI에 직접 보내지 않습니다. 질문·상황 글은 저장하지 않고, 우리 조합 부서 이름과 최근 업무 3개만 이 기기에 기억합니다.</li>
+     <li>이 앱은 AI에 직접 보내지 않습니다. [챗지피티]·[클로드]를 누르면 그 AI 대화창에 질문을 넣어 열 뿐이고, 보내기는 직접 누릅니다(챗지피티에 로그인하지 않은 상태면 바로 보내질 수 있어요). 질문·상황 글은 저장하지 않고, 우리 조합 부서 이름과 최근 업무 3개만 이 기기에 기억합니다.</li>
      <li>앱이 열린 횟수와 질문이 복사된 횟수만 숫자로 셉니다. 적은 글은 어디에도 보내지 않습니다.</li>
      <li>AI 답은 사람이 확인한 뒤에 쓰세요.</li></ul></div>
    <div class="box"><h3>${emo("📢")}알려 드릴 것</h3><ul>
