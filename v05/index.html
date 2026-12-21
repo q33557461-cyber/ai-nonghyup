@@ -3,8 +3,18 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AI첫걸음 — 농협 직원 전용 AI 질문 센터</title>
-<meta name="description" content="AI첫걸음 — 농협 직원 전용 AI 질문 센터. 부서와 업무를 고르면 AI 대화창에 바로 붙여 넣을 질문이 만들어집니다.">
+<title>AI첫걸음 — 농협 직원 전용 AI 질문 도우미</title>
+<meta name="description" content="AI첫걸음 — 농협 직원 전용 AI 질문 도우미. 부서와 업무를 고르면 AI 대화창에 바로 붙여 넣을 질문이 만들어집니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI첫걸음">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://q33557461-cyber.github.io/ai-nonghyup/">
+<meta property="og:title" content="AI첫걸음 — 농협 직원 전용 AI 질문 도우미">
+<meta property="og:description" content="부서와 업무를 고르면 AI 대화창에 바로 붙여 넣을 질문이 만들어져요. 휴대폰에서 바로 쓰세요.">
+<meta property="og:image" content="https://q33557461-cyber.github.io/ai-nonghyup/og.png?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#173D27">
 <meta name="apple-mobile-web-app-title" content="AI첫걸음">
 <meta name="application-name" content="AI첫걸음">
@@ -58,10 +68,28 @@ nav.tabs a:hover{color:#fff;background:rgba(255,255,255,.08)}
 nav.tabs a:active{transform:translateY(1px)}
 nav.tabs a[aria-current]{color:var(--green);background:linear-gradient(180deg,#FFFFFF,#E9EFE8);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 rgba(23,61,39,.12),0 3px 8px rgba(0,0,0,.25)}
 
-/* ---------- 새싹이 (안내 도우미) ---------- */
+/* ---------- 새싹이 (길잡이) ---------- */
 .mascot{display:block;width:60px;height:60px;flex:none;background:url("data:image/webp;base64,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") center/contain no-repeat;filter:drop-shadow(0 6px 8px rgba(20,45,30,.22))}
 .mascot.hop{animation:hop .6s var(--ease)}
 @keyframes hop{0%{transform:translateY(0) scale(1)}30%{transform:translateY(-8px) scale(1.04,.96)}60%{transform:translateY(0) scale(.98,1.03)}100%{transform:none}}
+/* v11 새싹이 움직임: 뿅 등장 → 처음 화면에서 손 흔들기(그림 묶음 sprout_wave.webp 60장) → 복사하면 폴짝 축하 */
+.mascot{position:relative;transform-origin:50% 100%}
+.guide .mascot,.gpop.show .mascot{animation:sproutIn .7s cubic-bezier(.34,1.56,.64,1) both}
+.mascot::after{content:"✨";position:absolute;right:-12px;top:-10px;font-size:18px;line-height:1;opacity:0;pointer-events:none}
+.guide .mascot::after,.gpop.show .mascot::after{animation:spark .9s .3s both}
+@keyframes sproutIn{0%{transform:translateY(14px) scale(0);opacity:0}55%{transform:scale(1.14,.9);opacity:1}78%{transform:scale(.95,1.06)}100%{transform:none}}
+@keyframes spark{0%{opacity:0;transform:scale(.2) rotate(-30deg)}45%{opacity:1;transform:scale(1.25)}100%{opacity:0;transform:translateY(-10px) scale(.8)}}
+.hero .guide .mascot{width:84px;height:84px}
+.guide .mascot.hop,.gpop.show .mascot.hop{animation:hop .6s var(--ease)}
+.mascot.wave{background-image:none}
+.mascot.wave::before{content:"";position:absolute;left:0;bottom:0;width:100%;height:111.8%;background:url(sprout_wave.webp) 0 0/6000% 100% no-repeat;animation:wave 5s steps(60,jump-none) 2}
+@keyframes wave{to{background-position:100% 0}}
+.guide .mascot.yay,.gpop.show .mascot.yay{animation:yay .9s cubic-bezier(.34,1.56,.64,1)}
+.guide .mascot.yay::after,.gpop.show .mascot.yay::after{content:"🎉";animation:spark2 1s both}
+@keyframes yay{0%{transform:none}25%{transform:translateY(-22px) rotate(-8deg) scale(1.08)}50%{transform:translateY(0) scale(1.1,.88)}70%{transform:translateY(-8px) rotate(6deg)}100%{transform:none}}
+@keyframes spark2{0%{opacity:0;transform:scale(.2)}35%{opacity:1;transform:scale(1.3)}100%{opacity:0;transform:translateY(-14px) scale(.9)}}
+.burst{position:fixed;z-index:60;width:9px;height:9px;border-radius:50%;pointer-events:none;animation:burst .8s ease-out forwards}
+@keyframes burst{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
 .guide{display:flex;align-items:flex-end;gap:10px;margin:0 0 18px}
 .bubble{position:relative;margin:0 0 6px;padding:11px 15px;background:#fff;border-radius:16px 16px 16px 6px;box-shadow:var(--sh2);font-size:15px;font-weight:600;line-height:1.5;color:var(--ink)}
 .bubble small{display:block;font-size:12px;font-weight:700;color:var(--green3);margin-bottom:1px}
@@ -110,8 +138,13 @@ nav.tabs a[aria-current]{color:var(--green);background:linear-gradient(180deg,#F
 .stage .guide .mascot{width:92px;height:92px;margin-bottom:-6px}
 .stage .guide .bubble{font-size:14px}
 
-.steps3{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:-44px}
-.steps3 div{display:flex;align-items:center;gap:12px;background:#fff;border-radius:var(--r-lg);padding:16px 18px;font-weight:700;font-size:15px;box-shadow:var(--sh2)}
+.steps3{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:-44px}
+.steps3 button{display:flex;align-items:center;gap:12px;width:100%;border:0;text-align:left;font:inherit;color:inherit;cursor:pointer;background:#fff;border-radius:var(--r-lg);padding:16px 18px;font-weight:700;font-size:15px;box-shadow:var(--sh2);transition:transform .15s}
+.steps3 button:active{transform:translateY(2px) scale(.99)}
+.steps3 button:focus-visible{outline:3px solid var(--gold,#D8AA43);outline-offset:2px}
+.pickhint{margin:18px 0 0;padding:12px 16px;border-radius:14px;background:#FFF7E3;color:#5b4512;font-size:15px;line-height:1.55}
+@keyframes pickflash{0%,100%{box-shadow:0 0 0 0 rgba(216,170,67,0)}30%{box-shadow:0 0 0 6px rgba(216,170,67,.55)}}
+.flash{border-radius:var(--r-lg);animation:pickflash 1.4s ease-out 2}
 .steps3 .emo{margin-left:auto;font-size:22px}
 .flow{margin:16px 0 0;padding:14px 16px 14px 48px;border-radius:var(--r);background:var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23173D27' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v11H9l-5 4z'/%3E%3Cpath d='M8 10h8M8 13h5'/%3E%3C/svg%3E") no-repeat 16px 15px/22px;font-size:15px;color:var(--ink2)}
 .flow b{color:var(--green)}
@@ -122,7 +155,7 @@ nav.tabs a[aria-current]{color:var(--green);background:linear-gradient(180deg,#F
 .sechead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:16px}
 .sechead h2{font-size:24px;font-weight:800;letter-spacing:-.025em;margin:0}
 .sechead span{font-size:14px;color:var(--ink3)}
-.depts{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.depts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:12px}
 .dept{position:relative;display:flex;flex-direction:column;gap:3px;text-decoration:none;background:linear-gradient(180deg,#FFFFFF,#FBFBF7);border-radius:var(--r-lg);padding:16px 16px 18px;min-height:150px;box-shadow:var(--sh1),var(--key);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
 .dept:hover{transform:translateY(-3px);box-shadow:var(--sh2),var(--key)}
 .dept:active{transform:translateY(1px) scale(.985);box-shadow:0 1px 3px rgba(20,45,30,.12),inset 0 1px 0 #fff}
@@ -168,7 +201,7 @@ nav.tabs a[aria-current]{color:var(--green);background:linear-gradient(180deg,#F
 .tasks small{display:block;font-size:14px;color:var(--ink3);font-weight:500;margin-top:2px}
 .tasks svg{margin-left:auto;width:30px;height:30px;padding:7px;border-radius:50%;flex:none;fill:none;stroke:var(--green);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;background:var(--mint)}
 .tasks .dash a{color:var(--green)}
-.allgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:28px 24px}
+.allgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:28px 24px}
 .allgrid h2{font-size:18px;font-weight:800;margin:0 0 10px;display:flex;align-items:baseline;gap:8px}
 .allgrid h2 a{margin-left:auto;font-size:13px;font-weight:600;color:var(--ink3)}
 
@@ -182,6 +215,7 @@ textarea,input.t{display:block;width:100%;background:var(--soft);border:1px soli
 textarea{min-height:128px;resize:vertical}
 textarea:focus,input.t:focus{outline:0;background:#fff;border-color:var(--green3);box-shadow:0 0 0 4px rgba(216,170,67,.4)}
 .minor{display:flex;gap:16px;margin-top:6px}
+.sub2{display:block;font-size:15px;font-weight:800;margin:14px 0 8px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:42px;padding:0 16px;background:linear-gradient(180deg,#FFFFFF,#F2F4EF);border:0;border-radius:999px;font-size:15px;font-weight:700;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2),inset 0 -2px 0 rgba(29,35,30,.06),0 2px 4px rgba(20,45,30,.06);transition:transform .12s,box-shadow .2s}
 .chip:hover{box-shadow:inset 0 0 0 1px var(--green3),inset 0 -2px 0 rgba(29,35,30,.06),0 3px 8px rgba(20,45,30,.1)}
@@ -203,7 +237,28 @@ details.more{background:#fff;border-radius:var(--r-lg);padding:16px 18px;box-sha
 details.more summary{cursor:pointer;font-weight:700;font-size:15px;color:var(--ink2)}
 details.more .in{padding-top:12px}
 
-.card{background:#fff;border-radius:var(--r-xl);box-shadow:var(--sh3);overflow:hidden;position:sticky;top:calc(var(--top) + 16px)}
+/* v07: PC에서 질문 카드가 따라 내려오며 아래 'AI 열기·이어 쓸 말·확인할 것'을 가리던 문제 → 고정하지 않음 */
+.card{background:#fff;border-radius:var(--r-xl);box-shadow:var(--sh3);overflow:hidden}
+.cardhead small.prac{background:var(--gold);color:var(--ink)}
+pre.prompt mark.cut{background:#F6EBCB;color:var(--ink);font-weight:800;padding:0 3px;border-radius:5px;box-shadow:inset 0 0 0 1px #D8AA43}
+.copy.wait{background:linear-gradient(180deg,#F1F2EE,#E2E5DE);color:var(--ink3);box-shadow:inset 0 0 0 1px var(--line2)}
+.warn ul{margin:6px 0 0;padding-left:18px}
+.warn li{margin:3px 0}
+.warn b{color:#F2D58A}
+.warn button{margin-left:6px;padding:2px 9px;border:0;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font-size:12px;font-weight:700;cursor:pointer}
+.warn button:hover{background:rgba(255,255,255,.28)}
+.fmtsum{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.fmtsum .pick{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--mint);font-size:15px;font-weight:800;color:var(--green)}
+.fmtsum .pick small{font-size:12px;font-weight:700;color:var(--ink3)}
+details.fmt{background:#fff;border-radius:var(--r-lg);padding:18px;margin-bottom:14px;box-shadow:var(--sh1)}
+details.fmt>summary{list-style:none;cursor:pointer}
+details.fmt>summary::-webkit-details-marker{display:none}
+details.fmt .chg{margin-left:auto;font-size:14px;font-weight:700;color:var(--green);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+details.fmt[open] .chg::after{content:" 접기"}
+details.fmt:not([open]) .chg::after{content:" 바꾸기"}
+details.fmt .sub{font-size:15px;font-weight:800;margin:16px 0 10px}
+.scope{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:#FFF7E3;font-size:14px;color:var(--ink2);box-shadow:inset 0 0 0 1px #EBD9A6}
+.results .similar{padding:10px 14px 4px;font-size:13px;font-weight:700;color:var(--ink3)}
 .cardhead{display:flex;align-items:center;gap:10px;color:#fff;padding:13px 16px;background:radial-gradient(120% 160% at 100% 0%,rgba(78,158,107,.5),transparent 60%),linear-gradient(180deg,#1E4A31,#173D27)}
 .cardhead .appicon{width:26px;height:26px;border-radius:8px}
 .cardhead b{font-size:15px;font-weight:800}
@@ -240,26 +295,26 @@ pre.prompt .h{display:inline-block;font-size:13px;font-weight:800;color:var(--gr
 .checks b{color:var(--ink)}
 
 /* 휴대폰 아래 막대 */
-.mbar{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:30;display:grid;grid-template-columns:1fr 1.6fr;gap:8px;padding:8px;border-radius:22px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:var(--sh3),inset 0 0 0 1px var(--line)}
+.mbar{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:30;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:8px;padding:8px;border-radius:22px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:var(--sh3),inset 0 0 0 1px var(--line)}
 .mbar .btn,.mbar .copy{min-height:52px;border-radius:15px}
 .mbar .copy{font-size:17px}
 body.hasbar{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
 
 /* 안내 */
-.about{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.about{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:12px}
 .box{background:#fff;border-radius:var(--r-lg);padding:20px 22px;box-shadow:var(--sh1)}
 .box h3{font-size:17px;font-weight:800;margin:0 0 8px;display:flex;align-items:center;gap:8px}
 .box ul{margin:0;padding-left:20px;font-size:15px;color:var(--ink2)}
 .box li{margin:5px 0}
 .box b{color:var(--ink)}
 
-footer{padding:24px 0 32px;font-size:13px;color:var(--ink3)}
+footer{padding:24px 0 32px;font-size:13px;color:var(--ink3);line-height:1.8}
+footer a{color:var(--green);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 
 @media (max-width:860px){
-  .two{grid-template-columns:1fr;gap:0}
-  .card{position:static}
+  .two{grid-template-columns:minmax(0,1fr);gap:0}
   pre.prompt{max-height:none}
-  .hero .wrap{grid-template-columns:1fr;gap:26px}
+  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:26px}
   .stage{max-width:520px}
   .cards{min-height:250px}
 }
@@ -287,20 +342,20 @@ footer{padding:24px 0 32px;font-size:13px;color:var(--ink3)}
   .pv-body{font-size:13px}
   .pv-body .x3{display:none}
   .stage .guide .mascot{width:76px;height:76px}
-  .steps3{grid-template-columns:1fr;gap:8px;margin-top:-40px}
-  .steps3 div{padding:12px 14px}
+  .steps3{grid-template-columns:minmax(0,1fr);gap:8px;margin-top:-40px}
+  .steps3 button{padding:12px 14px}
   .sec{padding-top:30px}
   .sechead h2{font-size:21px}
-  .depts{grid-template-columns:1fr 1fr;gap:10px}
+  .depts{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
   .dept{min-height:140px;padding:14px 14px 16px}
   .dept .ic{width:46px;height:46px;font-size:25px}
   .dept b{font-size:16px}
   .dept span{font-size:13px}
-  .allgrid{grid-template-columns:1fr}
+  .allgrid{grid-template-columns:minmax(0,1fr)}
   .page{padding-top:18px}
   .field{padding:16px}
 }
-@media (max-width:360px){.depts{grid-template-columns:1fr}.badge{display:none}}
+@media (max-width:360px){.depts{grid-template-columns:minmax(0,1fr)}.badge{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -308,7 +363,7 @@ footer{padding:24px 0 32px;font-size:13px;color:var(--ink3)}
   <symbol id="appicon" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="url(#agrad)"/><path d="M16 46h10V36h10V26h12" fill="none" stroke="#D8AA43" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="17" r="4.2" fill="#F6F6F1"/></symbol>
 </defs></svg>
 <header class="top"><div class="wrap">
-  <a class="brand" href="#/"><svg class="appicon" aria-hidden="true"><use href="#appicon"/></svg><b>AI첫걸음</b><small>농협 직원 전용 AI 질문 센터</small></a>
+  <a class="brand" href="#/"><svg class="appicon" aria-hidden="true"><use href="#appicon"/></svg><b>AI첫걸음</b><small>농협 직원 전용 AI 질문 도우미</small></a>
   <span class="badge">농협 직원 전용</span>
   <nav class="tabs" aria-label="메뉴">
     <a href="#/" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>처음</span></a>
@@ -317,7 +372,7 @@ footer{padding:24px 0 32px;font-size:13px;color:var(--ink3)}
   </nav>
 </div></header>
 <main id="app" tabindex="-1"></main>
-<footer><div class="wrap">AI첫걸음은 김상무가 농협 직원을 위해 만든 개인 교육용 도구입니다. 농협의 공식 서비스가 아닙니다. · v06</div></footer>
+<footer><div class="wrap">AI첫걸음은 김상무가 농협 직원을 위해 만든 개인 교육용 도구입니다. 농협의 공식 서비스가 아닙니다. · v13 (2026-12-03)<br>사용법 영상과 새 소식: <a href="https://www.youtube.com/@nh-ai-note" target="_blank" rel="noopener">유튜브 「김상무의 농협 AI 실무노트」</a><br>강의 문의: <a href="mailto:ok7461@hanmail.net">ok7461@hanmail.net</a></div></footer>
 <div class="gpop" id="gpop" aria-hidden="true"><span class="mascot"></span><p class="bubble" id="gpopt"></p></div>
 <div class="mbar" id="mbar" hidden><button class="btn line" id="mView" type="button">질문 보기</button><button class="copy" id="mCopy" type="button">질문 복사</button></div>
 <script id="core">
@@ -359,7 +414,7 @@ const TASKS=[
  T("c1","common","회의록 정리","회의,회의록,메모,정리","summary","staff","11월 직원 회의. 연말 행사 준비, 창구 대기 줄이기, 다음 달 교육 일정을 이야기함. 담당과 기한은 일부만 정해짐.","정해지지 않은 담당·기한은 [미정]으로 표시해 주세요."),
  T("c2","common","업무연락·공문 초안","공문,시행문,업무연락,협조,문서","doc","ext","관내 초등학교에 농촌 체험 행사 협조를 요청하는 업무연락. 날짜와 인원은 아직 정하지 않음.","문서번호와 날짜는 비워 두세요."),
  T("c3","common","행사·교육 안내 문자","안내,문자,행사,교육,초대","sms","member","조합원 대상 디지털 금융 교육. 장소는 본점 2층 회의실, 날짜와 시간은 아직 정하지 않음.","정하지 않은 날짜와 시간은 [확인 필요]로 두세요.",{sms:"짧은 문자(90자 안팎) 하나와 긴 문자 하나, 두 가지로 주세요."}),
- T("c4","common","민원·불만 응대","민원,불만,클레임,항의,응대","script","member","고객이 창구 대기 시간이 길다고 불만을 말함. 원인은 점심시간 근무 인원 부족.","변명처럼 들리지 않게 해 주세요. 지킬 수 없는 약속은 넣지 마세요.",{script:"사과 → 사정 설명 → 개선 약속 순서로 말해 주세요.",sms:"사과 → 사정 설명 → 개선 약속 순서로 써 주세요."}),
+ T("c4","common","민원·불만 응대","민원,불만,클레임,항의,응대","script","member","고객이 창구 대기 시간이 길다고 불만을 말함. 원인은 점심시간 근무 인원 부족.","변명처럼 들리지 않게 해 주세요. 정해지지 않은 개선 계획이나 지킬 수 없는 약속은 넣지 마세요.",{script:"사과 → 사정 설명 → 지금 확인할 수 있는 조치와 안내 순서로 말해 주세요.",sms:"사과 → 사정 설명 → 지금 확인할 수 있는 조치와 안내 순서로 써 주세요."}),
  T("c5","common","긴 자료 요약","요약,정리,자료,보고","summary","boss","20쪽짜리 농업 지원사업 안내 자료를 요약해야 함. 자료 내용은 이 질문 아래에 따로 붙여 넣을 예정.","자료에 없는 내용은 덧붙이지 말고, 숫자는 자료에 적힌 그대로만 쓰세요."),
  T("c6","common","인수인계서","인수인계,인계,휴가,부재","table","staff","2주 휴가 전에 매일 하는 일, 주 1회 하는 일, 급한 일이 생겼을 때 처리 순서를 정리해야 함.","개인 연락처는 넣지 말고 [연락처] 자리로 비워 두세요."),
  T("r1","credit","예금·적금 상품 안내","예금,적금,상품,금리,만기,수신","script","member","정기적금 만기가 된 고객에게 재가입을 권하는 상황. 금리 숫자는 아직 확인하지 않음.","금리와 우대 조건은 지어내지 말고 [확인 필요]로 두세요. 원금이 무조건 보장된다고 단정하지 마세요."),
@@ -407,7 +462,300 @@ const TASKS=[
  T("a2","audit","금융소비자보호 점검","금융소비자,설명의무,불완전판매,소비자보호","check","staff","상품을 팔 때 설명을 빠뜨리지 않았는지 점검하는 표.","법 조항을 지어내지 말고, 확인할 곳을 표시해 주세요."),
  T("a3","audit","자금세탁방지 교육 자료","자금세탁,AML,고객확인,의심거래","edu","staff","신규 직원 대상 자금세탁방지 기초 교육 자료.","기준 금액과 보고 기한은 [확인 필요]로 두세요."),
  T("a4","audit","개인정보 보호 점검","개인정보,보안,유출,정보보호","check","staff","사무실 개인정보 보호 자가 점검(책상, 출력물, 화면).","실제 개인정보처럼 보이는 예시를 만들지 마세요."),
- T("a5","audit","금융사고 예방 공지","사고예방,금융사고,내부통제,시재","notice","staff","연말 금융사고 예방을 위한 직원 공지.","실제 사고 사례를 지어내지 마세요.")
+ T("a5","audit","금융사고 예방 공지","사고예방,금융사고,내부통제,시재","notice","staff","연말 금융사고 예방을 위한 직원 공지.","실제 사고 사례를 지어내지 마세요."),
+ /* v15: 부서별 업무 보강 (12-21) */
+ T("c7","common","주간 업무보고","주간보고,업무보고,주간,실적,보고서","report","boss","이번 주 한 일과 다음 주 할 일을 팀장님께 올릴 주간 보고로 정리해야 함. 메모 내용은 이 질문 아래에 따로 붙여 넣을 예정.","메모에 없는 실적이나 숫자는 덧붙이지 말고, 빠진 숫자는 [확인 필요]로 두세요."),
+ T("c8","common","품의서 초안","품의,품의서,결재,기안,구입","doc","boss","사무실 복합기 교체를 위한 내부 품의서를 써야 함. 견적 금액과 업체는 아직 정하지 않음.","금액·업체·예산 과목은 지어내지 말고 [확인 필요]로 두세요. 결재 라인은 [결재란] 자리로 비워 두세요.",{"doc":"내부 품의서 형식으로 제목 → 목적 → 내용 → 소요 예산 → 붙임 순서로 써 주세요."}),
+ T("c9","common","출장 복명서","출장,복명서,출장보고,외근,협의","report","boss","군청 담당자와 협의하러 다녀온 출장 결과를 복명서로 써야 함. 현장 메모는 이 질문 아래에 따로 붙여 넣을 예정.","메모에 없는 합의 내용이나 상대 기관 입장을 지어내지 마세요. 확정되지 않은 일은 [협의 중]으로 표시해 주세요."),
+ T("c10","common","전달교육 자료","전달교육,연수,교육내용,공유,설명자료","edu","staff","외부 연수에서 배운 내용을 부서 동료들에게 10분 동안 전달해야 함. 교육 메모는 이 질문 아래에 따로 붙여 넣을 예정.","메모에 없는 내용이나 제도 설명을 덧붙이지 마세요. 우리 조합에 바로 적용할 수 있는지는 [검토 필요]로 표시해 주세요."),
+ T("c11","common","통화 메모 전달","전화,통화,메모,전달,부재,메시지","summary","staff","담당자가 자리를 비운 사이 고객 전화를 받아 적은 메모를 담당자에게 넘겨야 함. 메모 내용은 이 질문 아래에 따로 붙여 넣을 예정.","메모에 없는 요청이나 약속을 덧붙이지 마세요. 고객 이름·전화번호는 [고객]·[연락처] 자리로 바꿔 주세요."),
+ T("c12","common","어려운 안내 쉽게 풀기","쉽게,풀어쓰기,쉬운말,어르신,설명,안내문","edu","member","본부에서 내려온 딱딱한 안내문을 어르신 조합원이 읽기 쉬운 말로 바꿔야 함. 원문은 이 질문 아래에 따로 붙여 넣을 예정.","원문에 없는 내용을 덧붙이거나 뜻을 바꾸지 마세요. 숫자와 날짜는 원문에 적힌 그대로만 쓰세요."),
+ T("c13","common","인사이동 인사 글","인사이동,전입,전출,발령,인사,작별","sms","staff","다른 지점으로 옮기게 되어 함께 일한 동료들에게 보낼 인사 글이 필요함. 새 근무지는 아직 확인하지 않음.","정해지지 않은 근무지는 [확인 필요]로 두세요. 지나치게 길거나 감상적인 표현은 피해 주세요.",{"sms":"떠나는 사람용 하나와, 새로 온 사람이 첫인사로 쓸 것 하나를 함께 주세요."}),
+ T("c14","common","행사 후 감사 문자","감사,인사,참석,행사후,문자","sms","member","조합 행사가 끝난 뒤 참석해 주신 조합원께 보내는 감사 문자. 다음 행사 일정은 아직 정하지 않음.","참석 인원이나 성과 숫자를 지어내지 마세요. 정하지 않은 다음 일정은 넣지 마세요.",{"sms":"짧은 문자(90자 안팎) 하나와 긴 문자 하나, 두 가지로 주세요."}),
+ T("c15","common","담당자 부재 전화 응대","전화응대,부재,담당자,전화,응대,연결","script","member","담당 직원이 출장 중인데 조합원이 그 직원을 찾는 전화를 받음. 돌아오는 날은 아직 확인하지 않음.","돌아오는 날짜나 처리 결과를 약속하지 마세요. 직원 개인 휴대전화 번호는 알려 드리지 않는다는 원칙을 지켜 주세요."),
+ T("c16","common","업무 매뉴얼 만들기","매뉴얼,업무절차,절차서,가이드,순서","edu","staff","내가 맡은 월말 업무를 다른 직원도 따라 할 수 있게 단계별 매뉴얼로 만들고 싶음. 세부 절차와 화면 이름은 내부 자료로 채울 예정.","내부 시스템 메뉴와 규정은 지어내지 말고 [내부 확인] 자리로 두세요. 단계마다 확인할 점을 함께 적어 주세요."),
+ T("c17","common","받은 공문 회신","회신,공문회신,답신,조회,협조요청","doc","ext","면사무소에서 받은 자료 협조 요청 공문에 회신해야 함. 받은 공문은 이 질문 아래에 따로 붙여 넣을 예정.","받은 공문에 없는 요청을 지어내지 마세요. 문서번호·날짜·제출 자료 수치는 비워 두세요."),
+ T("c18","common","행사 진행 순서표","진행표,큐시트,식순,행사,준비,워크숍","table","staff","직원 워크숍 당일 진행 순서와 직원별 맡을 일을 표로 정리해야 함. 순서와 시간은 아직 정하지 않음.","시간과 담당자 이름은 지어내지 말고 [미정]으로 두세요."),
+ T("c19","common","행사 사회 멘트","사회,멘트,진행대본,사회자,식순","script","member","농업인의 날 기념행사에서 사회를 맡아 개회부터 폐회까지 읽을 멘트가 필요함. 내빈 명단은 아직 확인하지 않음.","내빈 이름과 직함은 [내빈] 자리로 두고 지어내지 마세요. 특정인을 지나치게 치켜세우는 표현은 피해 주세요.",{"script":"개회 → 인사 → 본행사 → 폐회 순서로 나눠 주세요."}),
+ T("c20","common","설문 문항 만들기","설문,만족도,설문지,조사,문항","check","member","조합 이용 만족도를 묻는 설문 문항을 10개 안팎으로 만들고 싶음. 조사 방법은 종이와 휴대폰 중 아직 정하지 않음.","답을 한쪽으로 몰아가는 질문은 피해 주세요. 이름·전화번호처럼 개인을 알아볼 수 있는 항목은 넣지 마세요.",{"check":"문항마다 보기(매우 만족~매우 불만)를 함께 적어 주세요."}),
+ T("c21","common","발표 자료 목차 짜기","발표,PPT,슬라이드,목차,프레젠테이션","table","boss","다음 주 부서 업무 보고 때 10분 동안 발표할 자료의 목차와 장마다 넣을 내용을 먼저 짜 보고 싶음. 보고할 숫자는 내부 자료로 채울 예정.","숫자는 지어내지 말고 [확인 필요]로 두세요. 장마다 핵심 한 줄과 넣을 자료 칸만 만들어 주세요."),
+ T("c22","common","잘못 보낸 문자 정정","정정,오발송,문자,수정,바로잡기","sms","member","조합원께 보낸 안내 문자에 날짜가 잘못 적혀 바로잡는 문자를 보내야 함. 바른 날짜는 아직 확인하지 않음.","바른 날짜는 [확인 필요]로 두고, 짧게 사과한 뒤 바뀐 내용이 맨 먼저 보이게 해 주세요. 지나친 사과나 보상 약속은 넣지 마세요."),
+ T("c23","common","업무 개선 제안서","개선,제안,제안서,업무개선,아이디어","report","boss","부서 공용 폴더의 파일이 뒤죽박죽이라 찾는 데 시간이 걸려, 이름 붙이는 규칙을 정하자고 제안하고 싶음. 줄어들 시간은 아직 재 보지 않음.","효과·비용 숫자는 지어내지 말고 [측정 필요]로 두세요. 예상되는 어려움도 함께 적어 주세요."),
+ T("c24","common","명절 인사 문자","명절,설,추석,인사,새해","sms","member","설 명절을 앞두고 조합원께 보내는 인사 문자. 연휴 영업 일정은 아직 확인하지 않음.","영업 일정은 [확인 필요]로 두고, 지나치게 긴 인사말은 피해 주세요.",{"sms":"짧은 문자(90자 안팎) 하나와 긴 문자 하나, 두 가지로 주세요."}),
+ T("c25","common","회의 소집 공지","회의소집,소집,공지,회의,참석","notice","staff","다음 주 부서장 회의를 알리는 내부 공지. 안건은 두 가지가 정해졌고 시간과 장소는 아직 정하지 않음.","정하지 않은 시간·장소는 [미정]으로 두세요. 미리 준비해 올 자료를 적을 칸을 만들어 주세요."),
+ T("c26","common","아침 조회 원고","조회,발표,원고,전달사항,스피치","script","staff","아침 조회에서 3분 동안 이번 달 전달 사항과 친절 응대 당부를 말해야 함. 전달 사항 세부 내용은 아직 정리하지 않음.","정리하지 않은 내용은 [전달 사항] 자리로 두세요. 훈계하는 말투보다 함께하자는 말투로 써 주세요."),
+ T("c27","common","폭언 고객 대처 순서","폭언,욕설,고성,감정노동,대처,직원보호","check","staff","고객이 큰 소리로 욕설을 할 때 직원이 따라야 할 대처 순서를 정리하고 싶음. 조합의 직원 보호 지침은 아직 확인하지 않음.","내부 보호 지침과 신고 절차는 [규정 확인]으로 표시해 주세요. 직원이 맞대응하거나 혼자 참으라는 내용은 넣지 마세요."),
+ T("c28","common","보고서 문장 다듬기","다듬기,윤문,문장,맞춤법,교정","report","boss","직접 쓴 보고서 초안이 길고 말이 꼬여 있어 상사께 올리기 전에 다듬고 싶음. 초안은 이 질문 아래에 따로 붙여 넣을 예정.","내용과 숫자는 바꾸지 말고 문장만 다듬어 주세요. 크게 고친 곳은 따로 표시해 주세요."),
+ T("c29","common","자주 묻는 질문 정리","자주묻는질문,FAQ,문의,질문,답변","table","staff","전화와 방문으로 자주 받는 질문을 모아 직원들이 같은 답을 하도록 정리하고 싶음. 답변 내용은 내부 규정으로 채울 예정.","답은 지어내지 말고 [내부 확인] 자리로 두세요. 질문을 업무별로 묶어 주세요.",{"table":"질문 · 짧은 답 · 근거 자료 · 담당 열로 만들어 주세요."}),
+ T("c30","common","외부 기관 감사 서신","감사서신,감사편지,후원,협조감사,답례","doc","ext","행사 때 장소와 일손을 지원해 준 지역 기관에 보낼 감사 서신. 지원받은 내용의 세부 사항은 아직 정리하지 않음.","지원 내용과 숫자는 지어내지 말고 [확인 필요]로 두세요. 문서번호와 날짜는 비워 두세요."),
+ T("c31","common","견학 방문 안내문","견학,방문,안내,기관방문,견학단","notice","ext","다른 지역 조합 직원들이 우리 조합 시설을 견학하러 오기 전에 보낼 안내문. 방문 일시와 둘러볼 곳은 아직 정하지 않음.","일시·장소·인원은 [확인 필요]로 두세요. 주차와 준비물 안내 칸을 넣어 주세요."),
+ T("c32","common","행사 결과 보고","결과보고,행사결과,실적보고,평가,행사","report","boss","부서가 맡아 치른 행사가 끝나 진행 결과와 잘된 점·아쉬운 점을 상사께 보고해야 함. 참석 인원과 집행 비용은 아직 집계하지 않음.","집계하지 않은 인원·비용은 [집계 중]으로 두세요. 다음에 고칠 점은 사실에 근거해 적어 주세요."),
+ T("c33","common","부서 간 협조 요청","협조,협조요청,부서협조,내부문서,지원요청","doc","staff","행사 준비에 다른 부서 직원 두 명의 도움이 필요해 내부 협조 요청 문서를 보내야 함. 지원받을 날짜와 시간은 아직 정하지 않음.","날짜·시간·인원은 [미정]으로 두세요. 상대 부서가 바쁜 점을 헤아리는 말투로 써 주세요."),
+ T("c34","common","업무 지연 사과문","사과문,지연,불편,양해,게시","notice","member","전산 점검으로 업무 처리가 평소보다 늦어진 날 사무실 입구에 붙일 사과 안내문. 정상화 시각은 아직 확인하지 않음.","정상화 시각은 [확인 필요]로 두세요. 원인을 넘겨짚거나 보상을 약속하지 마세요.",{"notice":"큰 글씨로 붙일 수 있게 짧은 문장으로 써 주세요."}),
+ T("c35","common","회의 안건표","안건,안건표,회의자료,발표순서,회의준비","table","staff","월례 부서 회의 전에 안건과 발표자, 준비 자료, 예상 소요 시간을 한 장에 정리하고 싶음. 안건은 세 가지가 올라왔고 발표자는 일부만 정함.","정하지 않은 발표자는 [미정]으로 두세요.",{"table":"안건 · 발표자 · 준비 자료 · 소요 시간 열로 만들어 주세요."}),
+ T("c36","common","회의 진행 말씀","회의진행,회의주재,진행,사회,회의","script","staff","처음으로 부서 회의를 진행하게 되어 시작 인사부터 안건 넘기기, 마무리까지 할 말이 필요함. 안건 세부 내용은 아직 정리하지 않음.","안건 내용은 [안건] 자리로 두세요. 한 사람이 말을 오래 끌 때 부드럽게 정리하는 말도 넣어 주세요."),
+ T("c37","common","월간 부서 일정표","일정표,월간일정,스케줄,달력,일정","table","staff","다음 달 부서의 정기 업무·행사·휴가를 한눈에 보는 일정표를 만들고 싶음. 세부 일정은 내부 자료로 채울 예정.","날짜와 사람 이름은 지어내지 말고 [미정]으로 두세요. 겹치는 일정을 표시할 칸을 넣어 주세요."),
+ T("c38","common","마감 후 방문 고객 응대","영업종료,마감,방문고객,응대,업무시간","script","member","업무 시간이 끝난 뒤 급한 일이라며 사무실에 찾아온 조합원을 응대함. 다음 날 처리할 수 있는지는 아직 확인하지 않음.","처리 가능 여부나 시간을 약속하지 마세요. 돌려보내는 느낌이 들지 않게, 지금 도울 수 있는 것과 내일 안내할 것을 나눠 말해 주세요."),
+ T("c39","common","우수 직원 추천서","추천서,우수직원,포상,표창,칭찬","report","boss","한 해 동안 고객 응대를 잘한 동료를 우수 직원으로 추천하는 글을 써야 함. 추천할 동료의 구체적인 실적은 아직 정리하지 않음.","실제 이름 대신 [추천 직원]으로 쓰고, 정리하지 않은 실적과 숫자는 지어내지 말고 [확인 필요]로 두세요."),
+ T("c40","common","축사 원고","축사,연설,인사말씀,원고,기념식","script","member","조합장님이 지역 체육대회 개회식에서 할 3분 축사 원고를 써야 함. 행사 주최와 참석 내빈은 아직 확인하지 않음.","주최 기관과 내빈은 [확인 필요]로 두세요. 정치적인 표현이나 지킬 수 없는 약속은 넣지 마세요."),
+ T("c41","common","신년 인사말 글","신년사,새해인사,인사말,조합장인사,홈페이지","notice","member","조합 홈페이지와 소식지에 올릴 조합장 명의 새해 인사말. 올해 주요 계획은 아직 정리하지 않음.","계획과 숫자는 지어내지 말고 [올해 계획] 자리로 두세요. 지나치게 길거나 딱딱하지 않게 써 주세요."),
+ T("c42","common","엑셀 명단 정리","엑셀,명단,정리,중복,표정리","table","staff","여러 사람이 따로 적어 온 참석자 명단을 하나로 합쳤더니 칸이 제각각이고 중복도 있음. 명단은 이 질문 아래에 따로 붙여 넣을 예정.","붙여 넣은 자료에 없는 사람을 더하거나 지우지 말고, 중복으로 보이는 줄은 표시만 해 주세요. 전화번호 등 개인정보는 가린 채 붙여 넣는다고 가정해 주세요."),
+ T("c43","common","엑셀 수식 묻기","엑셀,수식,함수,합계,조건,계산","edu","staff","부서별로 나뉜 표에서 조건에 맞는 건수와 합계를 구하고 싶은데 어떤 함수를 써야 할지 모름. 표의 열 구성은 아직 설명하지 않음.","열 이름과 위치는 [열 이름] 자리로 두고, 수식을 넣는 순서를 단계별로 알려 주세요. 엑셀 버전에 따라 메뉴가 다를 수 있다고 적어 주세요."),
+ T("c44","common","숫자 표 설명 글","표설명,숫자,해석,분석,증감","report","boss","분기별 실적 표를 보고서에 넣으면서 표 아래에 붙일 설명 문장이 필요함. 표 숫자는 이 질문 아래에 따로 붙여 넣을 예정.","표에 없는 숫자나 원인을 지어내지 마세요. 늘고 준 것은 표에서 계산되는 만큼만 쓰고, 원인은 [확인 필요]로 두세요."),
+ T("c45","common","설문 결과 정리","설문결과,결과정리,응답,의견,집계","summary","boss","직원 대상 설문이 끝나 응답 결과와 주관식 의견을 정리해 보고해야 함. 응답 자료는 이 질문 아래에 따로 붙여 넣을 예정.","응답에 없는 의견을 만들지 말고, 비율은 자료에서 계산되는 것만 쓰세요. 개인을 알아볼 수 있는 의견은 가려 주세요."),
+ T("c46","common","교육 소감문","소감문,교육소감,연수소감,느낀점,수료","summary","boss","직무 교육을 마치고 제출할 소감문을 써야 함. 기억에 남은 내용 메모는 이 질문 아래에 따로 붙여 넣을 예정.","메모에 없는 교육 내용을 지어내지 마세요. 내 업무에 적용할 점을 한두 가지 구체적으로 적어 주세요."),
+ T("c47","common","자기계발 계획서","자기계발,계획서,자격증,목표,공부계획","table","boss","올해 업무 역량을 키우기 위한 자기계발 계획을 팀장님께 내야 함. 도전할 자격증이나 교육은 아직 정하지 않음.","정하지 않은 자격증·교육 이름은 [미정]으로 두세요. 시험 일정과 비용은 지어내지 마세요.",{"table":"목표 · 실천 방법 · 필요한 도움 · 점검 시기 열로 만들어 주세요."}),
+ T("c48","common","구두 보고 준비","구두보고,보고준비,말로보고,상사보고,결재","script","boss","상무님께 진행 중인 일을 2분 안에 말로 보고해야 함. 보고할 내용 메모는 아직 정리하지 않음.","정리하지 않은 내용은 [보고 내용] 자리로 두세요. 결론부터 말하고, 예상 질문에는 모르면 확인 후 보고드린다고 답하게 해 주세요."),
+ T("c49","common","할 일 우선순위 정리","할일,우선순위,업무정리,급한일,일정관리","check","staff","월요일 아침 밀린 일이 많아 무엇부터 해야 할지 정리하고 싶음. 할 일 목록은 아직 적지 않음.","마감일을 지어내지 말고 [마감 확인]으로 두세요. 급한 일과 중요한 일을 나눠 보는 기준을 함께 알려 주세요."),
+ T("c50","common","외부 문의 메일 답장","메일,이메일,답장,문의,회신메일","doc","ext","거래처 담당자가 보낸 문의 메일에 정중하게 답장해야 함. 아직 확인하지 못한 부분이 일부 있음.","확인하지 못한 내용은 [확인 후 회신]으로 두고 약속하지 마세요.",{"doc":"메일 형식으로 인사 → 답변 → 추가 확인 사항 → 맺음말 순서로 써 주세요."}),
+ T("r7","credit","대출 만기 연장 안내","대출만기,기한연장,만기,연장,갱신,여신","sms","member","영농자금 대출 만기가 다가온 조합원에게 연장 상담을 받으러 오시라고 알림. 만기일과 연장 조건은 아직 확인하지 않음.","연장이 된다고 미리 약속하지 마세요. 금리·조건·만기일은 [확인 필요]로 두고, 준비 서류는 '창구에서 안내'로 맺어 주세요."),
+ T("r8","credit","변동금리 변경 안내","변동금리,금리변경,기준금리,이자,금리인상","sms","member","변동금리 대출의 적용 금리가 다음 달부터 바뀌는 고객에게 보내는 안내. 바뀌는 금리와 적용일은 아직 확인하지 않음.","금리 숫자와 적용일은 지어내지 말고 [확인 필요]로 두세요. 앞으로 금리가 오르거나 내릴 것이라고 예측하지 마세요."),
+ T("r9","credit","예금 중도해지 상담","중도해지,해지,정기예금,적금해지,예금담보","script","member","급하게 돈이 필요하다며 만기 전 정기예금을 깨려는 어르신 고객을 응대함. 중도해지 이율과 예금담보대출 조건은 아직 확인하지 않음.","이율과 이자 차이 숫자는 지어내지 마세요. 어느 쪽이 낫다고 대신 정하지 말고 고객이 고를 수 있게 선택지만 쉽게 설명해 주세요. 급한 송금 때문이면 금융사기 여부를 부드럽게 여쭙는 말을 넣어 주세요."),
+ T("r10","credit","상속 예금 지급 서류","상속,사망,상속예금,유족,지급서류","check","member","부모님이 돌아가신 뒤 예금을 찾으러 오시려는 유족이 무엇을 준비해야 하는지 물음. 상속인이 몇 명인지는 아직 확인하지 않음.","필요 서류와 절차는 [규정 확인]으로 표시하고, 상속 분쟁이나 세금에 대한 법률 판단은 하지 마세요. 위로의 말로 시작해 주세요."),
+ T("r11","credit","대리인 거래 서류 안내","대리인,위임장,가족대리,인감,대리거래","notice","member","거동이 불편한 부모님 대신 자녀가 예금을 찾으러 올 때 필요한 것을 알리는 창구 비치 안내문. 거래 종류별 필요 서류는 아직 확인하지 않음.","필요 서류는 지어내지 말고 [규정 확인]으로 두세요. 본인 확인이 꼭 필요한 이유를 겁주지 않게 설명해 주세요.",{"notice":"큰 글씨로 붙일 수 있게 짧은 문장으로 써 주세요."}),
+ T("r12","credit","휴면예금 찾기 안내","휴면예금,잠자는돈,휴면계좌,미사용계좌,찾기","sms","member","오랫동안 거래가 없는 계좌를 가진 조합원께 남은 돈을 찾아가시라고 알림. 찾는 방법과 기간은 아직 확인하지 않음.","남은 금액과 기한은 지어내지 마세요. 문자 속 링크를 누르라는 내용은 넣지 말고 창구나 대표번호로 확인하시라고 안내해 주세요."),
+ T("r13","credit","창구 시재 마감 점검","시재맞추기,창구마감,현금정산,일일마감,마감순서","check","staff","신규 창구 직원이 영업 마감 때 현금 시재를 맞추고 마감하는 순서를 놓치지 않게 점검표를 만들고 싶음.","내부 마감 절차와 보고 기준은 [규정 확인]으로 표시해 주세요. 시재가 맞지 않을 때 혼자 메우지 말고 바로 보고한다는 원칙을 넣어 주세요."),
+ T("r14","credit","신용사업 실적 보고","신용실적,수신,여신,예수금,공제실적,월간보고","report","boss","이번 달 예금·대출·공제 실적과 목표 달성 정도를 지점장께 보고해야 함. 실적 숫자는 내부 자료로 채울 예정.","실적 숫자는 지어내지 말고 빈칸으로 두세요. 원인 분석은 확인된 사실과 추측을 나눠 적어 주세요."),
+ T("r15","credit","연체 현황 보고","연체현황,연체율,부실,채권관리,여신보고","report","boss","월말 대출 연체 현황과 회수 계획을 상무님께 보고하는 자료 초안. 연체 건수와 금액은 내부 자료로 채울 예정.","연체 숫자와 고객 정보는 넣지 말고 빈칸으로 두세요. 회수 가능성을 단정하지 마세요."),
+ T("r16","credit","연체 고객 통화 말씀","연체통화,상환안내,전화,독촉,납부약속","script","member","이자를 두 달째 못 낸 조합원에게 전화로 사정을 여쭙고 납부 계획을 상의하려 함. 연체 금액은 아직 확인하지 않음.","겁을 주거나 법적 조치를 내세우지 마세요. 가족 등 다른 사람에게 빚을 알리는 내용은 넣지 마세요. 감면이나 유예를 약속하지 마세요."),
+ T("r17","credit","대출 실행 서류 점검","대출실행,약정,서류점검,여신서류,실행","check","staff","대출 승인이 난 뒤 실행 당일 약정서와 서류를 빠뜨리지 않게 점검하고 싶음. 상품별 필수 서류는 내부 기준으로 채울 예정.","필수 서류와 고객이 직접 서명할 항목은 [규정 확인]으로 표시해 주세요. 승인 여부를 판단하는 항목은 넣지 마세요."),
+ T("r18","credit","대출 불가 안내 말씀","대출거절,부결,불가,여신거절,대출상담","script","member","심사 결과 이번에는 대출이 어렵다는 것을 조합원에게 알려야 함. 거절 사유 중 알려 드려도 되는 범위는 아직 확인하지 않음.","거절 사유를 지어내거나 심사 내용을 넘겨짚지 마세요. 알릴 수 있는 범위는 [규정 확인]으로 두고, 다른 방법을 함께 찾아볼 수 있다는 안내로 맺되 승인 약속은 하지 마세요."),
+ T("r19","credit","농업정책자금 안내","정책자금,농업자금,영농자금,저리,융자","notice","member","봄 영농철을 앞두고 농업정책자금 신청을 알리는 게시용 안내문. 올해 자금 종류와 금리·한도는 아직 확인하지 않음.","자금 이름·금리·한도·자격은 지어내지 말고 [확인 필요]로 두세요. 누구나 받을 수 있다고 단정하지 마세요."),
+ T("r20","credit","공제 해지 상담 말씀","공제해지,보험해지,해약,환급금,공제","script","member","형편이 어려워 생명공제를 해지하겠다는 조합원을 응대함. 해지환급금은 아직 조회하지 않음.","환급금 숫자는 지어내지 마세요. 해지하면 낸 돈보다 적게 받을 수 있다는 점은 사실대로 알리되 해지를 막으려고 겁주지 마세요. 대안 제도는 [규정 확인]으로 표시해 주세요."),
+ T("r21","credit","공제금 청구 방법 설명","공제금,보험금,청구,입원,청구서류","edu","member","병원에 입원했던 조합원이 공제금을 어떻게 청구하는지 물음. 가입한 공제의 보장 범위는 아직 확인하지 않음.","보장 여부나 받을 금액을 단정하지 마세요. 필요 서류는 [확인 필요]로 두고 '가입 내용 확인 후 안내'로 맺어 주세요."),
+ T("r22","credit","카드 분실 신고 응대","카드분실,분실신고,도난,재발급,체크카드","script","member","체크카드를 잃어버렸다며 놀란 조합원이 창구에 찾아옴. 이미 쓰인 내역이 있는지는 아직 확인하지 않음.","부정 사용 보상 여부를 약속하지 마세요. 사용 정지부터 하도록 순서를 분명히 하고, 재발급 기간은 [확인 필요]로 두세요."),
+ T("r23","credit","고액 인출 문진 말씀","고액인출,문진,보이스피싱,사기의심,현금인출","script","staff","어르신 고객이 갑자기 큰돈을 현금으로 찾겠다며 서두를 때 창구 직원이 자연스럽게 여쭤볼 말을 정리하고 싶음.","고객을 의심하거나 무안하게 하는 말투는 피해 주세요. 신고와 지급 보류 기준은 [규정 확인]으로 표시해 주세요."),
+ T("r24","credit","명절 연휴 금융 안내","연휴,명절,휴무,현금인출기,ATM,송금","sms","member","추석 연휴 동안 영업점 휴무와 현금인출기·스마트뱅킹 이용을 알리는 문자. 휴무일과 이용 시간은 아직 확인하지 않음.","휴무일과 이용 시간은 [확인 필요]로 두세요. 연휴에 늘어나는 택배·결제 사칭 문자를 조심하시라는 한 줄을 넣어 주세요.",{"sms":"짧은 문자(90자 안팎) 하나와 긴 문자 하나, 두 가지로 주세요."}),
+ T("r25","credit","대출 상환 방식 설명","상환방식,원리금균등,원금균등,만기일시,이자계산","edu","member","대출 상담을 온 청년 농업인이 상환 방식의 차이를 물음. 적용할 금리와 기간은 아직 정하지 않음.","실제 금리를 쓰지 말고, 숫자 예시는 '설명용 가상 숫자'라고 밝혀 주세요. 어느 방식이 무조건 유리하다고 단정하지 마세요."),
+ T("r26","credit","예금자보호 설명","예금자보호,예금보호,안전,보호한도,상호금융","edu","member","조합에 맡긴 돈이 안전하냐고 걱정하는 어르신 고객에게 예금자보호를 설명함. 보호 한도와 대상 상품은 아직 확인하지 않음.","보호 한도 금액과 대상 상품은 [확인 필요]로 두세요. 시중은행 제도와 같다고 단정하지 말고 상호금융 제도 내용은 [규정 확인]으로 표시해 주세요. 무조건 안전하다고 말하지 마세요."),
+ T("r27","credit","비과세 예탁금 안내","비과세,세금우대,예탁금,절세,연말","sms","member","연말을 앞두고 조합원 예탁금의 세금 혜택을 알리는 문자. 가입 한도와 혜택 기한은 아직 확인하지 않음.","세율·한도·적용 기한은 지어내지 말고 [확인 필요]로 두세요. 세법이 바뀔 수 있다는 점을 넣고 과장 광고 표현은 피해 주세요."),
+ T("r28","credit","대출 사후 용도 점검","사후관리,자금용도,용도확인,영농자금,현장확인","table","staff","영농자금 대출을 받은 농가가 자금을 제 용도로 썼는지 확인하는 사후 점검 계획을 표로 만들고 싶음. 점검 대상과 시기는 아직 정하지 않음.","점검 기준과 증빙 서류는 [규정 확인]으로 두세요. 실제 농가 이름 대신 '농가 1·2·3'으로 써 주세요.",{"table":"점검 항목 · 확인 방법 · 증빙 · 담당 · 기한 열로 만들어 주세요."}),
+ T("r29","credit","채무조정 상담 준비","채무조정,상환유예,상환곤란,재해,분할상환","check","staff","가뭄 피해로 대출 상환이 어렵다는 조합원과 상담하기 전에 물어볼 것과 확인할 제도를 정리하고 싶음.","유예·감면 제도 이름과 조건은 지어내지 말고 [규정 확인]으로 두세요. 상담만으로 조정이 된다고 약속하지 마세요."),
+ T("r30","credit","만기 도래 고객 관리표","만기도래,만기관리,재예치,고객관리,만기","table","staff","다음 달 예금·적금·대출 만기가 몰린 고객들에게 언제 누가 연락할지 정리하는 관리표. 고객 목록은 내부 자료로 채울 예정.","고객 이름과 금액은 넣지 말고 '고객 1·2·3'으로 써 주세요.",{"table":"구분 · 만기 시기 · 안내 방법 · 담당 · 연락 기한 열로 만들어 주세요."}),
+ T("r31","credit","새 상품 설명서 요약","상품설명서,신상품,요약,상품안내,적금","summary","staff","본부에서 내려온 새 적금 상품 설명서를 창구 직원이 바로 쓸 수 있게 요약해야 함. 설명서 내용은 이 질문 아래에 따로 붙여 넣을 예정.","설명서에 없는 금리나 우대 조건을 덧붙이지 마세요. 고객에게 꼭 설명해야 할 주의 사항은 빠뜨리지 말고 따로 묶어 주세요."),
+ T("r32","credit","예금 업무 흐름 설명","예금업무,통장개설,해지절차,수신업무,창구업무","edu","staff","새로 창구에 앉은 직원에게 통장 개설부터 입출금, 해지까지 예금 업무 흐름을 설명해야 함. 단계별 내부 절차는 내부 자료로 채울 예정.","시스템 메뉴와 내부 절차는 [내부 확인]으로 두세요. 고객 확인과 상품 설명을 빠뜨리지 않게 단계마다 짚어 주세요."),
+ T("r33","credit","예탁금·출자금 차이 설명","예탁금,출자금,출자예탁,배당,조합원예탁","edu","member","조합원이 예탁금과 출자금이 어떻게 다르냐고 물음. 올해 배당률과 예탁금 금리는 아직 확인하지 않음.","배당률·금리는 지어내지 말고 [확인 필요]로 두세요. 출자금은 예금과 달리 원금이 보장되는 상품이 아니라는 점을 사실대로 설명하고, 가입 자격은 [규정 확인]으로 두세요."),
+ T("r34","credit","체크카드 처음 쓰기","체크카드,카드발급,결제,교통카드,카드","edu","member","처음 체크카드를 만든 어르신 조합원에게 결제와 잔액 확인 방법을 알려 드림. 발급받은 카드의 부가 기능은 아직 확인하지 않음.","연회비·이용 한도·혜택은 [확인 필요]로 두세요. 카드와 비밀번호를 남에게 빌려주거나 알려 주면 안 된다는 점을 꼭 넣어 주세요."),
+ T("r35","credit","중도상환 수수료 설명","중도상환,조기상환,수수료,대출갚기,상환","script","member","목돈이 생겨 대출을 미리 갚고 싶다는 조합원에게 중도상환 절차와 수수료를 설명함. 해당 대출의 수수료율과 면제 여부는 아직 확인하지 않음.","수수료율과 면제 조건은 지어내지 말고 [확인 필요]로 두세요. 갚는 것이 이득인지 대신 판단하지 말고, 고객이 따져 볼 점만 안내해 주세요."),
+ T("r36","credit","보증 책임 설명","보증,보증인,연대보증,담보,보증책임","edu","member","자녀 대출에 보증을 서려는 고령 조합원에게 보증인이 지는 책임을 미리 설명함. 해당 대출의 보증 조건은 아직 확인하지 않음.","보증 범위와 기간은 [규정 확인]으로 두세요. 보증을 서라거나 서지 말라고 권하지 말고, 갚지 못할 때 생기는 일을 겁주지 않되 사실대로 알려 주세요."),
+ T("r37","credit","대출 상담 서류 안내","대출서류,준비서류,상담예약,소득증빙,여신","sms","member","대출 상담을 예약한 조합원에게 오실 때 챙길 서류를 미리 알리는 문자. 대출 종류별 필요 서류는 아직 확인하지 않음.","서류 목록은 지어내지 말고 [규정 확인]으로 두세요. 서류를 사진으로 문자 회신하라는 내용은 넣지 마세요."),
+ T("r38","credit","연체 2차 안내 문자","연체,2차안내,장기연체,상환,연체안내","sms","member","첫 안내 뒤에도 이자가 들어오지 않은 고객에게 보내는 두 번째 안내. 연체 기간과 금액은 아직 확인하지 않음.","첫 안내보다 분명하게 쓰되 위협하거나 망신을 주는 표현은 넣지 마세요. 신용 정보에 생길 수 있는 영향은 [규정 확인]으로 두고 지어내지 마세요. 상담 창구를 함께 안내해 주세요."),
+ T("r39","credit","분할상환 상담 말씀","분할상환,나눠갚기,상환약정,연체상담,상환계획","script","member","밀린 이자와 원금을 한꺼번에 갚기 어렵다며 나눠 갚고 싶다는 조합원을 상담함. 가능한 분할 방식과 조건은 아직 확인하지 않음.","분할 조건과 승인 여부를 약속하지 마세요. 조건은 [규정 확인]으로 두세요. 고객 형편부터 먼저 여쭤 주세요."),
+ T("r40","credit","공제 가입 상담 질문","공제가입,보장분석,생명공제,상담,필요파악","check","staff","공제 가입을 문의한 조합원에게 맞는 상품을 권하기 전에 여쭤볼 질문을 정리하고 싶음. 고객이 이미 든 보험은 아직 확인하지 않음.","보장 내용과 공제료는 지어내지 마세요. 고객의 필요와 형편을 먼저 묻는 질문 위주로 만들고, 가입을 서두르게 하는 질문은 넣지 마세요."),
+ T("r41","credit","농작물재해보험 안내","농작물재해보험,재해보험,가입기간,자연재해,보험료지원","notice","member","봄철 농작물재해보험 가입 기간을 알리는 게시용 안내문. 올해 가입 품목·기간·보험료 지원 비율은 아직 확인하지 않음.","품목·기간·보험료와 지원 비율은 지어내지 말고 [확인 필요]로 두세요. 모든 피해를 보상한다고 단정하지 마세요."),
+ T("r42","credit","자동차공제 갱신 안내","자동차공제,자동차보험,갱신,만기,차보험","sms","member","자동차공제 만기를 앞둔 조합원에게 갱신을 안내하는 문자. 갱신 공제료와 할인 조건은 아직 확인하지 않음.","공제료와 할인 조건은 지어내지 말고 [확인 필요]로 두세요. 다른 회사와 비교해 무조건 싸다고 말하지 마세요."),
+ T("r43","credit","오픈뱅킹 문의 응대","오픈뱅킹,다른은행,계좌연결,스마트뱅킹,모바일","script","member","조합원이 다른 은행 계좌도 농협 스마트뱅킹 앱에서 볼 수 있냐고 창구에서 물음. 앱의 등록 화면은 아직 확인하지 않음.","앱 메뉴 이름은 [화면에서 확인]으로 두세요. 직원이 고객 휴대폰으로 대신 인증하거나 비밀번호를 입력해 준다는 내용은 넣지 마세요."),
+ T("r44","credit","비대면 계좌 개설 안내","비대면,계좌개설,휴대폰개설,신분증,통장만들기","edu","member","창구에 오기 어려운 젊은 조합원 자녀에게 휴대폰으로 계좌를 만드는 순서를 알려 주려 함. 앱의 세부 화면은 아직 확인하지 않음.","앱 화면 이름은 [화면에서 확인]으로 두세요. 통장을 남에게 빌려주거나 팔면 안 된다는 점을 꼭 넣어 주세요."),
+ T("r45","credit","외화 환전 안내","환전,외화,여행,달러,엔화","notice","member","해외여행을 앞둔 조합원들이 환전을 자주 물어 창구에 둘 환전 안내문을 만들고 싶음. 취급 통화와 미리 신청해야 하는지는 아직 확인하지 않음.","환율과 우대율 숫자는 지어내지 마세요. 취급 통화·신청 방법·준비물은 [확인 필요]로 두세요."),
+ T("r46","credit","외국인 근로자 통장 안내","외국인,계절근로자,외국인근로자,통장개설,쉬운한국어","notice","member","농번기에 일하러 온 외국인 근로자들이 통장을 만들러 와서, 쉬운 한국어로 된 안내문이 필요함. 체류 자격별 필요 서류는 아직 확인하지 않음.","필요 서류는 [규정 확인]으로 두세요. 짧고 쉬운 한국어로 쓰고, 통장과 카드를 남에게 넘기면 안 된다는 점을 넣어 주세요.",{"notice":"아주 쉬운 한국어로, 한 문장에 한 가지 내용만 담아 주세요."}),
+ T("r47","credit","지방세 수납 안내","지방세,공과금,재산세,자동차세,수납,자동이체","notice","member","재산세 납부 철을 앞두고 창구에서 지방세를 낼 수 있다는 것과 자동이체 신청 방법을 알리는 안내문. 납부 기간은 아직 확인하지 않음.","세액과 납부 기간은 지어내지 말고 [확인 필요]로 두세요. 세금 계산이나 감면 여부는 판단하지 말고 담당 기관에 문의하시라고 안내해 주세요."),
+ T("r48","credit","혼잡일 창구 운영표","창구혼잡,대기관리,월초,연금지급일,번호표","table","staff","월초와 연금 지급일에 창구 대기가 길어져 그날 창구 배치와 안내 방법을 미리 정해 두고 싶음. 근무 인원과 혼잡 시간대는 내부 자료로 채울 예정.","사람 이름 대신 '창구 1·2·3'으로 쓰고, 혼잡 시간대는 [확인 필요]로 두세요.",{"table":"시간대 · 창구 배치 · 대기 고객 안내 · 담당 열로 만들어 주세요."}),
+ T("r49","credit","장애 고객 창구 응대","장애고객,청각장애,시각장애,배려,창구응대","script","staff","보청기를 쓰는 고객과 앞이 잘 보이지 않는 고객이 창구에 오셨을 때 직원이 할 말과 도울 방법을 정리하고 싶음.","고객을 아이 대하듯 하는 말투는 피해 주세요. 대신 서명하거나 비밀번호를 입력해 주는 방법은 넣지 말고, 조합의 지원 방법은 [규정 확인]으로 두세요."),
+ T("r50","credit","예금 유치 행사 안내문","특판,예금행사,유치,정기예금,행사안내","notice","member","연말 특판 정기예금 행사를 알리는 창구 게시용 안내문. 금리와 판매 한도, 기간은 아직 확인하지 않음.","금리·한도·기간은 지어내지 말고 [확인 필요]로 두세요. 원금 보장이나 최고 금리를 부풀리지 말고, 조건이 있으면 조건도 함께 보이게 해 주세요."),
+ T("m7","mgmt","대의원회 소집 안내","대의원회,정기총회,소집,결산총회,대의원","notice","member","연초 결산 대의원회를 앞두고 대의원들에게 소집을 알리는 안내문. 안건은 결산 승인과 잉여금 처분 등이고, 일시와 장소는 아직 정하지 않음.","소집 통지 기한과 의결 정족수는 정관을 따르므로 지어내지 말고 [규정 확인]으로 두세요. 일시·장소는 [확인 필요]로 두세요."),
+ T("m8","mgmt","이사회 의사록 초안","이사회,의사록,회의록,의결,안건","doc","boss","지난 이사회에서 안건 세 건을 다룬 메모를 의사록 형식으로 옮겨야 함. 메모 내용은 이 질문 아래에 따로 붙여 넣을 예정.","메모에 없는 발언·찬반 수·의결 결과는 지어내지 말고 [확인 필요]로 두세요. 참석 이사 이름은 [이사1]처럼 자리만 두세요."),
+ T("m9","mgmt","출자배당 지급 안내","배당,출자배당,이용고배당,지급,결산","sms","member","결산 대의원회가 끝난 뒤 조합원에게 출자배당·이용고배당 지급을 알리는 문자. 배당률과 지급일은 아직 확인하지 않음.","배당률·금액·지급일은 지어내지 말고 [확인 필요]로 두세요. 의결 전이라면 확정된 것처럼 쓰지 마세요.",{"sms":"짧은 문자(90자 안팎) 하나와 긴 문자 하나, 두 가지로 주세요."}),
+ T("m10","mgmt","조합원 실태조사 응대","실태조사,조합원자격,자격확인,영농,경작","script","member","조합원 자격 실태조사 안내를 받은 조합원이 왜 이런 걸 하느냐, 농사 줄였는데 자격이 없어지느냐고 전화로 물음.","자격 기준(경작 면적·기간 등)은 정관과 규정을 따르므로 [규정 확인]으로 두세요. 탈퇴·제명을 단정하거나 겁주는 말은 넣지 마세요."),
+ T("m11","mgmt","탈퇴·출자금 환급 응대","탈퇴,출자금,환급,지분,고령조합원","script","member","나이가 들어 농사를 그만둔 조합원이 탈퇴하면 출자금을 언제, 얼마나 돌려받는지 창구에서 물음. 해당 조합원의 출자 내역은 아직 확인하지 않음.","환급 시기·금액·필요 서류는 정관과 규정을 따르므로 지어내지 말고 [규정 확인]으로 두세요. 탈퇴를 권하거나 말리는 말은 넣지 마세요."),
+ T("m12","mgmt","임원 선거 준비 일정표","임원선거,이사선거,감사선거,선거인명부,후보등록","table","staff","임기가 끝나는 이사·감사 선거를 준비하며 선거 공고부터 당선 확정까지 할 일을 표로 정리해야 함. 선거일은 아직 정하지 않음.","공고 기간·후보 등록 기간 같은 기한은 정관과 선거 규약을 따르므로 [규정 확인]으로 두세요. 특정 후보에게 유리하거나 불리한 표현은 넣지 마세요."),
+ T("m13","mgmt","정기 인사발령 공지","인사발령,인사이동,전보,발령,공지","notice","staff","연초 정기 인사이동 발령을 직원들에게 알리는 사내 공지의 틀. 발령 대상과 부서는 인사 명단이 나오면 채울 예정.","이름·직급·부서는 [이름] [부서]처럼 자리만 두세요. 발령일과 부임 기한은 [확인 필요]로 두세요."),
+ T("m14","mgmt","근무평정 준비 점검","근무평정,인사평가,평정,고과,인사","check","staff","연말 근무성적 평정을 앞두고 평정자인 팀장들이 빠뜨리기 쉬운 절차와 유의사항을 미리 점검하고 싶음.","평정 항목·배점·등급 비율은 인사 규정을 따르므로 [규정 확인]으로 두세요. 특정 직원을 평가하는 내용은 쓰지 마세요."),
+ T("m15","mgmt","연차 사용 촉진 안내","연차,휴가,연차촉진,근태,노무","notice","staff","하반기에 쓰지 않은 연차가 많은 직원들에게 사용 계획을 내 달라고 알리는 공지. 제출 기한은 아직 정하지 않음.","통보 시기와 절차는 노무 관련 법과 내부 규정을 따르므로 지어내지 말고 [규정 확인]으로 두세요. 법 조항 번호는 쓰지 마세요."),
+ T("m16","mgmt","계약직 채용 공고","채용,공고,계약직,모집,구인","notice","ext","본점 사무 보조를 맡을 계약직 직원을 뽑는 채용 공고문. 근무 시간과 급여, 채용 인원은 아직 정하지 않음.","급여·근무 조건·자격 요건은 [확인 필요]로 두세요. 나이·성별·결혼 여부처럼 차별로 읽힐 수 있는 표현은 넣지 마세요."),
+ T("m17","mgmt","면접 질문 준비","면접,채용,질문지,면접관,신규채용","check","boss","신규 직원 채용 면접에서 면접관들이 함께 쓸 질문 목록과 진행 순서를 미리 맞추고 싶음.","결혼·출산·가족·종교·출신 지역처럼 업무와 상관없는 사생활 질문은 넣지 마세요. 합격·불합격 판단 기준은 [규정 확인]으로 두세요."),
+ T("m18","mgmt","직원 경조사 알림","경조사,부고,결혼,경조,알림","sms","staff","한 직원이 부친상을 당해 전 직원에게 부고를 알리는 문자. 장례식장과 발인 일시는 아직 확인하지 않음.","이름은 [이름], 장소·일시는 [확인 필요]로 두세요. 고인과 가족에 대한 사적인 사정은 넣지 마세요."),
+ T("m19","mgmt","사업계획 추진 점검","사업계획,추진실적,상반기,목표대비,기획","summary","boss","상반기가 끝나 올해 사업계획 목표 대비 사업별 추진 실적을 기획 담당이 한 장으로 정리해야 함. 사업별 목표와 실적 숫자는 이 질문 아래에 따로 붙여 넣을 예정.","숫자는 붙인 자료에 적힌 그대로만 쓰고, 달성률을 계산했다면 계산 근거를 함께 보여 주세요. 자료에 없는 평가나 하반기 전망은 덧붙이지 마세요."),
+ T("m20","mgmt","경영공시 게시 점검","경영공시,공시,게시,홈페이지,객장","check","staff","분기 경영공시 자료를 객장과 홈페이지에 올리기 전에 빠진 것이 없는지 점검하고 싶음.","공시 항목과 게시 기한은 중앙회 지침과 규정을 따르므로 [규정 확인]으로 두세요. 공시 숫자는 지어내지 마세요."),
+ T("m21","mgmt","예산 전용 품의서","예산,전용,품의,품의서,예산과목","doc","boss","연말 조합원 행사가 늘어 홍보비가 모자라 다른 예산 과목에서 옮겨 쓰려고 품의서 초안을 쓰려 함. 옮길 금액과 과목은 아직 정하지 않음.","금액은 [금액], 과목은 [과목] 자리로 두세요. 전용 가능 여부와 승인 권한은 예산 규정을 따르므로 [규정 확인]으로 두세요."),
+ T("m22","mgmt","구매 견적 비교표","견적,비교,비품구입,사무용품,복합기","table","staff","본점 사무용 복합기를 바꾸려고 업체 세 곳에서 받은 견적을 한 표로 비교해야 함. 견적 내용은 이 질문 아래에 따로 붙여 넣을 예정.","견적서에 없는 가격·조건은 지어내지 마세요. 어느 업체로 할지 결정하지 말고, 계약 방식은 [규정 확인]으로 두세요."),
+ T("m23","mgmt","보도자료 초안","보도자료,홍보,언론,기사,지역신문","doc","ext","조합이 지역 복지시설에 쌀을 기부한 행사를 지역 신문에 알릴 보도자료. 기부 수량과 행사 날짜는 아직 확인하지 않음.","수량·금액·날짜는 [확인 필요]로 두세요. 조합장 발언은 지어내지 말고 [조합장 말씀] 자리로 두고, 과장된 표현은 피해 주세요."),
+ T("m24","mgmt","조합 소식지 원고","소식지,조합소식,원고,홍보,조합원","notice","member","분기 조합 소식지에 실을 '이번 분기 조합 소식' 꼭지. 실린 소식과 실적 숫자는 부서 자료를 받아 채울 예정.","실적 숫자와 행사 결과는 지어내지 말고 [확인 필요]로 두세요. 자랑처럼 들리지 않게 써 주세요."),
+ T("m25","mgmt","조합 SNS 게시글","SNS,블로그,인스타,홍보,게시글","notice","member","조합원 한마음 체육대회 소식을 조합 SNS에 올릴 게시글. 행사 날짜와 참가 인원은 아직 확인하지 않음.","날짜·인원은 [확인 필요]로 두세요. 사진 속 사람 이름은 넣지 말고, 과장 표현은 피해 주세요.",{"notice":"짧은 게시글 본문과 해시태그 5개 이내로 주세요."}),
+ T("m26","mgmt","고정자산 실사 준비","고정자산,실사,비품,감가상각,연말","check","staff","연말 결산 전에 본점과 지점의 비품·고정자산 실사를 하기 전 준비할 것과 확인 순서를 정리하고 싶음.","내용연수와 처분 기준은 회계 규정을 따르므로 [규정 확인]으로 두세요. 수량은 빈칸으로 두세요."),
+ T("m27","mgmt","가결산 결과 보고","가결산,결산,손익,당기순이익,보고","report","boss","11월 말 가결산 결과를 바탕으로 올해 손익 전망을 임원께 보고해야 함. 가결산 숫자는 이 질문 아래에 따로 붙여 넣을 예정.","숫자는 붙인 자료 그대로만 쓰고, 전망은 단정하지 말고 '예상'으로 써 주세요. 자료에 없는 원인 분석은 덧붙이지 마세요."),
+ T("m28","mgmt","결산 내용 쉽게 설명","결산서,손익계산서,재무상태표,대의원,설명","edu","member","대의원들에게 올해 결산서의 주요 내용을 쉽게 풀어 설명할 자료가 필요함. 결산서 주요 숫자는 이 질문 아래에 따로 붙여 넣을 예정.","숫자는 붙인 자료 그대로만 쓰세요. 자료에 없는 평가나 내년 전망은 덧붙이지 마세요."),
+ T("m29","mgmt","업무용 차량 관리 점검","차량,업무용차량,운행일지,차량관리,총무","check","staff","조합 업무용 차량의 운행일지, 보험, 정기검사, 열쇠 관리 상태를 한 번에 점검하고 싶음.","보험 만기와 검사 기한은 [확인 필요]로 두세요. 운행 기준은 차량 관리 규정을 따르므로 [규정 확인]으로 두세요."),
+ T("m30","mgmt","명절 기념품 배부 계획","명절,기념품,배부,선물,설날","table","staff","설 명절에 조합원 기념품을 마을별로 나눠 드릴 계획표. 수량과 배부 날짜는 아직 정하지 않음.","수량·예산은 빈칸으로 두세요. 선거 기간 기부 행위 제한 등 지켜야 할 기준은 [규정 확인]으로 표시해 주세요."),
+ T("m31","mgmt","문서 보존·폐기 정리","문서,보존기간,폐기,문서고,기록물","table","staff","연초에 문서고를 정리하며 보존 기간이 지난 문서를 골라 폐기 목록을 만들어야 함.","문서별 보존 기간은 문서관리 규정을 따르므로 [규정 확인]으로 두세요. 폐기는 결재 뒤에 한다는 점을 넣어 주세요."),
+ T("m32","mgmt","새 조합원 환영 문자","신규조합원,환영,가입,조합원혜택,인사","sms","member","이번 달 새로 가입한 조합원에게 보내는 환영 인사 문자. 조합원 혜택과 교육 일정은 아직 확인하지 않음.","혜택과 배당 내용은 지어내지 말고 '자세한 내용은 창구에서 안내'로 맺어 주세요."),
+ T("a6","audit","불시 시재검사 준비","불시검사,시재검사,중요증서,금고,감사","check","staff","감사 담당이 지점에 예고 없이 나가 현금 시재와 중요증서 재고를 검사하기 전에 준비할 것과 검사 순서를 정리하고 싶음.","검사 주기와 보유 한도는 내부 규정을 따르므로 [규정 확인]으로 두세요. 금액은 빈칸으로 두고, 부족·과잉의 책임은 판정하지 마세요."),
+ T("a7","audit","명령휴가 시행 안내","명령휴가,순환근무,사고예방,내부통제,휴가","notice","staff","금융사고 예방을 위한 명령휴가를 올해도 시행한다고 직원들에게 알리는 공지. 대상 직원과 시행 기간은 아직 정하지 않음.","대상·기간·업무 대행 방법은 내부 규정을 따르므로 [규정 확인]으로 두세요. 직원을 의심하는 말투는 피해 주세요."),
+ T("a8","audit","자체감사 지적사항 정리","자체감사,지적사항,감사결과,감사보고,감사메모","report","boss","지점 자체감사에서 적은 메모를 지적사항 보고서 초안으로 정리해야 함. 감사 메모는 이 질문 아래에 따로 붙여 넣을 예정.","메모에 없는 사실은 덧붙이지 마세요. 위반 여부 판정이나 징계 수위는 쓰지 말고 [감사인 판단]으로 두세요."),
+ T("a9","audit","감사 지적 조치계획","조치계획,지적사항,시정,개선,감사후속","table","staff","자체감사에서 지적받은 사항마다 조치 내용과 담당, 완료 예정일을 정리해 감사 부서에 내야 함. 지적 내용은 이 질문 아래에 따로 붙여 넣을 예정.","이미 조치한 것처럼 단정하지 말고, 정하지 않은 담당·기한은 [미정]으로 두세요."),
+ T("a10","audit","감사 수검 자료 준비","수검,정기감사,중앙회감사,감사자료,준비","table","staff","중앙회 정기감사를 앞두고 부서별로 준비할 자료와 담당, 제출 기한을 정리해야 함. 요구 자료 목록은 감사 요청 문서를 받아 채울 예정.","요구 자료 이름과 기한은 지어내지 말고 [확인 필요]로 두세요."),
+ T("a11","audit","직무분리·권한 점검","직무분리,권한,결재,내부통제,전결","check","staff","작은 지점에서 한 직원이 거래 입력과 승인을 함께 하는 일이 없는지 직무분리와 전결 권한을 점검하고 싶음.","전결 기준과 승인 한도는 내부 규정을 따르므로 [규정 확인]으로 두세요. 위반 여부를 판정하지 말고 확인 항목만 적어 주세요."),
+ T("a12","audit","고령 고객 보호 교육","고령고객,금융소비자,적합성,설명의무,가족동석","edu","staff","금융소비자보호 담당이 창구 직원들에게 고령 고객에게 상품을 권할 때 지켜야 할 확인 절차와 기록 방법을 교육하려 함.","보호 대상 나이 기준과 절차는 [규정 확인]으로 두세요. 법 조항 번호는 쓰지 말고, 고령 고객을 낮춰 보는 표현은 피해 주세요."),
+ T("a13","audit","월간 민원 접수 요약","민원,민원현황,소비자보호,접수,처리결과","summary","boss","이번 달 접수된 민원의 내용과 처리 결과를 금융소비자보호 담당이 요약해 보고해야 함. 민원 목록은 이 질문 아래에 따로 붙여 넣을 예정.","고객 이름·연락처는 빼고 쓰세요. 누구 잘못인지 판정하지 말고, 자료에 없는 내용은 덧붙이지 마세요."),
+ T("a14","audit","감사 자료 요청 공문","감사자료,자료요청,업무연락,감사준비,제출","doc","staff","다음 달 자체감사를 앞두고 감사 부서가 대상 지점에 미리 낼 자료 목록과 제출 방법을 알리는 업무연락. 감사 기간과 제출 기한은 아직 정하지 않음.","감사 기간·제출 기한은 [확인 필요]로 두세요. 문서번호와 날짜는 비워 두고, 지점을 의심하는 말투는 피해 주세요."),
+ T("a15","audit","고객확인 재이행 안내","고객확인,CDD,재이행,정보갱신,자금세탁방지","sms","member","고객확인 주기가 돌아온 고객에게 신분증을 가지고 창구에 들러 직업·거래 목적 정보를 다시 확인해 달라고 안내하는 문자.","확인 주기와 필요 서류는 [규정 확인]으로 두세요. 거래가 막힌다고 겁주는 말은 넣지 말고, 의심거래 보고 같은 내부 절차는 쓰지 마세요."),
+ T("a16","audit","의심거래 징후 점검표","의심거래,STR,자금세탁,징후,보고","check","staff","창구 직원이 평소 거래에서 의심거래 징후를 알아챌 수 있게 점검 항목을 정리하고 싶음.","보고 기준과 기한은 [규정 확인]으로 두세요. 직원이 보고 여부를 혼자 결정하지 않고 담당 책임자에게 알린다는 점을 넣어 주세요. 특정 고객을 의심하는 예시는 만들지 마세요."),
+ T("a17","audit","고액현금거래 보고 설명","고액현금,CTR,현금거래,보고제도,자금세탁방지","edu","staff","창구 신규 직원이 고액현금거래 보고 제도가 무엇인지, 의심거래 보고와 무엇이 다른지 헷갈려 함.","기준 금액과 보고 기한은 지어내지 말고 [확인 필요]로 두세요. 법 조항 번호는 쓰지 마세요."),
+ T("a18","audit","개인정보 동의서 쉽게 설명","동의서,개인정보,수집동의,제3자제공,설명","edu","member","대출·공제 서류의 개인정보 수집·이용 동의서를 어르신 고객이 이해하기 쉽게 풀어 설명하고 싶음. 동의서 문구는 이 질문 아래에 따로 붙여 넣을 예정.","동의서에 없는 내용은 덧붙이지 마세요. 필수와 선택 항목을 구분해 주고, 선택 항목을 꼭 동의해야 하는 것처럼 쓰지 마세요."),
+ T("a19","audit","감사 면담 시작 말씀","감사면담,면담,확인조사,감사인,진술","script","staff","감사인이 지적 사항과 관련해 담당 직원과 면담을 시작할 때 취지와 진행 방식을 차분히 설명하고 싶음.","직원을 이미 잘못한 사람처럼 대하는 말은 넣지 마세요. 면담 기록·비밀 유지 절차는 [규정 확인]으로 두고, 결과를 미리 말하지 마세요."),
+ T("a20","audit","정보 유출 초동 대응","유출,오발송,개인정보사고,초동조치,신고","check","staff","직원이 조합원 명단이 든 파일을 잘못된 사람에게 메일로 보낸 것을 알았을 때 바로 해야 할 일을 순서대로 정리하고 싶음.","신고 대상과 기한은 [규정 확인]으로 두세요. 축소하거나 숨기라는 표현은 넣지 말고, 먼저 상급자와 담당 부서에 알린다는 점을 넣어 주세요."),
+ T("a21","audit","개인정보 기초 교육","개인정보교육,정보보호,조합원명부,교육,보안","edu","staff","조합원 명부와 고객 서류를 자주 다루는 직원들에게 개인정보 다룰 때 지킬 기본을 짧게 교육하고 싶음.","법 조항 번호와 과태료 금액은 지어내지 마세요. 실제 개인정보처럼 보이는 예시는 만들지 마세요."),
+ T("a22","audit","자점감사 실시 계획","자점감사,자체점검,영업점,점검계획,분기","table","staff","분기마다 지점이 스스로 하는 자점감사의 점검 분야와 점검자, 일정을 표로 짜야 함. 점검 분야와 일정은 아직 정하지 않음.","점검 분야와 주기는 내부 규정을 따르므로 [규정 확인]으로 두세요. 자기 업무를 자기가 점검하지 않도록 점검자 칸을 따로 두세요."),
+ T("a23","audit","지적사항 소명서","소명서,소명,지적사항,의견제출,감사","doc","boss","자체감사 지적 사항 가운데 사정이 있었던 건에 대해 담당 부서가 소명서를 내야 함. 지적 내용과 당시 사정 메모는 이 질문 아래에 따로 붙여 넣을 예정.","메모에 적힌 사실만 쓰고, 지적이 틀렸다고 단정하거나 남 탓하는 표현은 피해 주세요. 받아들여질지는 감사인이 판단한다는 점을 지켜 주세요."),
+ T("a24","audit","부조리 신고 창구 안내","내부신고,제보,부조리,신고창구,청렴","notice","staff","임직원 부조리나 규정 위반을 알릴 수 있는 내부 신고 창구를 다시 안내하는 공지.","신고자 보호 내용과 신고 방법은 내부 규정을 따르므로 [규정 확인]으로 두세요. 포상 금액은 지어내지 마세요."),
+ T("a25","audit","명절 청렴 당부","청렴,명절,선물,향응,이해충돌","sms","staff","명절을 앞두고 거래처·조합원에게 선물이나 향응을 받지 말자고 직원들에게 보내는 당부 문자.","허용 금액 같은 기준은 지어내지 말고 [규정 확인]으로 두세요. 직원을 의심하는 말투는 피해 주세요."),
+ T("a26","audit","수탁업체 점검 요청","수탁업체,위탁,개인정보위탁,점검,문자발송","doc","ext","조합원 안내 문자 발송을 맡긴 업체에 개인정보 관리 상태 점검과 자료 제출을 요청하는 공문. 제출 기한은 아직 정하지 않음.","점검 항목은 위탁 계약서와 내부 규정을 따르므로 [규정 확인]으로 두세요. 문서번호와 날짜는 비워 두세요."),
+ T("a27","audit","리스크 현황 보고","리스크,연체율,건전성,리스크관리위원회,한도","report","boss","분기 리스크관리위원회에 올릴 연체·건전성 현황 보고 자료의 틀이 필요함. 분기 숫자는 이 질문 아래에 따로 붙여 넣을 예정.","숫자는 붙인 자료 그대로만 쓰세요. 관리 한도와 기준은 [규정 확인]으로 두고, 전망을 단정하지 마세요."),
+ T("a28","audit","대출 서류 사후점검","여신,사후점검,대출서류,자서,담보","check","staff","대출을 내준 뒤 서류에 자필 서명·담보 서류·본인 확인 기록이 빠짐없이 있는지 사후 점검하고 싶음.","필수 서류 목록은 여신 규정을 따르므로 [규정 확인]으로 두세요. 대출이 적정했는지 판정하지 말고 확인 항목만 적어 주세요."),
+ T("a29","audit","준법 점검 결과 통보","준법감시,점검결과,통보,업무연락,시정요구","doc","staff","준법감시 담당이 지점 점검 결과와 시정 요청 사항을 알리는 업무연락. 점검 메모는 이 질문 아래에 따로 붙여 넣을 예정.","메모에 없는 지적은 덧붙이지 마세요. 제재 내용이나 수위는 지어내지 말고, 회신 기한은 [확인 필요]로 두세요."),
+ T("a30","audit","광고물 준법 심의","광고심의,광고,전단,준법감시,금융광고","check","staff","예금 특판 전단과 안내 문자를 내보내기 전에 준법감시 담당이 빠진 표시 문구나 부풀린 표현이 없는지 점검하고 싶음.","필수 표시 문구와 심의 절차는 [규정 확인]으로 두세요. 금리와 혜택 숫자는 지어내지 마세요."),
+ T("i5","input","외상 대금 결제 안내","외상,결제,대금,영농자재,결제일","sms","member","봄철에 외상으로 비료·농약을 가져간 조합원에게 결제일이 다가온다고 미리 알리는 문자. 결제 금액과 결제일은 아직 확인하지 않음.","금액·결제일·이자율은 지어내지 말고 [확인 필요]로 두세요. 독촉이나 겁주는 표현 없이 정중하게 써 주세요."),
+ T("i6","input","외상 미수금 현황 보고","미수금,외상,채권,회수,연말","report","boss","연말 결산 전에 영농자재 외상 미수금 현황과 회수 계획을 상무님께 보고할 초안. 미수금 숫자와 업체·조합원별 내역은 내부 자료에서 직접 채울 예정.","미수금 금액·건수·회수율은 지어내지 말고 빈칸으로 두세요. 대손 처리나 법적 조치 여부는 단정하지 말고 [규정 확인]을 붙여 주세요."),
+ T("i7","input","농약 판매기록 작성법","판매기록,농약판매,기록부,구매자,신규교육","edu","staff","자재센터에 새로 온 직원에게 농약을 팔 때 판매 기록을 남기는 방법과 이유를 설명하는 자료.","기록해야 하는 항목과 보관 기간은 지어내지 말고 [규정 확인]으로 두세요. 법 조항 번호는 쓰지 마세요."),
+ T("i8","input","PLS 제도 쉽게 설명","PLS,잔류농약,등록농약,허용기준,농약구입","edu","member","농약을 사러 온 어르신 조합원에게, 키우는 작물에 등록되지 않은 농약을 쓰면 안 되는 까닭을 쉽게 설명하는 자료.","잔류 허용 기준 숫자와 과태료는 지어내지 말고 [확인 필요]로 두세요. 어떤 농약이 어느 작물에 등록됐는지는 '제품 표시와 판매 직원 확인'으로 안내해 주세요."),
+ T("i9","input","비료 신청서 취합표","신청서,취합,비료,영농회,마을별","table","staff","마을 영농회장님들이 모아 온 비료 신청서를 마을별·품목별로 정리할 취합표 틀. 수량은 아직 다 들어오지 않음.","조합원 이름 대신 [신청자] 자리로 두고, 수량과 금액 칸은 빈칸으로 두세요."),
+ T("i10","input","자재 입고 지연 안내","입고,지연,주문,상토,늦어짐","sms","member","조합원들이 주문한 상토가 공급처 사정으로 늦게 들어온다고 알리는 문자. 새 입고 예정일은 아직 확인하지 않음.","입고 예정일은 [확인 필요]로 두고, 지연 원인을 지어내지 마세요. 보상이나 할인 약속은 넣지 마세요."),
+ T("i11","input","자재 배달 서비스 안내","배달,배송,자재센터,운반,주문","notice","member","무거운 비료 포대를 옮기기 힘든 고령 조합원을 위해 자재센터 배달 서비스를 알리는 안내문. 배달 지역과 요금은 아직 정하지 않음.","배달 가능 지역·최소 주문량·요금은 [확인 필요]로 두세요.",{"notice":"큰 글씨로 붙일 수 있게 짧은 문장으로 써 주세요."}),
+ T("i12","input","자재 견적 요청 공문","견적,단가,업체,거래처,공문,납품","doc","ext","내년 봄 영농철에 쓸 비닐·차광망 같은 농자재를 들여오기 전에 거래 업체 몇 곳에 견적을 요청하는 공문. 품목별 수량은 아직 정하지 않음.","문서번호와 날짜는 비워 두고, 수량·단가·납기는 지어내지 말고 빈칸으로 두세요."),
+ T("i13","input","계통·자체구매 비교","계통구매,자체구매,구매방식,비교,조달","report","boss","상토를 계통구매로 들일지 지역 업체에서 자체구매할지 비교해 상무님께 올릴 자료. 가격과 조건은 내부 자료로 채울 예정.","가격·납기·결제 조건은 지어내지 말고 빈칸으로 두세요. 어느 쪽이 낫다고 결정하지 말고 판단할 기준과 확인할 점을 정리해 주세요."),
+ T("i14","input","남은 농약 반품 응대","반품,교환,환불,남은농약,미개봉","script","member","조합원이 농사철이 끝나 쓰고 남은 농약을 반품하고 싶다고 창구에 가져옴. 개봉 여부는 아직 확인하지 않음.","반품·교환 기준은 '자재센터 기준을 따름'으로 두고 지어내지 마세요. 개봉한 농약은 안전을 먼저 안내하고, 반품을 약속하지 마세요.",{"script":"인사 → 제품 상태 확인 → 기준 안내 → 다음 할 일 순서로 말해 주세요."}),
+ T("i15","input","빈 농약병 수거 안내","폐농약,빈병,수거,농약병,농약봉지","notice","member","마을마다 쌓인 빈 농약병과 농약 봉지를 모아 가는 수거 행사 안내문. 수거 날짜와 장소는 아직 정하지 않음.","수거 일정·장소·보상금 여부는 [확인 필요]로 두세요. 남은 농약을 하수구나 땅에 버리지 말라는 안전 내용을 넣어 주세요."),
+ T("i16","input","장마철 창고 보관 점검","장마,습기,보관,창고,비료굳음","check","staff","장마 전에 자재 창고의 비료가 습기에 굳거나 농약 포장이 젖지 않게 점검할 항목 정리.","보관 온도·습도 같은 기준 숫자는 지어내지 말고 [확인 필요]로 두세요."),
+ T("i17","input","병해충 약 문의 응대","병해충,상담,약추천,진딧물,고추","script","staff","조합원이 고추밭에 벌레가 생겼다며 무슨 약을 사야 하는지 물을 때, 판매 직원이 먼저 확인할 질문과 말 순서.","특정 약제 이름이나 처방을 지어내지 마세요. 작물 등록 여부와 제품 표시 확인을 강조하고, 판단이 어려우면 지도 부서나 농업기술센터로 연결하는 말을 넣어 주세요."),
+ T("i18","input","자재 판매 실적 보고","실적,판매실적,월보,전년대비,매출","report","boss","이번 달 영농자재 품목별 판매 실적을 전년과 비교해 보고하는 초안. 실적 숫자는 이 질문 아래에 따로 붙여 넣을 예정.","숫자는 붙여 넣은 자료에 적힌 그대로만 쓰고, 늘고 준 원인은 단정하지 말고 [확인 필요]를 붙여 주세요."),
+ T("i19","input","재고 실사 결과 정리","실사결과,재고차이,결산,차이,재고","summary","boss","연말 재고 실사에서 장부와 실제 수량이 다른 품목이 나와 결과를 요약해야 함. 실사 결과표는 이 질문 아래에 따로 붙여 넣을 예정.","자료에 없는 수량을 덧붙이지 말고, 차이가 난 원인은 단정하지 말고 '확인할 점'으로 적어 주세요."),
+ T("i20","input","판매기한 지난 농약 정리","유효기간,경과농약,재고정리,기한임박,농약","check","staff","판매대와 창고에서 판매기한이 다가오거나 지난 농약을 찾아 따로 모으는 점검 순서.","판매 가능 기간과 처리 방법은 지어내지 말고 [규정 확인]으로 두세요."),
+ T("i21","input","유기질비료 신청 안내","유기질비료,퇴비,지원사업,신청,보조","notice","member","지자체 지원 유기질비료(퇴비) 신청 접수를 알리는 안내문. 신청 기간과 지원 내용은 아직 확인하지 않음.","지원 단가·지원 비율·신청 자격은 지어내지 말고 [확인 필요]로 두세요."),
+ T("i22","input","새로 들인 자재 소개","신상품,신규자재,친환경자재,입고,소개","sms","member","자재센터에서 새로 취급하게 된 친환경 농자재를 조합원에게 알리는 문자. 가격과 성분은 아직 확인하지 않음.","효과를 과장하거나 '수확이 늘어난다'처럼 단정하지 마세요. 가격과 성분은 [확인 필요]로 두세요."),
+ T("i23","input","외상 거래 시작 안내","외상약정,외상거래,신규,약정서,구비서류","script","member","처음으로 영농자재를 외상으로 사고 싶다는 조합원에게 필요한 절차와 서류를 안내하는 말.","외상 한도·이자·보증 조건은 지어내지 말고 [규정 확인]으로 두세요. 외상이 된다고 미리 약속하지 마세요."),
+ T("i24","input","봄철 자재 가격표 틀","가격표,단가표,품목,규격,판매가","table","staff","봄 영농철 전에 판매대에 붙이고 직원끼리도 볼 주요 자재 가격표 틀(품목·규격·판매가·비고). 가격은 내부 자료로 채울 예정.","가격과 규격 칸은 빈칸으로 두고, 품목 이름도 예시라고 표시해 주세요."),
+ T("i25","input","농약 판매대 진열 점검","진열,판매대,분리진열,제초제,자재센터","check","staff","철이 바뀌어 농약 판매대를 다시 정리할 때 제초제·살충제 분리 진열과 안전 표시를 점검할 항목.","진열 기준은 지어내지 말고 [규정 확인]으로 두세요."),
+ T("i26","input","파손 자재 반품 공문","반품요청,파손,불량,업체,교환","doc","ext","거래 업체에서 들어온 비료 일부 포대가 찢어져 들어와 반품·교환을 요청하는 공문. 파손 수량은 아직 다 세지 않음.","문서번호와 날짜는 비워 두고, 수량과 금액은 빈칸으로 두세요. 업체 잘못이라고 단정하지 마세요."),
+ T("i27","input","영농철 영업시간 안내","영업시간,주말영업,연장,자재센터,영농철","notice","member","봄 영농철 동안 자재센터를 이른 아침과 주말에도 연다고 알리는 안내문. 정확한 시간은 아직 정하지 않음.","영업 시간과 기간은 [확인 필요]로 두세요."),
+ T("i28","input","비료 포대 표시 읽기","비료성분,포대,표시,질소,신규교육","edu","staff","신규 직원이 조합원 질문에 답할 수 있게 비료 포대에 적힌 성분 표시 읽는 법을 알려 주는 자료.","성분 수치 예시를 지어내지 말고 '실제 포대 표시를 보고 확인'으로 안내해 주세요."),
+ T("i29","input","연간 구매 이용실적 안내","이용고,구매실적,이용실적,연말,자재구매","sms","member","연말에 조합원별 영농자재 구매 이용실적을 확인할 수 있다고 알리는 문자. 확인 방법은 창구 방문으로 정함.","이용고 배당률이나 금액은 지어내지 말고 [확인 필요]로 두세요."),
+ T("i30","input","자재 수요 조사 결과 정리","수요조사,내년,결과,영농회,품목","summary","boss","영농회장님들을 통해 받은 내년 영농자재 수요 조사 결과를 요약해야 함. 조사 결과는 이 질문 아래에 따로 붙여 넣을 예정.","자료에 없는 수량이나 품목을 덧붙이지 말고, 숫자는 자료에 적힌 그대로만 쓰세요."),
+ T("f6","farm","농기계 반납 점검표","반납,임대,점검,파손,농기계","check","staff","임대해 간 트랙터·관리기를 돌려받을 때 직원이 상태를 확인할 항목 정리.","손상 책임이나 수리비 부담은 판단하지 말고 [규정 확인]으로 두세요."),
+ T("f7","farm","임대 농기계 파손 응대","파손,고장,수리비,임대,배상","script","member","조합원이 빌려 간 농기계 작업기가 작업 중에 부러졌다며 걱정스럽게 찾아옴. 파손 원인은 아직 확인하지 않음.","배상 금액이나 책임을 단정하지 마세요. 규정 확인 후 다시 안내한다는 흐름으로 하고, 겁주는 말은 넣지 마세요."),
+ T("f8","farm","수리센터 접수 안내","수리,수리센터,접수,대기,정비","sms","member","봄철 농기계 수리 접수가 몰려 대기가 길어진다고 미리 알리는 문자. 예상 대기 기간은 아직 확인하지 않음.","수리 기간과 비용은 [확인 필요]로 두고, 언제까지 고쳐 준다고 약속하지 마세요."),
+ T("f9","farm","마을 순회수리 안내","순회수리,출장수리,마을,정비,점검","notice","member","영농철 전에 수리센터 직원이 마을을 돌며 농기계를 점검·수리해 주는 행사 안내문. 일정과 마을 순서는 아직 정하지 않음.","일정·장소와 무상으로 해 주는 범위는 [확인 필요]로 두세요."),
+ T("f10","farm","겨울철 농기계 보관 요령","보관,겨울,월동,배터리,정비","edu","member","농사를 마친 조합원이 겨울 동안 트랙터·이앙기를 탈 없이 보관하는 방법을 쉽게 알려 주는 자료.","오일 종류와 교체 주기는 지어내지 말고 '제조사 설명서를 따르세요'로 안내해 주세요."),
+ T("f11","farm","임대 예약 배정표","예약현황,배정,임대일정,기종,대기","table","staff","다음 주 농기계 임대 예약을 기종별·날짜별로 배정하는 표 틀. 예약 내역은 내부 자료로 채울 예정.","조합원 이름 대신 [예약자]로 쓰고, 기종별 보유 대수는 빈칸으로 두세요."),
+ T("f12","farm","임대사업 실적 보고","임대실적,가동률,상반기,보고,농기계은행","report","boss","상반기 농기계 임대 실적과 고장·수리 현황을 보고하는 초안. 실적 자료는 이 질문 아래에 따로 붙여 넣을 예정.","숫자는 붙여 넣은 자료 그대로만 쓰고, 기종 추가 구입 같은 결정은 '건의' 형태로만 적어 주세요."),
+ T("f13","farm","임대 이용자 의견 정리","설문,의견,건의,임대,만족도","summary","boss","농기계 임대를 이용한 조합원 설문에서 나온 의견과 건의를 요약해야 함. 설문 응답은 이 질문 아래에 따로 붙여 넣을 예정.","응답에 없는 의견을 덧붙이지 말고, 비율이나 숫자는 자료에 적힌 그대로만 쓰세요."),
+ T("f14","farm","모판 찾아가는 날 안내","모판,수령,찾아가기,육묘장,출하","sms","member","육묘장에서 키운 벼 모판을 마을별로 찾아가는 날을 알리는 문자. 날짜와 시간은 아직 확인하지 않음.","날짜·시간은 [확인 필요]로 두고, 날씨와 모 생육에 따라 바뀔 수 있다는 점을 넣어 주세요."),
+ T("f15","farm","육묘장 일손 모집","인력,일손,파종,모집,육묘장","notice","member","육묘장 파종 작업에 며칠 동안 일손을 도울 분을 모집하는 안내문. 근무 기간과 일당은 아직 정하지 않음.","일당·근무 시간·기간은 지어내지 말고 [확인 필요]로 두세요."),
+ T("f16","farm","모 생육 문제 응대","생육,모불량,항의,누렇게,육묘","script","member","육묘장에서 받아 간 모가 누렇게 변했다며 조합원이 항의 전화를 함. 원인은 아직 확인하지 않음.","원인을 단정하지 말고, 보상 약속은 넣지 마세요. 현장 확인과 지도 부서 연결을 안내해 주세요."),
+ T("f17","farm","육묘장 작업 점검표","파종,싹틔우기,온도,육묘장,점검","check","staff","볍씨 소독부터 싹틔우기·파종까지 단계마다 육묘장 직원이 확인할 항목 정리.","온도·일수 같은 기준 숫자는 지어내지 말고 [확인 필요]로 두세요."),
+ T("f18","farm","채소 모종 주문 접수표","모종,고추모,배추모,주문,접수","table","staff","고추·배추 모종 주문을 받아 품종·수량·찾아갈 날을 적을 접수표 틀.","주문자 이름 대신 [주문자]로 두고, 가격과 수량 칸은 빈칸으로 두세요."),
+ T("f19","farm","드론 방제 신청 접수","드론,방제신청,필지,신청서,무인헬기","notice","member","개별 논밭에 드론 방제를 맡기고 싶은 조합원에게 신청 방법을 알리는 안내문. 요금과 접수 기간은 아직 정하지 않음.","요금·약제·접수 기간은 지어내지 말고 [확인 필요]로 두세요."),
+ T("f20","farm","방제 작업자 안전교육","보호구,중독,방제단,안전,작업자","edu","staff","공동방제단 작업자와 드론 조종자에게 방제 전후 보호구 착용과 안전 수칙을 알려 주는 자료.","약제 사용량은 '제품 표시를 따르세요'로 두고, 중독 증상과 처치는 단정하지 말고 '즉시 119나 의료기관에 연락'으로 안내해 주세요."),
+ T("f21","farm","방제 전 이웃 알림","사전알림,양봉,주민,드론,비산","sms","member","드론 방제 전에 인근 양봉 농가와 주민에게 미리 알리는 문자. 방제 날짜와 구역은 아직 확인하지 않음.","약제 이름과 영향은 단정하지 말고, 날짜·구역은 [확인 필요]로 두세요. 날씨로 일정이 바뀔 수 있다는 점을 넣어 주세요.",{"sms":"짧은 문자(90자 안팎) 하나와 긴 문자 하나, 두 가지로 주세요."}),
+ T("f22","farm","방제 작업 일지 정리","작업일지,방제결과,면적,공동방제,정리","summary","boss","공동방제단이 일주일 동안 적은 작업 메모를 마을별 방제 면적과 문제점으로 요약해야 함. 메모는 이 질문 아래에 따로 붙여 넣을 예정.","메모에 없는 면적·숫자를 덧붙이지 말고, 적힌 그대로만 쓰세요."),
+ T("f23","farm","방제 피해 민원 응대","약해,비산,피해,민원,방제","script","member","드론 방제 뒤 옆 밭 작물 잎이 탔다며 이웃 농가가 민원을 제기함. 원인은 아직 확인하지 않음.","원인·책임·보상을 단정하거나 약속하지 마세요. 현장 확인 후 다시 연락드린다는 흐름으로 해 주세요."),
+ T("f24","farm","방제 협조 요청 공문","협조,공문,읍면사무소,농업기술센터,방제","doc","ext","벼 공동방제를 앞두고 읍·면사무소와 농업기술센터에 일정 공유와 주민 안내 협조를 요청하는 공문. 방제 일정은 아직 정하지 않음.","문서번호와 날짜는 비워 두고, 방제 일정·면적은 [확인 필요]로 두세요."),
+ T("f25","farm","면세유 배정 안내","면세유,농업용,배정,경유,등유","sms","member","농업용 면세유 배정 신청과 주유 방법을 알리는 문자. 배정량과 신청 기간은 아직 확인하지 않음.","배정량·가격·자격은 지어내지 말고 [확인 필요]로 두세요. 농업용 외 사용 금지 안내는 겁주지 말고 [규정 확인]을 붙여 짧게 넣어 주세요."),
+ T("f26","farm","면세유 판매 직원 교육","면세유,판매확인,부정유통,주유원,신규교육","edu","staff","주유소에 새로 온 직원에게 면세유를 팔 때 확인할 것과 기록 방법을 알려 주는 자료.","확인 절차와 처벌 내용은 지어내지 말고 [규정 확인]으로 두세요. 법 조항 번호는 쓰지 마세요."),
+ T("f27","farm","가스·등유 배달 안내","LPG,가스,등유,배달,난방","notice","member","겨울철 LPG 가스와 난방용 등유 배달 주문 방법을 알리는 안내문. 가격과 배달 가능 지역은 아직 확인하지 않음.","가격·배달 지역·주문 마감 시간은 [확인 필요]로 두세요. 가스 안전 기준 숫자는 지어내지 마세요."),
+ T("f28","farm","가스 누출 전화 응대","가스누출,냄새,긴급,LPG,전화응대","script","staff","고객이 집에서 가스 냄새가 난다고 주유소·가스 판매소에 전화했을 때 직원이 하는 말과 순서.","안전 조치를 먼저 안내하고, 누출 원인이나 위험 정도를 단정하지 마세요. 긴급 연락처는 [확인 필요]로 두세요.",{"script":"안전 확인 → 지금 바로 할 일 → 연결할 곳 순서로 짧게 말해 주세요."}),
+ T("f29","farm","주유소 월간 판매 보고","주유소,판매량,유종,월보,실적","report","boss","이번 달 주유소 유종별 판매량과 전년 같은 달 비교를 보고하는 초안. 판매 자료는 이 질문 아래에 따로 붙여 넣을 예정.","숫자는 붙여 넣은 자료 그대로만 쓰고, 유가 전망이나 원인은 단정하지 마세요."),
+ T("f30","farm","농기계 부품 견적 요청","부품,견적,납기,수리센터,업체","doc","ext","수리센터에서 자주 쓰는 농기계 소모 부품을 미리 들여놓으려고 부품 업체에 견적과 납기를 요청하는 공문. 품목과 수량은 아직 정하지 않음.","문서번호와 날짜는 비워 두고, 부품 규격·수량·단가는 빈칸으로 두세요."),
+ T("f31","farm","유류 입고 검수 점검","입고,탱크로리,유류,검수,저장탱크","check","staff","탱크로리로 유류가 들어올 때 주유소 직원이 입고 전후로 확인할 항목 정리.","법정 기준과 수치는 지어내지 말고 [확인 필요]로 표시해 주세요."),
+ T("s6","sales","수매 대금 지급 안내","수매대금,대금,지급,정산,벼수매,우선지급금","sms","member","벼 수매에 참여한 조합원에게 수매 대금 지급 시기와 정산 방법을 알림. 지급일과 금액 산정 방식은 아직 확인하지 않음.","지급일·단가·금액은 지어내지 말고 [확인 필요]로 두세요. 추가 지급이나 정산금이 더 나온다고 단정하지 마세요.",{"sms":"짧은 문자(90자 안팎) 하나와 긴 문자 하나, 두 가지로 주세요."}),
+ T("s7","sales","계약재배 농가 모집","계약재배,모집,콩,양파,약정,재배계약","notice","member","내년 콩 계약재배에 참여할 농가를 모집하는 안내문. 모집 면적, 계약 단가, 신청 기간은 아직 정하지 않음.","계약 단가·면적·지원 내용은 지어내지 말고 [확인 필요]로 두세요. 판매나 소득을 보장한다고 단정하지 마세요."),
+ T("s8","sales","계약재배 약정 설명","계약재배,약정서,계약서,설명,의무","edu","member","계약재배 약정서를 처음 받은 농가가 무슨 내용인지 묻는 상황. 약정서 내용은 이 질문 아래에 따로 붙여 넣을 예정.","약정서에 없는 조건을 덧붙이지 말고, 약정을 못 지켰을 때의 불이익은 약정서 문구 그대로만 옮겨 주세요. 법률 해석을 단정하지 말고 애매한 곳은 [규정 확인]으로 표시해 주세요."),
+ T("s9","sales","공선출하회 총회 자료","공선출하회,총회,작목반,실적,결산","report","member","연말 공선출하회 총회에서 회원 농가에게 올해 출하 실적과 내년 계획을 보고할 자료 뼈대. 실적 숫자는 조합 자료에서 채울 예정.","물량·금액·평균 단가는 지어내지 말고 빈칸으로 두세요. 내년 계획은 '안'으로 쓰고 확정된 것처럼 쓰지 마세요."),
+ T("s10","sales","월간 출하 실적 요약","출하실적,실적,월간,품목별,보고","summary","boss","품목별 이번 달 출하 실적을 상무님께 짧게 보고해야 함. 실적표 내용은 이 질문 아래에 따로 붙여 넣을 예정.","붙여 넣은 표에 있는 숫자만 쓰고, 증감률은 표에서 계산할 수 있을 때만 쓰세요. 원인이 추측이면 '추정'이라고 밝혀 주세요."),
+ T("s11","sales","APC 작업자 안전교육","APC,선별장,안전교육,지게차,컨베이어,작업자","edu","staff","수확기를 앞두고 선별장에 새로 온 단기 작업자에게 지게차·컨베이어 주변 안전 수칙을 알려 줌.","사고 통계와 법정 기준은 지어내지 말고 [확인 필요]로 두세요. 장비 조작법은 '장비 담당자 안내를 따름'으로 두세요."),
+ T("s12","sales","APC 가동 전 점검","APC,선별기,저온저장고,가동,점검,수확기","check","staff","사과 수확기 전에 선별기, 저온저장고, 포장 라인을 미리 점검하려 함.","저장 온도·습도 같은 기준 숫자는 [확인 필요]로 두고, 점검 주기는 설비 설명서와 내부 기준을 따르게 해 주세요."),
+ T("s13","sales","수매 현장 역할 분담표","수매,현장,역할분담,품위검사,계근,벼수매","table","staff","벼 수매 첫날 현장에서 접수, 계근, 품위 검사, 하차 안내, 대금 접수를 누가 맡을지 정리하려 함. 인원과 시간은 아직 정하지 않음.","실제 이름 대신 '직원 1·2·3'으로 쓰고, 인원과 시간은 빈칸으로 두세요."),
+ T("s14","sales","도매시장 출하 협조 공문","도매시장,공판장,출하,협조,공문,경매","doc","ext","추석 전 배 출하 물량이 몰릴 것으로 보여 도매시장 법인에 경매 일정과 하차 순서 협조를 요청하는 공문. 출하 물량과 날짜는 아직 정하지 않음.","문서번호·날짜·물량은 비워 두고, 상대 기관 이름은 [기관명]으로 두세요."),
+ T("s15","sales","납품 단가 조정 요청","납품단가,단가조정,가격,거래처,협상,공문","doc","ext","포장재값과 운송비가 올라 거래처에 납품 단가 조정을 요청하는 공문 초안. 조정 폭과 근거 자료는 조합 내부 자료에서 채울 예정.","인상 폭과 원가 숫자는 지어내지 말고 [확인 필요]로 두세요. 거래 중단 같은 압박 표현은 넣지 마세요."),
+ T("s16","sales","납품처 클레임 응대","클레임,납품,반품,품질불만,거래처,응대","script","ext","대형마트 바이어가 납품한 사과 일부에 멍이 있다며 연락해 옴. 원인과 물량은 아직 확인하지 않음.","원인을 확인하기 전에 잘못을 단정하거나 남 탓을 하지 마세요. 보상·반품 조건은 약속하지 말고 '확인 후 다시 연락'으로 맺어 주세요.",{"script":"사과 → 사실 확인 질문 → 지금 할 수 있는 조치와 다시 연락할 시점 순서로 말해 주세요."}),
+ T("s17","sales","클레임 경위 보고","클레임,경위서,재발방지,품질사고,보고","report","boss","납품처 품질 클레임이 생긴 경위와 재발 방지안을 보고해야 함. 통화 메모와 확인 내용은 이 질문 아래에 따로 붙여 넣을 예정.","메모에 없는 사실은 덧붙이지 말고, 책임 소재는 단정하지 말고 '확인 중'으로 써 주세요. 재발 방지안은 '안'으로 표시해 주세요."),
+ T("s18","sales","온라인몰 상품 소개글","온라인몰,상세페이지,상품소개,직거래,쇼핑몰,햅쌀","notice","member","조합 온라인몰에 올릴 햅쌀 상품 소개글. 품종, 도정일 표시, 용량별 가격은 아직 확인하지 않음.","가격·용량·품종은 [확인 필요]로 두세요. 건강 효능이나 '최고' 같은 과장 광고 표현은 쓰지 마세요."),
+ T("s19","sales","택배 배송 지연 안내","택배,배송,지연,온라인주문,산지직송","sms","member","산지 직송 복숭아 주문이 몰려 발송이 늦어지는 고객에게 보내는 안내. 새 발송 예정일은 아직 확인하지 않음.","발송 예정일은 [확인 필요]로 두고, 지킬 수 없는 날짜나 보상은 약속하지 마세요."),
+ T("s20","sales","수매 등급 이의 응대","등급,이의,항의,품위검사,수매,재검사","script","member","조합원이 벼 수매 등급이 작년보다 낮게 나왔다며 창구에서 항의함. 판정 근거는 아직 확인하지 않음.","등급을 바꿔 주겠다는 약속은 하지 마세요. 재검사 절차는 지어내지 말고 [규정 확인]으로 두세요. 조합원을 탓하는 말은 넣지 마세요.",{"script":"공감 → 판정 방법 설명 → 확인 절차 안내 순서로 말해 주세요."}),
+ T("s21","sales","출하 정산서 읽는 법","정산서,공선정산,수수료,운송비,공제","edu","member","처음 공선출하를 한 농가가 정산서에서 판매 금액, 수수료, 운송비, 포장재비가 어떻게 빠지는지 묻는 상황.","수수료율과 비용 숫자는 지어내지 말고 [확인 필요]로 두세요. 예시 숫자를 쓸 때는 '예시'라고 분명히 밝혀 주세요."),
+ T("s22","sales","작황 조사 결과 보고","작황,생육,현장조사,예상물량,보고","report","boss","마늘 수확 전에 주요 재배 농가를 돌며 작황을 살펴본 메모를 보고서로 정리. 메모 내용은 이 질문 아래에 따로 붙여 넣을 예정.","메모에 없는 수확량 예측이나 시세 전망은 덧붙이지 마세요. 추정은 '추정'이라고 밝혀 주세요."),
+ T("s23","sales","선별 작업자 모집 공고","작업자,모집,공고,선별,단기,아르바이트","notice","member","수확기 APC 선별 작업을 도울 단기 작업자를 지역 주민 가운데서 모집하는 공고. 근무 기간·시간·임금은 아직 정하지 않음.","임금과 근무 조건은 지어내지 말고 [확인 필요]로 두세요. 나이·성별을 제한하는 표현은 넣지 마세요."),
+ T("s24","sales","APC 입고 예약 안내","APC,입고,예약,순번,대기,공선","sms","member","수확기 APC 입고 차량이 한꺼번에 몰려 대기가 길어지자, 공선출하회 농가에게 마을별 입고 시간대 예약제를 알림. 시간대 배정과 시작일은 아직 정하지 않음.","시간대와 시작일은 [확인 필요]로 두세요. 예약을 안 하면 입고를 받지 않는다는 식의 불이익은 지어내지 마세요."),
+ T("s25","sales","주간 출하 계획표","출하계획,주간,물량,출하처,계획표","table","staff","다음 주 품목별 출하 물량과 출하처(도매시장, 대형마트, 온라인)를 한눈에 보는 표를 만들려 함. 물량은 농가 신청을 받아 채울 예정.","물량과 출하처 배정은 빈칸으로 두고, 표의 틀과 담당·확인 칸만 만들어 주세요.",{"table":"품목 · 출하처 · 예정 물량 · 담당 · 확인 열로 만들어 주세요."}),
+ T("s26","sales","잔류농약 검사 안내","잔류농약,검사,시료,안전성,출하전","sms","member","출하 전 잔류농약 검사를 위해 시료를 제출해 달라고 농가에 알림. 제출 기한과 장소는 아직 정하지 않음.","검사 기준과 부적합 시 조치는 지어내지 말고 [규정 확인]으로 두세요. 겁을 주는 표현 없이 써 주세요."),
+ T("s27","sales","납품 인증서류 점검","GAP,인증,이력,서류,납품,학교급식","check","staff","학교급식과 대형마트 납품 전에 거래처가 요구하는 인증서, 이력 정보, 검사 성적서가 빠짐없이 준비됐는지 확인하려 함.","인증 종류별 유효기간과 제출 기준은 지어내지 말고 [확인 필요]로 표시해 주세요."),
+ T("s28","sales","바이어 상담 메모 요약","바이어,상담,메모,거래처,납품조건,요약","summary","boss","새 거래처 바이어와 납품 조건을 상담한 메모를 상무님께 보고할 요약으로 정리. 메모 내용은 이 질문 아래에 따로 붙여 넣을 예정.","메모에 없는 조건이나 합의 내용을 덧붙이지 말고, 정해지지 않은 것은 [미정]으로 표시해 주세요."),
+ T("s29","sales","공선출하회 가입 상담","공선출하회,가입,공동선별,작목반,상담","script","member","개별로 출하하던 농가가 공선출하회에 들어오면 무엇이 달라지는지 창구에서 물어봄.","가입 조건과 회비는 [규정 확인]으로 두세요. 판매 가격이 더 높아진다고 단정하지 말고, 지켜야 할 의무도 함께 알려 주세요."),
+ T("s30","sales","쌀 재고 판매 확대안","쌀,재고,RPC,판매확대,판촉,보고","report","boss","RPC 쌀 재고가 예년보다 많이 남아 판매를 늘릴 방안을 보고해야 함. 재고 물량과 판매 실적은 조합 내부 자료로 채울 예정.","재고량·판매량·할인 폭은 지어내지 말고 빈칸으로 두세요. 효과를 단정하지 말고 방안마다 확인할 점을 적어 주세요."),
+ T("h6","mart","명절 선물세트 예약","선물세트,명절,예약,추석,설","sms","member","하나로마트 명절 선물세트 사전 예약 판매를 고객에게 알림. 품목, 예약 기간, 할인 내용은 아직 확인하지 않음.","가격과 할인율은 [가격] 자리로 두고, '최저가' 같은 과장 표현은 쓰지 마세요.",{"sms":"짧은 문자(90자 안팎) 하나와 긴 문자 하나, 두 가지로 주세요."}),
+ T("h7","mart","단체 선물 주문 상담","단체주문,선물세트,기업,대량주문,상담","script","ext","지역 업체 총무 담당자가 명절 선물세트 단체 주문을 전화로 문의함. 수량별 할인과 배송 가능 여부는 아직 확인하지 않음.","할인율·배송비·마감일은 약속하지 말고 [확인 필요]로 두세요.",{"script":"인사 → 필요한 수량·예산·배송지 질문 → 확인 후 회신 약속 순서로 말해 주세요."}),
+ T("h8","mart","신규 출하 농가 교육","로컬푸드,신규농가,출하교육,등록,바코드","edu","member","로컬푸드 직매장에 처음 출하하는 농가에게 등록, 바코드 라벨 출력, 진열, 정산까지 한 번에 설명하려 함.","수수료율과 출하 자격은 지어내지 말고 [규정 확인]으로 두세요. 기기 화면은 [화면에서 확인]을 붙여 주세요."),
+ T("h9","mart","출하 농가 정산 안내","정산,로컬푸드,출하농가,판매대금,수수료","sms","member","로컬푸드 직매장 출하 농가에게 이번 달 판매 대금 정산 일정과 정산 내역 확인 방법을 알림. 정산일은 아직 확인하지 않음.","정산일·수수료율·금액은 [확인 필요]로 두세요."),
+ T("h10","mart","미판매 농산물 회수 안내","회수,미판매,재고,로컬푸드,당일출하","sms","member","직매장에서 팔리지 않은 엽채류를 마감 전에 회수해 달라고 출하 농가에 알림. 회수 시간은 아직 정하지 않음.","회수 시간은 [확인 필요]로 두고, 농가를 탓하는 말투는 피해 주세요."),
+ T("h11","mart","정육·수산 위생 점검","위생,정육,수산,점검,식품위생","check","staff","정육·수산 코너 마감 뒤 칼·도마, 냉장 진열대, 작업자 위생 상태를 점검하려 함.","온도·세척 기준 숫자는 지어내지 말고 [확인 필요]로 두세요. 법 조항은 쓰지 마세요."),
+ T("h12","mart","원산지 표시 점검","원산지,표시,이력번호,가격표,점검","check","staff","농산물·정육 매대의 원산지와 이력번호, 가격표가 제대로 붙었는지 매일 아침 확인하려 함.","표시 방법의 법적 기준은 [규정 확인]으로 두고 지어내지 마세요."),
+ T("h13","mart","주간 행사 운영표","행사,주간행사,진열,할인,운영표","table","staff","다음 주 매장 행사 품목, 진열 위치, 기간, 담당을 한눈에 정리하려 함. 행사 품목과 가격은 조합 내부 자료로 채울 예정.","품목·가격·할인율은 빈칸으로 두고 표의 틀만 만들어 주세요.",{"table":"품목 · 진열 위치 · 행사 기간 · 담당 · 확인 열로 만들어 주세요."}),
+ T("h14","mart","명절 근무 배치표","근무표,배치,명절,계산대,인력","table","staff","명절 대목 주간에 계산대, 선물세트 코너, 배달, 진열 보충 인원을 시간대별로 배치하려 함. 인원 수는 아직 정하지 않음.","실제 이름 대신 '직원 1·2·3'으로 쓰고 인원과 시간은 빈칸으로 두세요."),
+ T("h15","mart","매출 부진 원인 보고","매출,부진,분석,원인,보고","report","boss","최근 몇 주 채소 코너 매출이 줄어 원인과 대책을 보고해야 함. 매출 자료는 이 질문 아래에 따로 붙여 넣을 예정.","자료에 없는 숫자나 경쟁 매장 정보는 덧붙이지 마세요. 원인은 확인된 것과 추정을 나눠 써 주세요."),
+ T("h16","mart","행사 매출 분석 보고","행사결과,결과보고,매출,행사,평가","report","boss","지난 주말 농산물 행사가 끝나 결과를 보고해야 함. 행사 매출과 고객 반응 메모는 이 질문 아래에 따로 붙여 넣을 예정.","붙여 넣은 자료의 숫자만 쓰고, 다음 행사 개선안은 '안'으로 표시해 주세요."),
+ T("h17","mart","장보기 배달 시작 안내","배달,온라인주문,전화주문,장보기,배송","notice","member","하나로마트가 전화·온라인 주문 장보기 배달을 시작한다고 알리는 안내문. 배달 지역, 최소 주문 금액, 배달 시간은 아직 정하지 않음.","배달 지역·금액·시간은 [확인 필요]로 두세요. 특정 앱 이름은 쓰지 마세요.",{"notice":"어르신도 읽기 쉽게 큰 글씨용 짧은 문장으로 써 주세요."}),
+ T("h18","mart","배달 지연 사과 문자","배달,지연,사과,주문,배송","sms","member","주문이 몰려 장보기 배달이 늦어지는 고객에게 보내는 사과 문자. 새 도착 예정 시간은 아직 확인하지 않음.","도착 시간은 [확인 필요]로 두고, 보상이나 할인은 약속하지 마세요."),
+ T("h19","mart","배달 직원 응대 요령","배달,응대,배달직원,고객,누락","script","staff","새로 온 배달 직원이 고객에게 물건을 건넬 때와 빠진 물건이 있다는 말을 들었을 때 할 말을 익히려 함.","교환·환불 기준은 '매장 기준을 따름'으로 두세요. 고객 주소·연락처를 따로 적어 두라는 내용은 넣지 마세요."),
+ T("h20","mart","매장 안전사고 첫 응대","안전사고,미끄러짐,부상,고객,응대","script","staff","비 오는 날 매장 입구에서 고객이 미끄러져 넘어졌을 때 직원이 처음 할 말과 행동 순서를 정리하려 함.","다친 정도에 대한 의학적 판단이나 책임·보상을 단정하지 마세요. 필요하면 119 등 도움을 요청한다는 점을 넣어 주세요."),
+ T("h21","mart","선입선출 진열 교육","선입선출,진열,유통기한,신입,아르바이트","edu","staff","새로 온 아르바이트 직원에게 유통기한이 짧은 상품을 앞으로 빼는 선입선출 진열 방법을 알려 주려 함.","유통기한·보관 온도 같은 기준 숫자는 지어내지 말고 [확인 필요]로 두세요."),
+ T("h22","mart","출하 규정 준수 요청","출하규정,로컬푸드,준수,요청,반입","doc","member","로컬푸드 직매장에 다른 지역 농산물이 섞여 들어온다는 의심이 있어 출하 농가 전체에 규정 준수를 요청하는 문서. 사실 관계는 아직 확인하지 않음.","특정 농가를 지목하거나 위반을 단정하지 마세요. 제재 내용은 지어내지 말고 [규정 확인]으로 두세요."),
+ T("h23","mart","지역업체 입점 상담","입점,납품,지역업체,가공품,상담","script","ext","지역 농산물 가공업체가 하나로마트 입점을 문의하러 옴. 입점 절차와 필요 서류를 안내하려 함.","입점 여부를 약속하지 말고, 수수료·조건은 [규정 확인]으로 두세요."),
+ T("h24","mart","협력업체 행사 협조 공문","협력업체,판촉,행사,협조,공문,시식","doc","ext","다음 달 매장 행사에 식품 협력업체의 시식·판촉 인력과 물량 지원을 요청하는 공문. 행사 기간과 품목은 아직 정하지 않음.","문서번호·날짜·지원 조건은 비워 두고, 상대 업체 이름은 [업체명]으로 두세요."),
+ T("h25","mart","명절 휴무 안내","휴무,명절,영업시간,설,추석","notice","member","명절 연휴 동안 하나로마트와 로컬푸드 직매장 휴무일·단축 영업을 알리는 매장 게시 안내문. 날짜와 시간은 아직 정하지 않음.","날짜와 영업시간은 [확인 필요]로 두세요."),
+ T("h26","mart","직매장 가격 정하기","가격,판매가,로컬푸드,시세,출하농가","edu","member","로컬푸드 직매장에 처음 출하하는 농가가 판매 가격을 얼마로 붙여야 할지 묻는 상황. 가격을 정할 때 살펴볼 점을 설명하려 함.","구체적인 가격이나 시세 숫자는 지어내지 마세요. 가격을 누가 정하는지와 매장 기준은 [규정 확인]으로 두세요."),
+ T("h27","mart","제철 농산물 POP 문구","POP,가격표,문구,제철,진열,홍보","notice","member","매대에 꽂을 제철 딸기·시금치 POP 문구. 짧은 제목과 한 줄 소개가 필요함.","가격은 [가격] 자리로 두고, 질병 예방이나 효능을 내세우는 표현은 쓰지 마세요.",{"notice":"POP 한 장에 들어가도록 품목별로 제목 한 줄과 소개 한 줄로 써 주세요."}),
+ T("h28","mart","매장 고객 의견 요약","고객의소리,건의함,매장,고객의견,월간,요약","summary","boss","한 달 동안 매장 건의함과 계산대에서 들은 고객 의견(상품 구색, 진열, 계산 대기)을 점장님께 보고할 요약. 의견 내용은 이 질문 아래에 따로 붙여 넣을 예정.","붙여 넣은 의견에 없는 내용은 덧붙이지 말고, 고객 이름·연락처는 지워 주세요. 건수는 자료에서 셀 수 있을 때만 쓰세요."),
+ T("h29","mart","판매 동향 농가 공유","판매동향,로컬푸드,품목별,시간대,출하농가,품절","summary","member","로컬푸드 직매장의 품목별·시간대별 판매 자료를 보고, 출하 농가에게 어떤 품목이 일찍 품절되고 어떤 품목이 남는지 알려 주려 함. 판매 자료는 이 질문 아래에 따로 붙여 넣을 예정.","붙여 넣은 자료에 있는 숫자만 쓰고, 다른 농가의 판매액이나 이름은 드러내지 마세요. 출하량을 늘리라고 강요하는 말투는 피해 주세요."),
+ T("h30","mart","냉장설비 고장 대응","냉장고,냉동고,고장,정전,설비,온도","check","staff","영업 중 냉장 진열대가 고장 나거나 정전이 됐을 때 상품을 지키기 위한 대응 순서를 정리하려 함.","보관 온도와 폐기 판단 기준은 지어내지 말고 [확인 필요]로 두세요. 설비 수리는 업체에 맡긴다는 점을 넣어 주세요."),
+ T("l6","live","사료값 인상 설명","사료값,사료가격,인상,배합사료,가격문의","script","member","다음 달부터 배합사료 가격이 오른다는 공지가 나간 뒤, 한우 농가가 창구에 와서 왜 또 오르느냐고 물음. 인상 폭과 적용 날짜는 아직 확인하지 않음.","인상 폭과 적용 날짜는 [확인 필요]로 두세요. 곡물값·환율 같은 원인을 단정하지 말고 확인된 사실과 추측을 나눠 주세요."),
+ T("l7","live","사료 외상 정산 안내","외상,사료대금,정산,미수금,결제","sms","member","사료를 외상으로 받아 간 농가에 반기 정산을 안내하는 문자. 농가별 정산 금액과 납부 기한은 아직 확인하지 않음.","금액·기한·이자는 지어내지 말고 [확인 필요]로 두세요. 겁을 주거나 불이익을 지어내는 표현은 넣지 마세요.",{"sms":"짧은 문자(90자 안팎) 하나와 긴 문자 하나, 두 가지로 주세요."}),
+ T("l8","live","사료 배송 변경 안내","사료배송,배송,폭설,벌크,운송","sms","member","폭설 예보로 벌크 사료 차량의 마을별 배송 순서와 날짜가 바뀌게 됨. 바뀐 날짜는 아직 정하지 않음.","바뀐 점이 맨 먼저 보이게 하고, 날짜는 [확인 필요]로 두세요. 사료가 떨어질 것 같은 농가는 미리 연락해 달라는 말을 넣어 주세요."),
+ T("l9","live","경매 결과 보고","경매결과,가축시장,송아지,낙찰,유찰,보고","report","boss","이번 달 가축시장 송아지 경매 결과(출장 두수, 낙찰 현황, 유찰 사유 메모)를 상무님 보고용으로 정리. 집계표 내용은 이 질문 아래에 따로 붙여 넣을 예정.","붙여 넣은 숫자만 그대로 쓰고, 평균값을 계산했다면 [검산 필요]를 붙여 주세요. 다음 달 시세 전망은 단정하지 마세요."),
+ T("l10","live","가축시장 첫 출장 설명","출장,가축시장,귀농,서류,우시장","edu","member","귀농 2년 차 농가가 처음으로 송아지를 가축시장에 내려고 함. 준비할 서류와 당일 순서를 알고 싶어 함.","필요 서류와 신고 기한은 [규정 확인]으로 두고, 수수료는 지어내지 마세요."),
+ T("l11","live","가축시장 개장 점검표","개장준비,계류장,계근대,가축시장,점검","check","staff","가축시장 개장 전날 계류장, 계근대, 소독 시설, 경매 전광판, 주차 안내를 점검해야 함.","소독 기준과 법정 점검 항목은 [확인 필요]로 표시해 주세요."),
+ T("l12","live","방역 대응 현황 보고","방역,가축전염병,소독차,대응,현황,보고","report","boss","이웃 시군에 가축전염병이 발생했다는 소식 뒤, 조합이 한 방역 대응(소독차 운행, 농가 안내 문자, 거점 소독)을 임원께 보고해야 함. 발생 정보는 아직 공식 확인하지 않음.","발생 지역·두수·정부 조치는 공식 발표를 확인하기 전까지 [확인 필요]로 두세요. 피해 전망을 단정하지 마세요."),
+ T("l13","live","축산 소독차 순회표","소독,방역,순회,소독차량,일정표","table","staff","축산 공동방제단 소독 차량의 마을별 주간 순회 일정표를 만들려 함. 차량 대수와 순서는 아직 정하지 않음.","소독약 이름과 희석 배수는 지어내지 말고 '제품 표시와 방역 당국 지침을 따름'으로 적어 주세요."),
+ T("l14","live","이동제한 농가 응대","이동제한,출하지연,방역,보상,전화응대","script","member","가축 이동제한 조치로 출하가 미뤄진 농가가 전화로 언제 풀리느냐, 손해는 누가 보느냐고 물음.","해제 시기와 보상 여부는 단정하지 말고 '정부·지자체 공식 안내를 확인한 뒤 알려 드림'으로 안내하세요. 보상 약속은 넣지 마세요."),
+ T("l15","live","인공수정 예약 안내","인공수정,수정사,발정,번식우,예약","sms","member","번식우 농가에 발정을 확인한 뒤 인공수정을 예약하는 방법을 안내하는 문자. 수정사 방문 가능 시간과 요금은 아직 확인하지 않음.","수정 적기와 요금은 [확인 필요]로 두고, 수의학적 판단을 단정하지 마세요."),
+ T("l16","live","정액·질소 재고 관리표","정액,액체질소,씨수소,재고,보관","table","staff","씨수소 종류별로 한우 정액이 몇 개 남았는지, 액체질소는 언제 보충했는지 한눈에 보는 관리표 틀이 필요함.","씨수소 번호와 수량은 지어내지 말고 빈칸으로 두세요. 보관 온도 같은 기준은 [확인 필요]로 표시해 주세요."),
+ T("l17","live","번식 상담 준비","번식,수태율,번식우,상담,발정관찰","check","staff","수태율이 낮다며 상담을 요청한 번식우 농가를 방문하기 전에 확인할 것(사료 급여, 발정 관찰, 번식 기록)을 정리하려 함.","수태율 기준 숫자는 [확인 필요]로 두세요. 질병 진단은 수의사가 판단할 일이라고 적어 주세요."),
+ T("l18","live","한우 등급판정서 풀이","등급판정,도체,육질등급,거세우,판정서","edu","member","처음 거세우를 출하한 청년 농가가 도체 등급판정서를 받고 항목마다 무슨 뜻이냐고 물음.","등급 기준 숫자와 등급별 가격 차이는 지어내지 말고 [확인 필요]로 두세요."),
+ T("l19","live","돼지 출하 일정 조정","한돈,돼지,출하,도축장,양돈","sms","member","도축장 작업 일정이 바뀌어 한돈 농가의 다음 주 출하 날짜와 두수를 다시 맞춰야 함. 바뀐 날짜는 아직 확인하지 않음.","날짜와 두수는 [확인 필요]로 두고, 농가가 회신할 방법을 넣어 주세요."),
+ T("l20","live","퇴비·액비 이용 안내","분뇨,퇴비,액비,자원화,살포","notice","member","가을 살포 시기를 앞두고 공동자원화시설 퇴비·액비 이용 신청 방법과 살포할 때 주의할 점을 알리는 안내문.","신청 기간과 살포 기준은 [확인 필요]로 두고, 법정 기준을 지어내지 마세요."),
+ T("l21","live","퇴비 부숙도 검사 설명","부숙도,퇴비,검사,가축분뇨,축산농가","edu","member","퇴비 부숙도 검사를 꼭 받아야 하느냐고 묻는 축산 농가에게 무엇을 언제 해야 하는지 쉽게 설명하려 함.","검사 주기·대상 규모·과태료는 [규정 확인]으로 두고 지어내지 마세요."),
+ T("l22","live","조사료 수확 작업표","조사료,볏짚,곤포,사일리지,수확","table","staff","가을 볏짚·사료작물 조사료 수확 작업을 필지별로 나눠 장비, 작업 순서, 담당을 정리하려 함.","면적과 생산량은 지어내지 말고 빈칸으로 두세요."),
+ T("l23","live","조사료 공급 신청 안내","조사료,곤포사일리지,공급,신청,건초","notice","member","겨울을 앞두고 축산 농가에 곤포 사일리지 공급 신청을 받는 안내문. 공급량과 가격은 아직 정하지 않음.","가격과 지원 여부는 [확인 필요]로 두세요."),
+ T("l24","live","축산사업 실적 회신 공문","실적,회신,공문,축산사업,시군","doc","ext","군청 축산 부서가 요청한 조합 축산 컨설팅·방역 지원 사업 추진 실적을 회신하는 공문. 실적 숫자는 내부 자료를 보고 채울 예정.","실적 숫자는 지어내지 말고 빈칸으로 두세요. 문서번호와 날짜도 비워 두세요."),
+ T("l25","live","가축재해보험 가입 상담","가축재해보험,재해보험,폭염,보험,가입","script","member","여름 폭염을 앞두고 한우 농가가 가축재해보험에 들어야 하느냐고 물음.","보험료·보장 범위·정부 지원 비율은 지어내지 말고 [확인 필요]로 두세요. 보장을 단정하지 마세요."),
+ T("l26","live","폭염 축사 관리 안내","폭염,더위,축사관리,환기,급수","notice","member","폭염 특보가 이어질 때 축사 환기, 물 공급, 사료 주는 시간 조정 같은 관리 요령을 알리는 안내문.","온도 기준 숫자는 [확인 필요]로 두고, 정부·지자체 공식 안내를 우선한다고 적어 주세요."),
+ T("l27","live","축사 화재 자가점검표","화재,축사,전기,열풍기,겨울","check","member","겨울철 축사 전기 난방기·열풍기 화재를 막기 위해 농가가 스스로 점검할 항목을 만들어 드리려 함.","사고 통계는 지어내지 말고, 전기 설비 점검은 전문가에게 맡기라는 말을 넣어 주세요.",{"check":"농가에 나눠 드릴 수 있게 큰 글씨용 짧은 문장으로 써 주세요."}),
+ T("l28","live","방역 지침 공문 요약","방역지침,공문,요약,도청,가축전염병","summary","staff","도청에서 내려온 가축전염병 방역 강화 지침 공문을 축산 담당 직원들이 바로 볼 수 있게 핵심만 정리하려 함. 공문 내용은 이 질문 아래에 따로 붙여 넣을 예정.","공문에 없는 내용은 덧붙이지 말고, 날짜와 기준은 공문에 적힌 그대로만 쓰세요."),
+ T("l29","live","사료 품질 확인 요청","사료품질,이물질,사료공장,민원,확인요청","doc","ext","사료에 이물질이 섞여 나왔다는 농가 민원을 사료 공장에 알리고 원인 확인을 요청하는 공문.","원인을 단정하지 말고, 피해 보상 약속은 넣지 마세요. 문서번호와 날짜는 비워 두세요."),
+ T("l30","live","소 이력제 신고 안내","이력제,출생신고,이동신고,귀표,송아지","edu","member","송아지가 태어나거나 다른 농가로 옮길 때 이력제 신고를 어떻게 하는지 고령 농가에 설명하려 함.","신고 기한과 방법은 [규정 확인]으로 두고, 과태료를 지어내지 마세요."),
+ T("l31","live","축사 냄새 민원 응대","악취,냄새,민원,축사,주민","script","member","축사 근처 주민이 여름철 냄새가 심하다며 조합에 항의 전화를 함. 해당 농가와는 아직 이야기하지 않음.","농가나 주민 어느 쪽도 탓하지 말고, 지킬 수 없는 개선 약속은 넣지 마세요. 악취 기준은 [확인 필요]로 두세요."),
+ T("g6","guide","영농일지 쓰는 법","영농일지,기록,일지,영농기록,작업일지","edu","member","고령 조합원에게 영농일지를 왜 써야 하는지, 무엇을 어떻게 적으면 되는지 쉽게 알려 드리려 함.","인증이나 지원사업과 이어지는 기록 요건은 [확인 필요]로 두세요."),
+ T("g7","guide","작목반 연간 활동계획","작목반,활동계획,연간계획,공동학습,현장교육","table","staff","고추 작목반의 내년 활동(공동 학습, 재배 기술 현장 교육, 작목반 총회)을 달마다 나눠 계획표로 만들려 함. 예산과 날짜는 아직 정하지 않음.","예산과 날짜는 빈칸으로 두고, 정해지지 않은 담당은 [미정]으로 표시해 주세요."),
+ T("g8","guide","병해충 예보 안내 문자","병해충,예찰,방제시기,예보,벼","sms","member","농업기술센터 병해충 예찰 정보를 보고 벼 농가에 방제 시기를 알리는 문자. 예보 내용은 이 질문 아래에 따로 붙여 넣을 예정.","예보에 없는 약제 이름이나 사용량은 덧붙이지 마세요."),
+ T("g9","guide","늦서리·우박 대비 안내","늦서리,우박,냉해,과수,기상재해","notice","member","봄철 늦서리·우박 예보가 나왔을 때 과수 농가가 할 대비 요령을 알리는 안내문.","기온 기준 숫자와 피해 지원 내용은 [확인 필요]로 두고, 기상청 공식 정보를 따르라고 적어 주세요."),
+ T("g10","guide","호우 피해 현황 보고","호우,피해,침수,재해,현황,보고","report","boss","집중호우 뒤 관내 농가 피해 현장을 돌아본 메모를 임원께 보고하려 함. 메모 내용은 이 질문 아래에 따로 붙여 넣을 예정이고, 피해 면적은 아직 집계하지 않음.","피해 규모와 지원 여부는 단정하지 말고, 집계 전 숫자는 [확인 필요]로 두세요."),
+ T("g11","guide","지원사업 문의 응대","지원사업,보조사업,신청자격,군청,문의","script","member","조합원이 군청 농업 지원사업 중 자기가 신청할 수 있는 게 뭐냐고 물음. 올해 사업 공고는 아직 확인하지 않음.","지원 금액과 자격은 지어내지 말고 '군청·농업기술센터 공고를 확인해 알려 드림'으로 안내하세요. 선정을 약속하지 마세요."),
+ T("g12","guide","지원사업 서류 점검표","지원사업,신청서류,접수,구비서류,점검","check","staff","조합원 대신 지원사업 신청 서류를 모아 접수하기 전에 빠진 서류가 없는지 점검하려 함.","필요 서류 목록은 사업 공고를 따르므로 [확인 필요]로 표시해 주세요. 신분증 사본 같은 개인정보 보관 주의를 넣어 주세요."),
+ T("g13","guide","교육 만족도 결과 보고","만족도,설문,교육결과,교육평가,보고","report","boss","올해 영농 교육 만족도 설문 결과를 정리해 내년 교육 계획에 반영하자는 보고를 쓰려 함. 설문 집계는 이 질문 아래에 따로 붙여 넣을 예정.","집계에 적힌 숫자만 그대로 쓰고, 응답자 의견을 지어내지 마세요."),
+ T("g14","guide","강사 파견 요청 공문","강사,섭외,파견,농업기술센터,공문","doc","ext","농업기술센터에 겨울 영농 교육 강사 파견을 요청하는 공문. 교육 주제는 정했고 날짜는 아직 정하지 않음.","날짜와 강사료는 [확인 필요]로 두세요. 문서번호와 날짜는 비워 두세요."),
+ T("g15","guide","교육 당일 준비 점검","교육준비,접수,명찰,설문지,당일점검","check","staff","조합원 교육 당일 접수, 자리 안내, 마이크·화면, 점심, 설문지 배부까지 빠뜨린 게 없는지 점검하려 함.","담당자 이름 대신 '직원 1·2'로 써 주세요."),
+ T("g16","guide","건강검진 지원 안내","건강검진,검진,복지,조합원복지,신청","sms","member","조합원 건강검진 지원 신청을 받는다는 안내 문자. 대상 나이와 검진 기관은 아직 확인하지 않음.","자격과 지원 범위는 [확인 필요]로 두고, 건강에 관한 의학적 조언은 넣지 마세요."),
+ T("g17","guide","경로잔치 준비표","경로잔치,경로,어르신,행사,준비","table","staff","마을 경로잔치를 앞두고 장소, 음식, 공연, 선물, 어르신 차량 지원을 나눠 맡을 준비표를 만들려 함.","예산 숫자는 빈칸으로 두세요."),
+ T("g18","guide","장학생 선발 공고문","장학생,장학금,선발,공고,자녀","notice","member","조합원 자녀 장학생 선발 공고문(신청 자격, 제출 서류, 접수 기간, 선발 방법)을 써야 함.","금액·자격·선발 인원은 [규정 확인]으로 두세요. 선발은 심사위원회가 정한다고 적어 주세요."),
+ T("g19","guide","장학금 수여식 인사말","수여식,인사말,장학금,축사,조합장","script","member","장학금 수여식에서 조합장님이 읽으실 짧은 인사말 초안이 필요함.","장학생 이름과 누적 실적 숫자는 넣지 말고, 필요한 곳은 [확인 필요]로 두세요.",{"script":"3분 안에 읽을 수 있는 분량으로, 예상 질문 대신 낭독용 원고만 주세요."}),
+ T("g20","guide","고향주부모임 월례회 안내","고향주부모임,여성조직,월례회,부녀회,모임","sms","member","여성 조직(고향주부모임) 월례회 일정과 이번 달 안건을 회원들께 알리는 문자. 날짜는 아직 정하지 않음.","날짜와 장소는 [확인 필요]로 두세요."),
+ T("g21","guide","청년농 모임 기획안","청년농,청년농업인,모임,기획,후계농","report","boss","관내 청년 농업인 모임을 새로 꾸리자는 기획안의 뼈대(목적, 대상, 활동, 조합 지원)를 쓰려 함.","예산과 참여 인원은 지어내지 말고 빈칸으로 두세요."),
+ T("g22","guide","일손돕기 봉사 모집","일손돕기,농촌봉사,농번기,봉사,모집","notice","staff","농번기 일손 돕기에 나갈 직원 봉사자를 모집하는 내부 공지. 날짜와 도울 농가는 아직 정하지 않음.","날짜와 농가는 [확인 필요]로 두고, 작업 안전 수칙을 넣어 주세요."),
+ T("g23","guide","다문화가족 모임 안내","다문화,결혼이민,가족모임,한국어교실,복지","sms","member","관내 다문화가족을 위한 한국어 교실과 가족 모임을 처음 연다고 알리는 문자. 날짜·장소·준비물은 아직 정하지 않음.","정하지 않은 날짜·장소는 [확인 필요]로 두세요. 쉬운 낱말로 짧게 쓰고, 출신 나라를 짐작하는 표현은 넣지 마세요.",{"sms":"쉬운 한국어로 짧은 문자 하나와, 같은 내용을 더 쉬운 말로 푼 문자 하나, 두 가지로 주세요."}),
+ T("g24","guide","귀농인 영농 상담","귀농,귀농인,작목선택,정착,상담","script","member","귀농 1년 차 조합원이 어떤 작목부터 시작하면 좋을지, 어디서 배울 수 있는지 상담하러 옴.","소득 전망을 단정하지 말고, 지원사업과 교육 일정은 [확인 필요]로 두세요."),
+ T("g25","guide","토양검정 신청 안내","토양검정,흙검사,시비,토양,신청","sms","member","봄 농사 전에 토양검정을 받으라는 안내 문자. 접수 장소와 비용은 아직 확인하지 않음.","접수처와 비용은 [확인 필요]로 두세요."),
+ T("g26","guide","시비 처방서 풀이","시비처방,처방서,비료량,토양검정,풀이","edu","member","토양검정 결과 시비 처방서를 받은 어르신이 무슨 뜻이냐고 물음. 처방서 내용은 이 질문 아래에 따로 붙여 넣을 예정.","처방서에 없는 비료 이름이나 양은 덧붙이지 마세요."),
+ T("g27","guide","영농 현장 순회표","순회,현장지도,마을,영농지도,일정표","table","staff","봄철 지도 직원이 마을별로 영농 현장을 돌 순회 일정표를 만들려 함. 마을 순서와 날짜는 아직 정하지 않음.","직원 이름 대신 '지도 직원 1·2'로 쓰고, 날짜는 빈칸으로 두세요."),
+ T("g28","guide","폭염 농작업 안전 교육","온열질환,폭염,농작업,더위,안전교육","edu","member","여름철 한낮에 밭일하시는 고령 조합원께 더위 먹지 않는 법을 알려 드리는 교육 자료.","의학적 진단을 단정하지 말고, 위급할 때는 119에 알리라고 적어 주세요. 통계 숫자는 지어내지 마세요."),
+ T("g29","guide","복지사업 실적 보고","복지실적,장학,검진,경로,이사회","report","boss","올해 장학·건강검진·경로 복지사업 추진 실적을 이사회 보고용으로 정리하려 함. 실적은 내부 자료를 보고 채울 예정.","실적 숫자와 예산은 지어내지 말고 빈칸으로 두세요."),
+ T("g30","guide","선진지 견학 안내","견학,선진지,현장견학,버스,참가","notice","member","작목반 조합원이 함께 가는 선진 농가 견학 참가 안내(일정, 모이는 곳, 준비물). 날짜와 비용은 아직 정하지 않음.","날짜와 비용은 [확인 필요]로 두고, 견학할 농가 이름은 넣지 마세요.")
 ];
 
 /* 받침에 따라 을/를 */
@@ -432,24 +780,50 @@ const PII=[
  ["전화번호",/\+\s*82[\s-]*(?:\(0\)|0)?[\s-]*(?:1[016789]|2|[3-6][1-5]|70)[\s.\-)/]*\d{3,4}[\s.\-/]*\d{4}(?!\d)/g],
  ["휴대폰 번호",/(?<!\d)01[016789]\s*[-.)/]?\s*\d{3,4}\s*[-./]?\s*\d{4}(?!\d)/g],
  ["전화번호",/(?<!\d)\(?0(?:2|[3-6][1-5]|70|80|50\d)\)?\s*[-.)/]?\s*\d{3,4}\s*[-./]?\s*\d{4}(?!\d)/g],
- ["계좌·카드 번호",/(?<!\d)\d{2,6}(?:-\d{2,6}){2,4}(?!\d)/g,m=>m.replace(/\D/g,"").length>=10], /* 날짜 2026-11-09 같은 것은 통과 */
- ["계좌·카드 번호",/(?<=(?:계좌|카드|통장)(?:번호)?\s*[:：]?\s*)\d{10,16}(?!\d)/g],
- ["계좌·카드 번호",/(?<![\d.,])\d{2,6}(?: \d{2,6}){2,4}(?![\d.,])/g,m=>{const d=m.replace(/\D/g,"").length;return d>=10&&d<=19}], /* 띄어 쓴 번호 */
+ ["계좌·카드 번호",/(?<!\d)\d{2,6}(?:-\d{2,6}){2,4}(?!\d)/g,m=>m.replace(/\D/g,"").length>=10&&!isDate(m)&&!allRound(m)], /* 날짜 2026-11-09 같은 것은 통과 */
+ /* v07: '계좌는 0000…', '통장 번호가 …'처럼 조사가 붙어도 잡음 */
+ ["계좌·카드 번호",/(?<=(?:계좌|카드|통장)\s*(?:번호)?\s*(?:는|은|가|이|도|를|을)?\s*[:：]?\s*)\d{8,19}(?!\d)/g],
+ /* 띄어 쓴 번호. v07: '2026 11 17 14 00' 같은 날짜·시각은 통과.
+    v08(루미 재검토): '재고 1000 2000 3000'처럼 수량을 띄어 쓴 것은 지우지 않음 → 앞에 계좌·카드·통장·번호가 있거나,
+    4자리씩 네 묶음(카드)이거나, 다섯 자리 넘는 묶음이 있을 때(123 456 789012)만 가림. 나머지는 '한 번 더 볼 곳'으로 */
+ ["계좌·카드 번호",/(?<![\d.,])\d{2,6}(?: \d{2,6}){2,4}(?![\d.,])/g,(m,off,s)=>spacedNum(m)&&strongNum(m,s.slice(Math.max(0,off-12),off))],
+ /* v07: 띄어쓰기·줄표 없이 이어 쓴 10~19자리 숫자 (금액 '1500000000원'처럼 단위가 붙으면 통과) */
+ ["계좌·카드 번호",/(?<![\d.,])\d{10,19}(?![\d.,])(?!\s?(?:원|만|억|천|백|개|명|건|kg|톤|%))/g],
  /* 주소(v03): 오작동을 줄이려고 '시·군·구·읍·면 + 도로명 + 번호', '읍·면 + ○○리 + 번지', '○○번길 번호', '…번지'만 잡는다. 이름 가리기는 보류 */
  ["주소",new RegExp("(?<![가-힣])("+CITY+"|[가-힣]{1,8}(?:군|구|읍|면))\\s+(?:([가-힣]{1,8}(?:구|읍|면|동))\\s+)?([가-힣0-9]{1,12}(?:로|길))\\s?\\d{1,4}(?:-\\d{1,4})?"+ADDR_END,"g"),(m,a,b,r)=>!ADDR_STOP.test(a)&&!IF_END.test(a)&&!(b&&(ADDR_STOP.test(b)||IF_END.test(b)))&&!ROAD_STOP.test(r)],
  ["주소",new RegExp("(?<![가-힣])[가-힣0-9]{1,12}(?:로|길)\\s?\\d{1,4}번?길\\s?\\d{1,4}(?:-\\d{1,4})?(?!\\d)","g")],
  ["주소",new RegExp("(?<![가-힣])([가-힣]{1,8}(?:읍|면))\\s*([가-힣]{1,6}리)\\s*(?:산\\s?)?\\d{1,5}(?:-\\d{1,5})?"+ADDR_END,"g"),(m,a,r)=>!ADDR_STOP.test(a)&&!IF_END.test(a)&&!RI_STOP.test(r)],
  ["주소",new RegExp("(?<![가-힣])[가-힣]{1,8}(?:리|동|가)\\s*(?:산\\s?)?\\d{1,5}(?:-\\d{1,5})?\\s?번지","g")]
 ];
-function scrub(text){
-  const found=[];let t=text||"";
+/* 날짜·시각처럼 읽히는 숫자 묶음: 2026 11 17 / 2026-11-17-14-00 / 2026 11 17 14 00 */
+function isDate(m){return /^(?:19|20)\d{2}[\s-](?:0?[1-9]|1[0-2])[\s-](?:0?[1-9]|[12]\d|3[01])(?:[\s-](?:[01]?\d|2[0-3])(?:[\s-][0-5]\d)?)?$/.test(m.trim())}
+const allRound=m=>m.split(/[\s-]+/).every(g=>/0$/.test(g)); /* 1000 2000 3000 — 끝이 모두 0인 수량 */
+const spacedNum=m=>{const d=m.replace(/\D/g,"").length;return d>=10&&d<=19&&!isDate(m)&&!allRound(m)};
+const strongNum=(m,before)=>{const g=m.split(" ");
+  return /계좌|카드|통장|번호/.test(before)||(g.length===4&&g.every(x=>x.length===4))||g.some(x=>x.length>=5)};
+/* keep: 사용자가 '번호가 아니에요'로 되살린 글자 — 가리지 않고 kept에 남김 */
+function scrub(text,keep){
+  const found=[],items=[],kept=[];let t=text||"";
   for(const [name,re,ok] of PII){
     t=t.replace(re,(...a)=>{const m=a[0];
       if(ok&&!ok(...a)) return m;
-      if(!found.includes(name)) found.push(name); return "[지움]";
+      if(keep&&keep.includes(m.trim())){if(!kept.some(k=>k.orig===m.trim()))kept.push({name,orig:m.trim()});return m}
+      if(!found.includes(name)) found.push(name);
+      items.push({name,orig:m.trim()}); return "[지움]";
     });
   }
-  return {text:t,found};
+  return {text:t,found,items,kept,doubt:doubts(t,keep)};
+}
+/* v07: 가리지는 않았지만 사람이 한 번 더 볼 곳 (이름처럼 보이는 말, 남은 긴 숫자) */
+const SURN="김이박최정강조윤장임한오서신권황안송류전홍고문양손배백허유남심노하곽성차주우구민진지엄채원천방공현함변염여추도소석선설마길연위표명기반왕금옥육인맹제모탁국어은편용예봉경사부";
+const NOTNAME=/^(?:조합원?|조합장|고객|직원|회원|담당자?|이사|감사|주민|선생|기사|사장|여러분|모든|전체|신규|기존|해당|우리|각|모두|관계자?|참석자?|대상자?|안내|문의|신청자?|농가|가족|부모|자녀|어르신|사모|원장|소장|지점|본점|지사|조사|부서|과장|차장|부장|계장|대리|주임|팀장|실장|대표|상무|전무|이장|반장|회장|총무|간사|강사|교육생|수강생|출하자|생산자|판매자|구매자|거래처|업체|관리자|운영자|작성자|상대|본인|당사자|보호자|성함|성명|한분|어느|다른|같은|이분|그분|저분|고령|노인|청년|여성|남성|일반|지역|관내|우수|정회원|준회원|원로|단골|방문|민원|상담|예비|임원|선배|후배|동료|손님|은행|공제|조합원께|여신|수신|마트|매장|각각|모든분)$/;
+function doubts(t,keep){
+  const out=[];const add=(k,v)=>{if(!out.some(o=>o.v===v)&&!(keep&&keep.includes(v)))out.push({k,v})};
+  for(const m of t.matchAll(/(?<![\d.,])\d{2,6}(?: \d{2,6}){2,4}(?![\d.,])/g))if(spacedNum(m[0]))add("번호일 수도 있는 숫자",m[0]);
+  const re=new RegExp(`(?<![가-힣])([${SURN}][가-힣]{1,2})\\s?(?:님|씨|고객님|조합원님|농가주|대표님?|과장님?|계장님?|대리님?|차장님?|팀장님?|부장님?|조합장님?|이장님?|어르신)`,"g"); /* 뒤에 '께·에게' 같은 조사가 붙어도 잡음 */
+  for(const m of t.matchAll(re)){if(!NOTNAME.test(m[1]))add("이름일 수도 있는 말",m[0])}
+  for(const m of t.matchAll(/(?<![\d.,])\d{6,9}(?![\d.,])(?!\s?(?:원|만|억|천|개|명|건|kg|톤|%|년|월|일|시|분))/g))add("긴 숫자",m[0]);
+  return out;
 }
 
 function deptOf(id){return DEPTS.find(d=>d.id===id)}
@@ -462,12 +836,24 @@ OUTS.script.how="먼저 30초 안에 말할 첫 응대, 그 아래 예상 질문
 taskOf("c2").c="문서번호와 날짜는 비워 두세요. 붙임이 있는지 정해지지 않았으면 붙임은 [확인 필요]로 두세요.";
 taskOf("r3").c+=" 원래 납부일과 새로 정한 기한을 섞지 말고, 합의하지 않은 새 날짜는 만들지 마세요.";
 /* P1-1: 원문을 바꾸거나 요약하는 업무 — 원문이 없으면 완성본 대신 원문부터 요청 */
-const SRC=new Set(["c5","g2","g5","l5"]);
+const SRC=new Set(["c1","c5","g2","g5","l5","c7","c9","c10","c11","c12","c17","c28","c42","c44","c45","c46","r31","m8","m19","m22","m27","m28","a8","a9","a13","a18","a23","a27","a29","i18","i19","i30","f12","f13","f22","f29","s8","s10","s17","s22","s28","h15","h16","h28","h29","l9","l28","g8","g10","g13","g26"]);
+/* v07: 붙여 넣을 글의 이름과 안내 (회의록은 '회의 메모') */
+const SRCI={
+  def:{noun:"원문",lab:"원문 붙여 넣기",muted:"공개해도 되는 글만",ph:"예: 농업기술센터 누리집에 공개된 안내 글. 내부 문서·개인정보는 넣지 마세요.",head:"원문 — 공개해도 되는 내용",
+    empty:"아직 원문을 붙이지 않았습니다. 완성본을 만들지 말고, 개인정보·내부 자료를 뺀 공개해도 되는 원문을 붙여 달라고 먼저 요청해 주세요.",
+    rule:"[원문]에 있는 내용만 쓰고, 원문에 없는 설명·사진·처방·숫자는 덧붙이지 마세요."},
+  c1:{noun:"회의 메모",lab:"회의 메모 붙여 넣기",muted:"이름·숫자는 빼고",ph:"예: 연말 행사 — 12월 셋째 주 예정, 담당 미정 / 창구 대기 — 번호표 안내 보강하기로 / 다음 달 교육 — 날짜 다시 정하기",head:"회의 메모",
+    empty:"아직 회의 메모를 붙이지 않았습니다. 회의 내용을 지어내지 말고, 빈 회의록 틀(일시 · 참석 · 안건 · 결정한 것 · 할 일(담당 · 기한))만 보여 준 다음, 회의 메모를 붙여 달라고 요청해 주세요.",
+    rule:"[회의 메모]에 있는 내용만 쓰고, 메모에 없는 결정·발언·담당·기한은 지어내지 말고 [미정]으로 두세요."}
+};
+const srcInfo=id=>SRCI[id]||SRCI.def;
+/* v07: 내부 자료가 있어야 제대로 되는 업무 — 이 앱에선 틀과 말투까지만, 실제 내용은 조합이 허용한 환경에서 */
+const INNER=new Set(["c1","c6","r2","m1","m2","i2","l4","l5","g5","a1","a2","a4","a5","c16","c29","c37","r14","r15","r17","r30","r32","r48","m12","m13","m19","m21","m24","m27","a7","a10","a22","a27","i6","i13","i18","i19","i24","i30","f11","f12","f22","f29","s9","s10","s15","s25","s30","h13","h15","h16","l16","l24","g29"]);
 taskOf("c5").s="20쪽짜리 농업 지원사업 안내 자료를 상사에게 보고하려고 요약해야 함.";
 
 /* ===== v05 질문 만들기 =====
    질문을 다 만든 뒤 전체를 한 번에 검사해 가린다 → 화면 경고와 실제 복사 내용이 항상 같다. */
-function askPrompt(o){return scrub(rawPrompt(o))}
+function askPrompt(o){return scrub(rawPrompt(o),o.keep)}
 function makePrompt(o){return askPrompt(o).text}
 function rawPrompt(o){
   /* o: {task, out, aud, sit, myDept, customName, nh} */
@@ -490,16 +876,18 @@ function rawPrompt(o){
   if(!rules.some(r=>/연락처\]|\[이름\]/.test(r))) rules.push("사람 이름·전화번호·계좌번호가 들어갈 곳은 [이름], [연락처]처럼 빈자리로 두세요.");
   const work=[dept,name].filter(Boolean).join(" · ")+(my?` (우리 조합에서는 '${my}' 업무)`:"");
   const who=dept?`농협 ${dept.replace(/ 업무$/,"")} 업무를 잘 아는 실무 선배`:"농협 업무를 잘 아는 실무 선배";
-  const needSrc=!!(t&&SRC.has(t.id)), src=(o.src||"").trim();
-  if(needSrc&&src) rules.push("[원문]에 있는 내용만 쓰고, 원문에 없는 설명·사진·처방·숫자는 덧붙이지 마세요.");
+  const needSrc=!!(t&&SRC.has(t.id)), src=(o.src||"").trim(), si=srcInfo(t&&t.id);
+  if(needSrc&&src) rules.push(si.rule);
   const how3=needSrc&&!src?[
-    "아직 원문을 붙이지 않았습니다. 완성본을 만들지 말고, 개인정보·내부 자료를 뺀 공개해도 되는 원문을 붙여 달라고 먼저 요청해 주세요.",
-    `원문을 받으면 그 내용만 써서 ${out.n}${eul(out.n)} 만들고, 원문에 없는 설명·사진·처방은 덧붙이지 마세요.`,
+    si.empty,
+    `${si.noun}${eul(si.noun)} 받으면 그 내용만 써서 ${out.n}${eul(out.n)} 만들고, ${si.noun}에 없는 내용은 덧붙이지 마세요.`,
     "완성한 뒤 맨 아래에 '보내기 전에 사람이 확인할 점' 3가지를 적어 주세요."]:[
     `설명은 빼고 완성한 ${out.n}부터 보여 주세요.`,
     "그 아래에 '보내기 전에 사람이 확인할 점' 3가지를 적어 주세요.",
     "상황이 부족해 정확히 쓰기 어려우면, 맨 끝에 더 알려 주면 좋을 것 2가지만 물어봐 주세요.",
     ...(t?[]:["원문을 쉽게 바꾸거나 요약하는 일인데 원문이 없으면, 완성본 대신 원문부터 요청해 주세요."])];
+  /* v15: 대화를 이어 가기 쉽게 — 답할 때마다 끝에 '다음 질문 예시' 3개 (김상무님 12-21) */
+  how3.push("답할 때마다 맨 끝에 '▶ 다음에 이렇게 물어보세요' 아래로, 제가 그대로 복사해 보낼 수 있는 다음 질문 3개를 한 줄씩 적어 주세요. ① 방금 만든 것을 고치는 질문 ② 이어서 할 일을 맡기는 질문 ③ 틀린 곳·빠진 곳을 점검해 달라는 질문. 제 업무와 상황에 맞춘 한 문장씩, 번호만 붙이고 따옴표는 쓰지 마세요. 제가 번호만 보내면(예: 2) 그 질문을 받은 것으로 알고, 번호 뒤에 말을 덧붙이면(예: 2번, 대상은 청년 조합원으로) 그 말을 반영해 답해 주세요. 이 규칙은 이 대화가 끝날 때까지 매번 지켜 주세요.");
   return `당신은 ${who}입니다. 아래 내용으로 ${out.n}${eul(out.n)} 써 주세요. 농협 직원이 조금만 고쳐 바로 쓸 수 있는 초안이면 됩니다.
 
 [내 업무]
@@ -507,7 +895,7 @@ ${work}
 
 [상황]
 ${sit}
-${needSrc&&src?`\n[원문 — 공개해도 되는 내용]\n${src}\n`:""}
+${needSrc&&src?`\n[${si.head}]\n${src}\n`:""}
 [만들 것]
 ${out.n}: ${how}
 읽는 사람: ${aud.n} — ${aud.how}
@@ -540,7 +928,8 @@ const FOLLOW_OUT={
 const follows=out=>[...(FOLLOW_OUT[out]||[]),...FOLLOW_BASE];
 
 /* AI 바로가기 (이 앱은 AI에 직접 보내지 않음) */
-const AIS=[["챗지피티","https://chatgpt.com/"],["제미나이","https://gemini.google.com/app"],["클로드","https://claude.ai/new"]];
+/* v14: 세 번째 값은 질문을 입력칸에 넣어 여는 주소(?q=). 제미나이는 주소로 질문을 받지 않아 복사 후 붙여넣기 */
+const AIS=[["챗지피티","https://chatgpt.com/","https://chatgpt.com/?q="],["제미나이","https://gemini.google.com/app",""],["클로드","https://claude.ai/new","https://claude.ai/new?q="]];
 
 /* ===== 화면 ===== */
 const $=s=>document.querySelector(s);
@@ -554,14 +943,27 @@ const ICON={
   check:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`,
   out:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>`
 };
-/* v06: 부서 이모티콘, 안내 도우미 '새싹이' */
+/* v06: 부서 이모티콘, 길잡이 '새싹이' */
 const DEMO={common:"📝",credit:"💰",mgmt:"🏢",input:"🌾",sales:"🚚",mart:"🛒",farm:"🚜",live:"🐄",guide:"📚",audit:"🛡️"};
 const emo=(e,cls="")=>`<i class="emo ${cls}" aria-hidden="true">${e}</i>`;
 const MASCOT=`<span class="mascot" aria-hidden="true"></span>`;
 const APPICON=`<svg class="appicon" aria-hidden="true"><use href="#appicon"/></svg>`;
 const guide=msg=>`<div class="guide">${MASCOT}<p class="bubble" role="status"><small>새싹이</small><span id="gtext">${msg}</span></p></div>`;
 let lastSay="",popT=0;
-const hop=m=>{if(!m)return;m.classList.remove("hop");void m.getBoundingClientRect();m.classList.add("hop")};
+const still=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+const entering=m=>m.getAnimations&&m.getAnimations().some(a=>a.animationName==="sproutIn"&&a.playState==="running"); /* 뿅 등장 중엔 다른 동작을 겹치지 않음 */
+const hop=m=>{if(!m||entering(m))return;m.classList.remove("hop","yay");void m.getBoundingClientRect();m.classList.add("hop")};
+const yay=m=>{if(!m)return;m.getAnimations&&m.getAnimations().forEach(a=>a.animationName==="sproutIn"&&a.finish());m.classList.remove("hop","yay");void m.getBoundingClientRect();m.classList.add("yay")};
+/* v11: 처음 화면 새싹이 손 흔들기 — 그림 묶음은 처음 화면에서만 따로 받음(약 300KB) */
+let waveImg=null;
+function wave(m){if(!m||still())return;if(!waveImg){waveImg=new Image();waveImg.src="sprout_wave.webp"}
+  const t0=Date.now(),go=()=>{if(!m.isConnected)return;m.classList.add("wave");m.addEventListener("animationend",e=>{if(e.animationName==="wave")m.classList.remove("wave")})};
+  waveImg.decode().then(()=>setTimeout(go,Math.max(0,750-(Date.now()-t0)))).catch(()=>{})}
+/* v11: 복사하면 금색·초록 반짝이 */
+function burst(el){if(!el||still())return;const r=el.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>innerHeight)return;
+  for(let i=0;i<12;i++){const s=document.createElement("i"),a=i/12*Math.PI*2,d=46+Math.random()*30;s.className="burst";
+    s.style.cssText=`left:${r.left+r.width/2-4}px;top:${r.top+r.height/2-4}px;--dx:${(Math.cos(a)*d).toFixed(1)}px;--dy:${(Math.sin(a)*d).toFixed(1)}px;background:${i%3?"var(--gold)":"var(--leaf)"}`;
+    document.body.appendChild(s);setTimeout(()=>s.remove(),900)}}
 function say(msg,pop){
   const g=$("#gtext");
   if(g&&g.innerHTML!==msg){g.innerHTML=msg;hop(g.closest(".guide").querySelector(".mascot"))}
@@ -572,10 +974,21 @@ function say(msg,pop){
   lastSay=msg;
 }
 
+/* v14: 바로 복사(새 창이 열리기 전, 누른 그 순간에 끝내야 할 때). 아이폰은 setSelectionRange가 있어야 골라짐 */
+function copyNow(t){
+  const ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.top="0";ta.style.opacity="0";document.body.appendChild(ta);
+  let ok=false;try{ta.select();ta.setSelectionRange(0,t.length);ok=document.execCommand("copy")}catch(_){}ta.remove();return ok}
 async function copyText(t){
-  try{await navigator.clipboard.writeText(t);return true}catch(e){
-    const ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();
-    let ok=false;try{ok=document.execCommand("copy")}catch(_){}ta.remove();return ok}
+  try{await navigator.clipboard.writeText(t);return true}catch(e){return copyNow(t)}
+}
+/* v12: 사용 횟수 세기 — 날짜별 숫자만 올림(open 열림, copy 복사, real 연습용이 아닌 복사).
+   적은 글·기기 정보는 보내지 않음. 공개 첫 화면 주소에서만 세고, 시험 경로(/v05/)와 자동 시험 브라우저는 뺌. 실패해도 앱은 그대로 동작 */
+function tally(kind){
+  try{
+    if(!/\.github\.io$/.test(location.hostname)||/\/v05\//.test(location.pathname)||navigator.webdriver)return;
+    const d=new Date(Date.now()+9*36e5).toISOString().slice(0,10).replace(/-/g,"");
+    fetch("https://abacus.jasoncameron.dev/hit/ai-nonghyup/"+kind+"-"+d,{mode:"cors",credentials:"omit",referrerPolicy:"no-referrer",keepalive:true}).catch(()=>{});
+  }catch(_){}
 }
 /* 이 기기에만 기억: 우리 조합 부서 이름·최근 업무 3개. 질문·상황 글은 저장하지 않음 */
 const MEMKEY="kimsangmu-ai-nh-v05";
@@ -598,18 +1011,35 @@ function route(){
 addEventListener("hashchange",route);
 
 /* --- 검색 --- */
-function findAll(q){
+/* v07: 직원이 흔히 쓰는 다른 말 (왼쪽 말로 찾으면 오른쪽 말도 찾아 봄) */
+const SYN={"독촉":["연체"],"연체":["독촉","상환"],"보험":["공제"],"공제":["보험"],"문자":["안내","sms"],"카톡":["문자","안내"],"알림":["안내","문자"],"공지":["안내","공지·안내문"],
+  "회의":["회의록"],"회의록":["회의"],"보고":["보고서","요약"],"보고서":["보고","자료"],"공문":["업무연락","시행문"],"점검":["체크리스트","점검표"],"체크":["점검","체크리스트"],
+  "매뉴얼":["응대"],"응대":["매뉴얼","민원"],"전단":["행사"],"할인":["행사","전단"],"피싱":["사기","보이스피싱"],"사기":["피싱"],"교육":["설명 자료","연수"],"자료":["설명 자료","요약"],
+  "계좌":["통장","예금","스마트뱅킹","조회"],"통장":["계좌","예금"],"인계":["인수인계"],"휴가":["인수인계"],"쌀":["벼","수매"],"벼":["수매","rpc"],"소":["한우","가축"],"한우":["소","축산"],"돼지":["방역","가축"],"마트":["하나로마트"],"직매장":["로컬푸드"],
+  "모종":["육묘"],"드론":["방제"],"구제역":["방역"],"예금":["적금","수신"],"적금":["예금"],"대출":["여신"],"민원":["불만","응대"],"불만":["민원","후기"]};
+function findAll(q,loose){
   q=q.trim().toLowerCase();if(!q)return [];
-  const words=q.split(/\s+/);
+  const words=q.split(/[\s,·]+/).filter(Boolean);
   const has=(hay,w)=>hay.includes(w)||(w.length>2&&/[문서일별표]$/.test(w)&&hay.includes(w.slice(0,-1)))
     ||(w.length>=4&&[...Array(w.length-3)].some((_,i)=>has(hay,w.slice(0,i+2))&&has(hay,w.slice(i+2)))); /* 붙여 쓴 말은 두 낱말로 나눠 봄 */
-  return TASKS.filter(t=>{const hay=[t.n,deptOf(t.d).n,...t.k].join(" ").toLowerCase();return words.every(w=>has(hay,w))});
+  const hit=(hay,w)=>has(hay,w)||(SYN[w]||[]).some(s=>hay.includes(s));
+  const scored=TASKS.map(t=>{const name=t.n.toLowerCase();
+    const hay=[t.n,deptOf(t.d).n,OUTS[t.o].n,t.o,...t.k].join(" ").toLowerCase(); /* 결과 모양(안내 문자 등)도 찾는 말에 넣음 */
+    const ex=(t.s||"").toLowerCase(); /* v08: 예시 상황 글도 찾음 ('계좌' → 스마트뱅킹 예시의 '계좌 조회'). 점수는 낮게 */
+    const n=words.filter(w=>hit(hay,w)||ex.includes(w)).length, inName=words.filter(w=>hit(name,w)).length, inHay=words.filter(w=>hit(hay,w)).length;
+    return {t,n,score:n*10+inHay*3+inName};
+  });
+  const need=loose?1:words.length;
+  return scored.filter(s=>s.n>=need).sort((a,b)=>b.score-a.score).map(s=>s.t);
 }
 function resultsHTML(q){
   if(!q.trim())return "";
+  const row=t=>`<li><a href="#/ask/${t.id}"><b>${esc(t.n)}</b><small>${esc(deptOf(t.d).n)}</small></a></li>`;
   const list=findAll(q);
-  if(!list.length)return `<ul class="results"><li class="none">'${esc(q)}'에 맞는 업무가 없어요. <a href="#/ask/custom">직접 적어서 질문 만들기</a></li></ul>`;
-  return `<ul class="results">${list.slice(0,10).map(t=>`<li><a href="#/ask/${t.id}"><b>${esc(t.n)}</b><small>${esc(deptOf(t.d).n)}</small></a></li>`).join("")}</ul>`;
+  if(list.length)return `<ul class="results">${list.slice(0,10).map(row).join("")}</ul>`;
+  const near=findAll(q,true); /* 꼭 맞는 게 없으면 낱말 하나라도 맞는 업무 */
+  if(near.length)return `<ul class="results"><li class="similar">'${esc(q)}'에 꼭 맞는 업무는 없어요. 비슷한 업무예요.</li>${near.slice(0,6).map(row).join("")}<li class="none"><a href="#/ask/custom?q=${encodeURIComponent(q.trim())}">원하는 게 없으면 '${esc(q.trim())}'(으)로 직접 만들기</a></li></ul>`;
+  return `<ul class="results"><li class="none">'${esc(q)}'에 맞는 업무가 없어요. <a href="#/ask/custom?q=${encodeURIComponent(q.trim())}">'${esc(q.trim())}'(으)로 직접 질문 만들기</a></li></ul>`;
 }
 function bindSearch(id,box){
   const qi=$(id);if(!qi)return;
@@ -626,7 +1056,7 @@ function viewHome(){
   <section class="hero"><div class="wrap">
     <div>
       <h1>농협 일, AI에게<br><span class="hl">이렇게</span> 물어보세요</h1>
-      <p class="lead"><b>농협 직원 전용 AI 질문 센터</b>예요. 부서와 업무를 고르면 AI 대화창에 바로 붙여 넣을 질문이 만들어져요. 휴대폰에서도 됩니다.</p>
+      <p class="lead"><b>농협 직원 전용 AI 질문 도우미</b>예요. 부서와 업무를 고르면 AI 대화창에 바로 붙여 넣을 질문이 만들어져요. 휴대폰에서도 됩니다.</p>
       <label class="search">${ICON.search}<span class="sr">업무 이름으로 찾기</span>
         <input id="q" type="search" placeholder="업무 이름 (예: 공문, 연체, 방역, 회의록)" value="${esc(S.q)}" autocomplete="off" enterkeyhint="search"></label>
       <div id="res">${resultsHTML(S.q)}</div>
@@ -640,14 +1070,15 @@ function viewHome(){
   </div></section>
   <div class="wrap">
     <div class="steps3" aria-label="쓰는 순서">
-      <div><span class="num">1</span>업무 고르기${emo("👆")}</div>
-      <div><span class="num">2</span>상황 한두 줄 바꾸기${emo("✏️")}</div>
-      <div><span class="num">3</span>복사해서 AI에 붙여 넣기${emo("📋")}</div>
+      <button type="button" data-step="1"><span class="num">1</span>업무 고르기${emo("👆")}</button>
+      <button type="button" data-step="2"><span class="num">2</span>상황 한두 줄 바꾸기${emo("✏️")}</button>
+      <button type="button" data-step="3"><span class="num">3</span>복사해서 AI에 붙여 넣기${emo("📋")}</button>
     </div>
     <p class="flow"><b>처음 시작만 앱의 도움을 받으세요.</b> 그다음은 AI 안에서 자연스럽게 대화를 이어 가시면 됩니다.</p>
+    <p class="pickhint" id="pickhint" role="status" hidden></p>
     ${rec.length?`<section class="sec" style="padding-top:28px"><div class="sechead"><h2 style="font-size:18px">최근에 쓴 업무</h2><button class="linkbtn" id="memClr" type="button">기록 지우기</button></div>
       <div class="recent">${rec.map(t=>`<a href="#/ask/${t.id}">${esc(t.n)}<small>${esc(deptOf(t.d).n)}</small></a>`).join("")}</div></section>`:""}
-    <section class="sec">
+    <section class="sec" id="pick">
       <div class="sechead"><h2>부서로 고르기</h2><span>조합마다 부서 이름과 겸임 업무는 다를 수 있어요</span></div>
       <div class="depts">${DEPTS.map(d=>`<a class="dept" href="#/d/${d.id}"><span class="ic">${emo(DEMO[d.id]||"📁")}</span><span class="cnt">업무 ${TASKS.filter(t=>t.d===d.id).length}</span><b>${d.n}</b><span>${d.h}</span></a>`).join("")}</div>
       <div class="own"><div>${emo("✍️")}<div><b>목록에 없는 업무인가요?</b><p>업무 이름과 상황만 적으면 같은 틀로 질문을 만들어 드려요.</p></div></div><a class="btn line" href="#/ask/custom">직접 적어서 만들기</a></div>
@@ -655,7 +1086,22 @@ function viewHome(){
     <p class="note"><b>개인정보는 넣지 마세요.</b> 고객·조합원 이름, 전화번호, 계좌번호, 내부 자료는 빼고 상황만 적습니다. 앱은 번호처럼 보이는 것을 [지움]으로 바꾸지만 사람 이름은 찾지 못해요.</p>
   </div>`;
   bindSearch("#q","#res");
+  wave($(".hero .guide .mascot")); /* v11: 처음 화면에서 뿅 나타난 뒤 손 흔들기 두 번 */
   if($("#memClr"))$("#memClr").onclick=()=>{mem.clear();viewHome()};
+  /* 세 걸음 카드: 누르면 업무 고르는 곳으로 데려감. 2·3번은 업무를 고른 뒤에 하는 일이라고 알려 줌 */
+  const HINT={1:$("#memClr")?"👇 <b>최근에 쓴 업무</b>를 누르거나, 아래에서 부서를 골라 보세요.":"👇 아래에서 <b>부서</b>를 누르거나, 위 검색 칸에 업무 이름을 적어 보세요.",
+    2:"✏️ 상황은 <b>업무를 고른 뒤</b>에 바꿔요. 먼저 아래에서 업무를 골라 주세요.",
+    3:"📋 <b>[질문 복사]</b>는 업무를 고르면 나와요. 먼저 아래에서 업무를 골라 주세요."};
+  document.querySelectorAll(".steps3 button").forEach(b=>b.onclick=()=>{
+    const n=b.dataset.step, recSec=$("#memClr")&&$("#memClr").closest(".sec");
+    const target=$("#pickhint");
+    const h=$("#pickhint");h.innerHTML=HINT[n];h.hidden=false;
+    const top=target.getBoundingClientRect().top+scrollY-90;
+    window.scrollTo({top,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+    const area=n==="1"&&recSec?recSec.querySelector(".recent"):$(".depts");
+    area.classList.remove("flash");void area.offsetWidth;area.classList.add("flash");
+    say(HINT[n].replace(/^\S+\s/,""));
+  });
 }
 
 /* --- 부서 --- */
@@ -667,9 +1113,14 @@ function viewDept(id){
     <h1>${emo(DEMO[d.id]||"📁")}${esc(d.n)}</h1>
     <p class="lead">${esc(d.h)}</p>
     ${guide("오늘 할 일을 <b>하나</b> 골라 보세요 👇 누르면 질문이 바로 만들어져요.")}
-    <ul class="tasks">${TASKS.filter(t=>t.d===id).map(taskRow).join("")}
+    <label class="search" style="margin:6px 0 14px">${ICON.search}<span class="sr">이 부서 업무에서 찾기</span>
+      <input id="dq" type="search" placeholder="이 부서 업무 ${TASKS.filter(t=>t.d===id).length}가지에서 찾기 (예: 문자, 보고)" autocomplete="off" enterkeyhint="search"></label>
+    <ul class="tasks" id="dtasks">${TASKS.filter(t=>t.d===id).map(t=>taskRow(t).replace("<li>",`<li data-hay="${esc([t.n,OUTS[t.o].n,AUDS[t.a].n,...t.k,t.s].join(" ").toLowerCase())}">`)).join("")}
       <li class="dash"><a href="#/ask/custom?d=${d.id}"><div><b>다른 업무 직접 적기</b><small>${esc(d.n)}의 목록에 없는 일</small></div>${ICON.go}</a></li></ul>
   </div>`;
+  /* v15: 업무가 30가지로 늘어 부서 안에서 거르기 — 적은 낱말이 모두 들어간 업무만 보임 */
+  $("#dq").addEventListener("input",e=>{const w=e.target.value.trim().toLowerCase().split(/[\s,·]+/).filter(Boolean);
+    document.querySelectorAll("#dtasks li[data-hay]").forEach(li=>{li.hidden=!w.every(x=>li.dataset.hay.includes(x))})});
 }
 
 /* --- 전체 업무 --- */
@@ -694,35 +1145,50 @@ function viewAsk(idq){
   const t=custom?null:taskOf(id);
   if(!custom&&!t){location.hash="#/";return}
   const pre=custom?new URLSearchParams(qs||"").get("d"):null;
+  const qq=custom?(new URLSearchParams(qs||"").get("q")||"").trim():""; /* v08: 검색어를 업무 이름 칸에 그대로 넘김 */
   const myMem=(mem.get().my||{});
-  const st=S.ask[id]||(S.ask[id]={out:t?t.o:"notice",aud:t?t.a:"member",sit:t?t.s:"",my:t&&typeof myMem[t.d]==="string"?myMem[t.d]:"",name:pre&&deptOf(pre)?deptOf(pre).n+" · ":"",nh:t?t.o==="doc":false,src:""});
-  const needSrc=!!(t&&SRC.has(t.id));
+  const st=S.ask[id]||(S.ask[id]={out:t?t.o:"notice",aud:t?t.a:"member",sit:t?t.s:"",my:t&&typeof myMem[t.d]==="string"?myMem[t.d]:"",name:pre&&deptOf(pre)?deptOf(pre).n+" · ":"",nh:t?t.o==="doc":false,src:"",keep:[],what:"",extra:"",outSet:false});
+  if(!st.keep)st.keep=[];
+  if(custom&&st.what==null){st.what=st.sit||"";st.extra=""}
+  if(qq&&st.name.split("·").pop().trim()!==qq){st.name=qq;st.outSet=false} /* v10: 새로 찾은 말이면 업무 이름을 그 말로 바꿈(전에 적던 이름이 남지 않게) */
+  const needSrc=!!(t&&SRC.has(t.id)), si=srcInfo(t&&t.id), inner=!!(t&&INNER.has(t.id));
   if(t)remember(id);
   const crumb=custom?`<a href="#/">처음</a> › 직접 적기`:`<a href="#/">처음</a> › <a href="#/d/${t.d}">${esc(deptOf(t.d).n)}</a> › ${esc(t.n)}`;
   let n=0;const N=()=>`<span class="num">${++n}</span>`;
   app.innerHTML=`<div class="wrap page">
   <div class="crumb">${crumb}</div>
   <h1>${custom?emo("✍️")+"내 업무로 질문 만들기":esc(t.n)}</h1>
-  <p class="lead">${custom?"업무 이름과 상황을 적으면 오른쪽에 질문이 만들어집니다.":needSrc?"상황을 내 일로 바꾸고, <b>공개해도 되는 원문</b>을 붙인 뒤 [질문 복사]를 누르세요.":"질문은 이미 만들어져 있어요. <b>상황만 내 일로 바꾸고</b> [질문 복사]를 누르세요."}</p>
+  <p class="lead">${custom?"<b>무슨 일인지</b>와 <b>무엇을 알리거나 부탁하는지</b>, 두 칸만 채우면 질문이 바로 만들어져요. 막히면 [예시로 채워 보기]를 눌러 보세요.":needSrc?`상황을 내 일로 바꾸고, <b>${t.id==="c1"?"회의 메모":"공개해도 되는 원문"}</b>을 붙인 뒤 [질문 복사]를 누르세요.`:"질문은 이미 만들어져 있어요. <b>상황만 내 일로 바꾸고</b> [질문 복사]를 누르세요."}</p>
   ${guide("")}
   <div class="two">
     <div>
-      ${custom?`<div class="field"><label class="lab" for="nm">${N()}무슨 업무인가요? <span class="muted">부서 · 업무</span></label>
-        <input class="t" id="nm" value="${esc(st.name)}" placeholder="예: 경제과 · 영농자재 배송 일정 안내"></div>`:""}
-      <div class="field"><label class="lab" for="sit">${N()}어떤 상황인가요?${emo("✏️")}</label>
+      ${custom?`<div class="field"><label class="lab" for="nm">${N()}무슨 일인가요? <span class="muted">짧게</span></label>
+        <input class="t" id="nm" value="${esc(st.name)}" placeholder="예: 영농자재 배송 일정 안내">
+        <div class="minor"><button class="linkbtn" id="exAll" type="button">예시로 채워 보기</button><button class="linkbtn" id="clrAll" type="button">모두 지우기</button></div></div>
+      <div class="field"><div class="lab">${N()}누구에게 보내나요?</div>
+        <div class="chips" id="who">${Object.entries(AUDS).map(([k,v])=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${st.aud===k}">${v.n}</button>`).join("")}</div></div>`:""}
+      <div class="field">${custom?`<label class="lab" for="what">${N()}무엇을 알리거나 부탁하나요?${emo("✏️")}</label>
+        <textarea id="what" placeholder="예: 영농자재 배송 날짜가 바뀌었다고 알리고, 그날 받을 수 있는지 답을 받고 싶어요">${esc(st.what)}</textarea>
+        <label class="sub2" for="extra">더 넣을 내용 <span class="muted">— 없으면 비워 두세요</span></label>
+        <input class="t" id="extra" value="${esc(st.extra)}" placeholder="예: 날짜·장소·준비물. 모르는 건 적지 않아도 돼요">`:`<label class="lab" for="sit">${N()}어떤 상황인가요?${emo("✏️")}</label>
         <textarea id="sit" placeholder="누구에게 무엇을 안내·부탁하는지 한두 줄로. 이름·번호는 빼고 적어 주세요.">${esc(st.sit)}</textarea>
-        ${custom?"":`<div class="minor"><button class="linkbtn" id="clrSit" type="button">예시 지우기</button><button class="linkbtn" id="exSit" type="button">예시 다시 넣기</button></div>`}
+        <div class="minor"><button class="linkbtn" id="clrSit" type="button">예시 지우기</button><button class="linkbtn" id="exSit" type="button">예시 다시 넣기</button></div>`}
         <div class="warn" id="pii" role="status" hidden></div>
         <p class="safe"><b>실제 이름·번호·내부 자료는 쓰지 마세요.</b> 이름은 자동으로 가려지지 않아요.</p>
-        <p class="hint">${custom?"":"지금 적힌 글은 예시예요. "}정하지 않은 날짜·금액은 그냥 비워 두면 AI가 [확인 필요]로 표시합니다.</p></div>
-      ${needSrc?`<div class="field"><label class="lab" for="src">${N()}원문 붙여 넣기 <span class="muted">공개해도 되는 글만</span></label>
-        <textarea id="src" placeholder="예: 농업기술센터 누리집에 공개된 안내 글. 내부 문서·개인정보는 넣지 마세요.">${esc(st.src)}</textarea>
-        <p class="hint">비워 두면 AI가 완성본을 지어내지 않고 <b>원문부터 달라고</b> 합니다. 그때 같은 대화창에 원문을 붙여 넣으세요.</p></div>`:""}
-      <div class="field"><div class="lab">${N()}무엇을 받을까요?${emo("📄")}</div>
+        <p class="hint">${custom?"":"처음 적힌 글은 예시예요. "}정하지 않은 날짜·금액은 그냥 비워 두면 AI가 [확인 필요]로 표시합니다.</p>
+        <p class="hint">적은 글은 저장되지 않아요. <b>새로 고침하거나 앱을 닫으면 지워집니다.</b></p>
+        ${inner?`<p class="scope">📁 이 업무는 <b>조합 안의 자료</b>가 있어야 제대로 됩니다. 이 앱에서는 틀과 말투까지만 만들고, 실제 숫자·이름·내부 문서는 <b>조합이 허용한 AI</b>에서만 다뤄 주세요.</p>`:""}</div>
+      ${needSrc?`<div class="field"><label class="lab" for="src">${N()}${si.lab} <span class="muted">${si.muted}</span></label>
+        <textarea id="src" placeholder="${esc(si.ph)}">${esc(st.src)}</textarea>
+        <p class="hint">${t.id==="c1"?"비워 두면 AI가 회의 내용을 지어내지 않고 <b>빈 회의록 틀만</b> 보여 준 뒤 메모를 달라고 합니다. 그때 같은 대화창에 메모를 붙여 넣으세요.":"비워 두면 AI가 완성본을 지어내지 않고 <b>원문부터 달라고</b> 합니다. 그때 같은 대화창에 원문을 붙여 넣으세요."}</p></div>`:""}
+      <details class="fmt" id="fmt"><summary><div class="lab" style="margin-bottom:10px">${N()}${custom?"받을 모양":"받을 모양과 읽는 사람"}${emo("📄")}</div>
+        <div class="fmtsum"><span class="pick" id="sumOut"></span><span class="pick" id="sumAud"></span><span class="chg">형식·대상</span></div></summary>
+        <p class="hint" style="margin-top:12px">${custom?"적은 글을 보고 앱이 알맞게 골라요. 바꿀 때만 누르세요.":"업무에 맞게 골라 두었어요. 바꿀 때만 누르세요."}</p>
+        <div class="sub">무엇을 받을까요?</div>
         <div class="chips" id="outs">${Object.entries(OUTS).map(([k,v])=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${st.out===k}">${v.n}</button>`).join("")}</div>
-        <label class="toggle" id="nhw"${NH_OUTS.includes(st.out)?"":" hidden"}><input type="checkbox" id="nh"${st.nh?" checked":""}><div><b>농협 문서 기호로 쓰게 하기</b><span>1. → □ → ○ → ※, 절차는 ① ② ③</span></div></label></div>
-      <div class="field"><div class="lab">${N()}누가 읽나요?${emo("👀")}</div>
-        <div class="chips" id="auds">${Object.entries(AUDS).map(([k,v])=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${st.aud===k}">${v.n}</button>`).join("")}</div></div>
+        <label class="toggle" id="nhw"${NH_OUTS.includes(st.out)?"":" hidden"}><input type="checkbox" id="nh"${st.nh?" checked":""}><div><b>농협 문서 기호로 쓰게 하기</b><span>1. → □ → ○ → ※, 절차는 ① ② ③</span></div></label>
+        ${custom?"":`<div class="sub">누가 읽나요?</div>
+        <div class="chips" id="auds">${Object.entries(AUDS).map(([k,v])=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${st.aud===k}">${v.n}</button>`).join("")}</div>`}</details>
       ${custom?"":`<details class="more"><summary>우리 조합에서는 부서 이름이 달라요 (선택)</summary><div class="in">
         <input class="t" id="my" value="${esc(st.my)}" placeholder="예: 경제과 자재계"><p class="hint">이 기기에만 기억해요.</p></div></details>`}
     </div>
@@ -732,11 +1198,14 @@ function viewAsk(idq){
         <pre class="prompt" id="pr" aria-live="polite"></pre>
         <div class="cardfoot"><button class="copy" id="cp" type="button">${ICON.copy}질문 복사</button><span class="done" id="ok" role="status"></span></div>
       </div>
-      <div class="next"><h3><span class="num">${ICON.go}</span>복사한 다음, 쓰는 AI를 열고 붙여 넣기${emo("📲")}</h3>
-        <div class="ais">${AIS.map(([nm,u])=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${nm}${ICON.out}</a>`).join("")}</div>
-        <p class="hint">소속 조합에서 쓰도록 허용한 AI를 쓰세요. 휴대폰은 입력칸을 길게 눌러 [붙여넣기].</p></div>
+      <div class="next"><h3><span class="num">${ICON.go}</span>쓰는 AI를 누르면 질문이 들어간 채로 열려요${emo("📲")}</h3>
+        <div class="ais">${AIS.map(([nm,u],i)=>`<a href="${u}" data-ai="${i}" target="_blank" rel="noopener noreferrer">${nm}${ICON.out}</a>`).join("")}</div>
+        <p class="hint"><b>챗지피티·클로드</b>는 대화창에 질문이 들어가 있어요. 확인하고 보내기만 누르세요. <b>제미나이</b>는 질문을 복사해 두니, 입력칸을 길게 눌러 [붙여넣기] 하세요. 소속 조합에서 쓰도록 허용한 AI를 쓰세요.</p></div>
       <div class="next"><h3>답을 받은 뒤에는 AI와 대화를 이어 가세요${emo("💬")}</h3>
-        <p class="flow" style="margin:0 0 10px"><b>처음 시작만 앱의 도움을 받으세요.</b> 그다음은 AI 안에서 "더 짧게 해 줘"처럼 편하게 말하며 이어 가시면 됩니다. 말이 막힐 때만 아래 문장을 눌러 복사하세요.</p>
+        <p class="flow" style="margin:0 0 10px"><b>AI가 답할 때마다 맨 끝에 「▶ 다음에 이렇게 물어보세요」 질문 3개를 보여 줘요.</b> 질문 안에 그렇게 하라는 규칙을 넣어 두었어요.</p>
+        <ol class="checks"><li>그대로 좋으면 <b>번호만</b> 보내세요. 예: <b>2</b></li><li>조금 바꾸려면 <b>번호 뒤에 덧붙이세요.</b> 예: <b>2번, 대상은 청년 조합원으로</b></li><li>많이 바꾸려면 그 질문 줄을 복사해 입력칸에 붙여 넣고, 내 상황에 맞게 고쳐서 보내세요.</li></ol>
+        <p class="hint">챗지피티 입력칸에 <b>회색 추천 글</b>이 보이면 컴퓨터는 <b>Tab</b>, 휴대폰은 <b>스페이스</b>를 누르세요. 그 글이 입력칸에 들어오니 고쳐서 보내면 돼요. (챗지피티 프로 요금제에서만 보여요)</p>
+        <p class="flow" style="margin:12px 0 10px">말이 막힐 때는 아래 문장을 눌러 복사해도 돼요.</p>
         <ul class="follows" id="fl"></ul>
         <p class="hint">누르면 복사돼요. 같은 대화창에 붙여 넣으세요.</p></div>
       <div class="next"><h3>쓰기 전에 사람이 확인할 것${emo("🔎")}</h3>
@@ -746,34 +1215,69 @@ function viewAsk(idq){
   const pr=$("#pr"),ok=$("#ok");let copied="";
   /* 새싹이가 지금 할 일을 알려 줌 */
   const guideMsg=found=>{
-    if(custom&&!st.name.split("·").pop().trim())return "먼저 <b>무슨 업무인지</b> 적어 주세요 ✏️";
+    if(custom&&!st.name.split("·").pop().trim())return "먼저 <b>무슨 일인지</b> 짧게 적어 주세요 ✏️ 막히면 <b>[예시로 채워 보기]</b>를 눌러 보세요.";
+    if(custom&&!st.what.trim())return "<b>무엇을 알리거나 부탁하는지</b> 한 줄만 적어 주세요 🙂";
+    if(custom&&practice()&&!(copied&&copied===pr.dataset.t))return "예시를 넣었어요. 질문이 어떻게 나오는지 보시고, <b>내 일로 바꿔</b> 보세요 ✏️";
     if(!st.sit.trim())return "상황을 <b>한 줄만</b> 적어 주세요 🙂 누구에게 무엇을 할지면 돼요.";
-    if(found&&found.length)return "번호처럼 보이는 건 제가 <b>[지움]</b>으로 가렸어요 🙈 이름은 직접 빼 주세요.";
-    if(copied&&copied===pr.dataset.t)return "복사 완료! 🎉 이제 <b>AI 앱을 열고 붙여 넣으세요.</b> 그다음은 AI와 대화하시면 돼요.";
-    if(t&&st.sit===t.s)return needSrc?"예시 상황을 <b>내 일로 바꾸고</b>, 공개해도 되는 원문이 있으면 붙여 주세요 📄":"지금 적힌 건 예시예요. <b>상황만 내 일로 바꿔</b> 보세요 ✏️";
+    if(found&&found.length)return "번호처럼 보이는 건 제가 <b>[지움]</b>으로 가렸어요 🙈 가린 곳을 확인하고, 이름은 직접 빼 주세요.";
+    if(copied&&copied===pr.dataset.t)return practice()?"연습용 질문을 복사했어요 🙂 실제로 쓰실 땐 <b>상황을 내 일로</b> 바꿔 주세요.":"복사 완료! 🎉 아래 <b>[챗지피티]·[클로드]</b>를 누르면 질문이 들어간 채로 열려요. 그다음은 AI와 대화하시면 돼요.";
+    if(t&&st.sit===t.s)return needSrc?`예시 상황을 <b>내 일로 바꾸고</b>, ${t.id==="c1"?"회의 메모를":"공개해도 되는 원문이 있으면"} 붙여 주세요 📄`:"지금 적힌 건 예시예요. <b>상황만 내 일로 바꿔</b> 보세요 ✏️";
     return "좋아요! 👍 이제 <b>[질문 복사]</b>를 눌러 주세요.";
   };
   let ready=false;
-  const render=txt=>{pr.innerHTML=esc(txt).replace(/^(\[[^\]\n]+\])$/gm,'<span class="h">$1</span>');$("#len").textContent=txt.length.toLocaleString()+"자"};
+  /* 예시를 그대로 둔 채면 '연습용 질문' */
+  const practice=()=>custom?(st.name.trim()===EX_CUSTOM.name&&st.what.trim()===EX_CUSTOM.what&&st.extra.trim()===EX_CUSTOM.extra):!!(t&&st.sit.trim()===t.s.trim());
+  /* v10 직접 만들기: '무엇을'과 '더 넣을 내용'을 합쳐 상황으로, 적은 말을 보고 받을 모양을 골라 줌(직접 고르면 그대로 둠) */
+  const syncSit=()=>{if(!custom)return;st.sit=[st.what.trim(),st.extra.trim()].filter(Boolean).join("\n");
+    if(!st.outSet){const g=guessOut(st.name+" "+st.what);if(g!==st.out){st.out=g;$("#outs").querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.k===g));drawFollows()}}};
+  const render=txt=>{pr.innerHTML=esc(txt).replace(/^(\[[^\]\n]+\])$/gm,'<span class="h">$1</span>').replace(/\[지움\]/g,'<mark class="cut">[지움]</mark>')};
+  const short=s=>s.length>14?s.slice(0,6)+"…"+s.slice(-4):s;
   const drawFollows=()=>{$("#fl").innerHTML=follows(st.out).map(([k,v],i)=>`<li><button type="button" data-i="${i}"><span>${esc(k)}</span><small>복사</small></button></li>`).join("")};
   const draw=()=>{
-    const r=askPrompt({task:t,out:st.out,aud:st.aud,sit:st.sit,myDept:st.my,customName:st.name,nh:st.nh,src:st.src});
+    if(!pr.isConnected)return; /* 다른 화면으로 옮긴 뒤 늦게 도는 타이머는 무시 */
+    const r=askPrompt({task:t,out:st.out,aud:st.aud,sit:st.sit,myDept:st.my,customName:st.name,nh:st.nh,src:st.src,keep:st.keep});
     if(pr.dataset.t!==r.text){pr.dataset.t=r.text;render(r.text);
       if(copied&&copied!==r.text){ok.textContent="질문이 바뀌었어요. 다시 [질문 복사]를 눌러 주세요.";ok.classList.add("stale")}}
-    const f=r.found;const w=$("#pii");w.hidden=!f.length;
-    if(f.length)w.textContent=`${f.join(", ")}로 보이는 것을 질문에서 [지움]으로 바꿨어요. 사람 이름은 가려지지 않으니 직접 빼 주세요.`;
+    /* v07: 가린 곳과 한 번 더 볼 곳을 하나씩 보여 줌 */
+    const f=r.found,w=$("#pii");w.hidden=!(r.items.length||r.doubt.length||r.kept.length);
+    /* v08: 지운 숫자가 실제 번호가 아니면 '번호가 아니에요'로 되살림 (재고 수량 등) */
+    const ub=(v,lab,cls)=>`<button type="button" class="${cls}" data-v="${esc(v)}">${lab}</button>`;
+    w.innerHTML=(r.items.length?`<b>가린 곳 ${r.items.length}군데</b> — 질문에서 [지움]으로 바꿨어요. 수량·금액처럼 번호가 아니면 되살리세요.<ul>${r.items.map(i=>`<li>${esc(i.name)}: ${esc(short(i.orig))} ${ub(i.orig,"번호가 아니에요","unmask")}</li>`).join("")}</ul>`:"")
+      +(r.kept.length?`<div style="margin-top:8px"><b>되살린 것</b> — 실제 번호라면 다시 가려 주세요.<ul>${r.kept.map(k=>`<li>${esc(k.orig)} ${ub(k.orig,"다시 가리기","remask")}</li>`).join("")}</ul></div>`:"")
+      +(r.doubt.length?`<div style="margin-top:8px"><b>한 번 더 볼 곳</b> — 가리지 않았어요. 실제 이름·번호면 지워 주세요.<ul>${r.doubt.map(d=>`<li>${esc(d.k)}: ${esc(d.v)}</li>`).join("")}</ul></div>`:"")
+      +(w.hidden?"":`<div style="margin-top:6px">사람 이름은 다 찾지 못해요. 복사하기 전에 질문을 한 번 훑어 주세요.</div>`);
+    /* v14: AI 버튼 주소에 지금 질문을 실어 둠(비어 있으면 첫 화면 주소) */
+    document.querySelectorAll(".ais a[data-ai]").forEach(a=>{const ai=AIS[+a.dataset.ai];a.href=ai[2]&&!blank()?ai[2]+encodeURIComponent(r.text):ai[1]});
     $("#nhw").hidden=!NH_OUTS.includes(st.out);
+    $("#sumOut").innerHTML=`<small>받을 것</small>${esc(OUTS[st.out].n)}${NH_OUTS.includes(st.out)&&st.nh?" · 농협 기호":""}`;
+    $("#sumAud").innerHTML=`<small>읽는 사람</small>${esc(AUDS[st.aud].n)}`;
+    /* 빈 상황·예시 그대로·내 상황을 버튼과 머리말에 보여 줌 */
+    const cp=$("#cp"),empty=!!blank(),pra=practice();
+    if(!empty&&ok.dataset.blank){ok.textContent="";ok.classList.remove("stale");delete ok.dataset.blank}
+    if(!cp.classList.contains("copied"))cp.innerHTML=empty?ICON.copy+"상황을 적으면 복사돼요":ICON.copy+(pra?"연습용 질문 복사":"질문 복사");
+    cp.classList.toggle("wait",empty);cp.setAttribute("aria-disabled",empty);
+    const len=$("#len");len.textContent=pra?"연습용 — 예시 상황":r.text.length.toLocaleString()+"자";len.classList.toggle("prac",pra);
+    const mc=$("#mCopy");if(mc&&!mc._t){mc.textContent=empty?"상황 먼저":pra?"연습용 복사":"질문 복사";mc.classList.toggle("wait",empty)}
     say(guideMsg(f),ready);
   };
-  const chipGroup=(sel,key)=>$(sel).addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;st[key]=b.dataset.k;$(sel).querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));if(key==="out")drawFollows();draw()});
-  chipGroup("#outs","out");chipGroup("#auds","aud");
-  $("#sit").addEventListener("input",e=>{st.sit=e.target.value;draw()});
+  const chipGroup=(sel,key)=>{if($(sel))$(sel).addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;st[key]=b.dataset.k;if(key==="out")st.outSet=true;$(sel).querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));if(key==="out")drawFollows();draw()})};
+  chipGroup("#outs","out");chipGroup("#auds","aud");chipGroup("#who","aud");
+  if($("#sit"))$("#sit").addEventListener("input",e=>{st.sit=e.target.value;draw()});
+  if($("#what"))$("#what").addEventListener("input",e=>{st.what=e.target.value;syncSit();draw()});
+  if($("#extra"))$("#extra").addEventListener("input",e=>{st.extra=e.target.value;syncSit();draw()});
+  const fillCustom=(o,aud)=>{st.name=o.name;st.what=o.what;st.extra=o.extra;st.aud=aud;st.outSet=false;$("#nm").value=o.name;$("#what").value=o.what;$("#extra").value=o.extra;
+    $("#who").querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.k===aud));syncSit();draw()};
+  if($("#exAll"))$("#exAll").onclick=()=>fillCustom(EX_CUSTOM,"member");
+  if($("#clrAll"))$("#clrAll").onclick=()=>{fillCustom({name:pre&&deptOf(pre)?deptOf(pre).n+" · ":"",what:"",extra:""},"member");$("#nm").focus()};
+  $("#pii").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const v=b.dataset.v;
+    if(b.classList.contains("unmask")){if(!st.keep.includes(v))st.keep.push(v)}else st.keep=st.keep.filter(x=>x!==v);
+    draw();say(b.classList.contains("unmask")?"되살렸어요. <b>실제 번호가 아닌지</b> 한 번만 더 봐 주세요 🔎":"다시 <b>[지움]</b>으로 가렸어요 🙈",true)});
   if($("#src"))$("#src").addEventListener("input",e=>{st.src=e.target.value;draw()});
   if($("#clrSit"))$("#clrSit").onclick=()=>{st.sit="";$("#sit").value="";$("#sit").focus();draw()};
   if($("#exSit"))$("#exSit").onclick=()=>{st.sit=t.s;$("#sit").value=t.s;draw()};
   if($("#my"))$("#my").addEventListener("input",e=>{st.my=e.target.value;const o=mem.get();const my=o.my&&typeof o.my==="object"?o.my:{};if(st.my.trim())my[t.d]=st.my.trim();else delete my[t.d];o.my=my;mem.set(o);draw()});
   $("#nh").addEventListener("change",e=>{st.nh=e.target.checked;draw()});
-  if($("#nm"))$("#nm").addEventListener("input",e=>{st.name=e.target.value;draw()});
+  if($("#nm"))$("#nm").addEventListener("input",e=>{st.name=e.target.value;syncSit();draw()});
   $("#fl").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const v=follows(st.out)[+b.dataset.i][1];const good=await copyText(v);
     $("#fl").querySelectorAll("button").forEach(x=>{x.classList.remove("ok");x.querySelector("small").textContent="복사"});
     $("#fl").querySelectorAll(".fbtext").forEach(x=>x.remove());
@@ -781,23 +1285,38 @@ function viewAsk(idq){
     if(!good)b.insertAdjacentHTML("afterend",`<p class="fbtext">${esc(v)}</p>`); /* P2-6: 실패하면 실제 문장을 펼침 */
     say(good?"같은 대화창에 붙여 넣으면 돼요 💬":"아래 글을 길게 눌러 복사해 주세요 🙏",true)});
   /* P2-5: 비어 있는 채로 복사하지 않기 */
-  const blank=()=>{if(custom&&!st.name.split("·").pop().trim())return ["#nm","업무 이름을 먼저 적어 주세요. (예: 영농자재 배송 일정 안내)"];
+  const blank=()=>{if(custom&&!st.name.split("·").pop().trim())return ["#nm","무슨 일인지 먼저 적어 주세요. (예: 영농자재 배송 일정 안내)"];
+    if(custom&&!st.what.trim())return ["#what","무엇을 알리거나 부탁하는지 한 줄만 적어 주세요."];
     if(!st.sit.trim())return ["#sit","상황을 한 줄이라도 적어 주세요. 누구에게 무엇을 하려는지면 됩니다."];return null};
-  const doCopy=async()=>{const b=blank();if(b){ok.classList.add("stale");ok.textContent=b[1];$(b[0]).focus();say(guideMsg(),true);return "blank"}
+  const doCopy=async()=>{const b=blank();if(b){ok.classList.add("stale");ok.textContent=b[1];ok.dataset.blank="1";$(b[0]).focus();say(guideMsg(),true);return "blank"}
     const txt=pr.dataset.t;const good=await copyText(txt);if(good)copied=txt;ok.classList.remove("stale");
-    ok.textContent=good?"복사했어요. 이제 AI 대화창에 붙여 넣으세요.":"복사가 안 됐어요. 질문을 길게 눌러 직접 복사해 주세요.";
-    if(good){const cp=$("#cp");cp.classList.add("copied");cp.innerHTML=ICON.check+"복사했어요";clearTimeout(cp._t);cp._t=setTimeout(()=>{cp.classList.remove("copied");cp.innerHTML=ICON.copy+"질문 복사"},1800)}
-    say(good?guideMsg():"복사가 안 됐어요 😥 질문을 <b>길게 눌러</b> 직접 복사해 주세요.",true);return good};
+    ok.textContent=!good?"복사가 안 됐어요. 질문을 길게 눌러 직접 복사해 주세요.":practice()?"복사했어요. 예시 그대로라 연습용 질문이에요. 실제로 쓰실 땐 상황을 내 일로 바꿔 주세요.":"복사했어요. 이제 AI 대화창에 붙여 넣으세요.";
+    if(good){tally("copy");if(!practice())tally("real");const cp=$("#cp");cp.classList.add("copied");cp.innerHTML=ICON.check+"복사했어요";clearTimeout(cp._t);cp._t=setTimeout(()=>{cp.classList.remove("copied");draw()},1800)}
+    say(good?guideMsg():"복사가 안 됐어요 😥 질문을 <b>길게 눌러</b> 직접 복사해 주세요.",true);
+    if(good){yay($(".guide .mascot"));yay($(".gpop.show .mascot"));const mb=$("#mCopy");burst(mb&&!$("#mbar").hidden&&mb.getBoundingClientRect().width?mb:$("#cp"))}
+    return good};
   $("#cp").addEventListener("click",doCopy);
-  drawFollows();draw();ready=true;
-  mobileBar(doCopy);
+  /* v14: AI 버튼 — 챗지피티·클로드는 질문을 입력칸에 넣어 열고, 셋 다 질문을 복사해 둠(제미나이·자동 넣기 실패 대비) */
+  $(".ais").addEventListener("click",e=>{const a=e.target.closest("a[data-ai]");if(!a)return;
+    const b=blank();if(b){e.preventDefault();ok.classList.add("stale");ok.textContent=b[1];ok.dataset.blank="1";$(b[0]).focus();say(guideMsg(),true);return}
+    const ai=AIS[+a.dataset.ai],txt=pr.dataset.t;if(ai[2])a.href=ai[2]+encodeURIComponent(txt);
+    if(copied!==txt){tally("copy");if(!practice())tally("real")}
+    if(copyNow(txt))copied=txt;else copyText(txt).then(good=>{if(good)copied=txt});
+    say(ai[2]?`${ai[0]} 대화창에 질문을 넣어 열었어요 🎉 확인하고 <b>보내기</b>만 누르세요.`:`질문을 복사해 뒀어요. ${ai[0]} 입력칸을 <b>길게 눌러 [붙여넣기]</b> 하세요 📋`,true)});
+  mobileBar(doCopy,draw);
+  drawFollows();syncSit();draw();ready=true;
 }
-function mobileBar(doCopy){
+/* v10 직접 만들기 예시(가상) */
+const EX_CUSTOM={name:"영농자재 배송 일정 안내",what:"영농자재 배송 날짜가 바뀌었다고 알리고, 그날 받을 수 있는지 답을 받고 싶어요",extra:"새 배송 날짜와 받는 곳은 아직 정하지 않았어요"};
+/* 적은 말을 보고 받을 모양 고르기(없으면 공지·안내문) */
+function guessOut(s){const R=[[/문자|카톡|알림톡/,"sms"],[/공문|시행문|업무연락|협조 ?요청/,"doc"],[/보고|건의/,"report"],[/요약|회의록|간추/,"summary"],[/점검|체크/,"check"],[/표로|명단|일정표|목록/,"table"],[/응대|상담|전화|민원|말씀/,"script"],[/교육|설명|쉽게 풀|사용법/,"edu"]];
+  for(const [re,k] of R)if(re.test(s))return k;return "notice"}
+function mobileBar(doCopy,draw){
   const bar=$("#mbar");bar.hidden=false;document.body.classList.add("hasbar");
-  const v=$("#mView"),c=$("#mCopy");
+  const v=$("#mView"),c=$("#mCopy");c._t=0;c.classList.remove("copied","wait");
   v.onclick=()=>{const el=$("#panel");const head=$(".top").offsetHeight;window.scrollTo({top:scrollY+el.getBoundingClientRect().top-head-8,behavior:"auto"})};
-  c.onclick=async()=>{const r=await doCopy();c.textContent=r==="blank"?"먼저 적어 주세요":r?"복사했어요":"복사 안 됨";c.classList.toggle("copied",r===true);
-    clearTimeout(c._t);c._t=setTimeout(()=>{c.textContent="질문 복사";c.classList.remove("copied")},2200)};
+  c.onclick=async()=>{const r=await doCopy();clearTimeout(c._t);c.textContent=r==="blank"?"먼저 적어 주세요":r?"복사했어요":"복사 안 됨";c.classList.toggle("copied",r===true);
+    c._t=setTimeout(()=>{c._t=0;c.classList.remove("copied");draw()},2200)};
 }
 
 /* --- 안내 --- */
@@ -820,16 +1339,20 @@ function viewAbout(){
      <li><b>답하는 방법</b> — 완성본 먼저, 확인할 점 3가지</li></ul></div>
    <div class="box"><h3>${emo("🔒")}안전하게 쓰기</h3><ul>
      <li>실제 고객·조합원 이름, 전화번호, 계좌, 내부 숫자, 업무 파일은 넣지 마세요.</li>
-     <li>완성된 질문에서 전화·주민등록·계좌번호, 이메일, 주소로 보이는 것은 [지움]으로 바꿉니다. 모든 형태를 찾지는 못하고 <b>사람 이름은 찾지 못합니다.</b></li>
-     <li>이 앱은 AI에 직접 보내지 않습니다. 질문·상황 글은 저장하지 않고, 우리 조합 부서 이름과 최근 업무 3개만 이 기기에 기억합니다.</li>
+     <li>완성된 질문에서 전화·주민등록·계좌번호, 이메일, 주소로 보이는 것은 [지움]으로 바꾸고, 가린 곳과 한 번 더 볼 곳(이름처럼 보이는 말 등)을 질문 만들기 화면에 보여 드립니다. 모든 형태를 찾지는 못하고 <b>사람 이름은 다 찾지 못합니다.</b></li>
+     <li>이 앱은 AI에 직접 보내지 않습니다. [챗지피티]·[클로드]를 누르면 그 AI 대화창에 질문을 넣어 열 뿐이고, 보내기는 직접 누릅니다(챗지피티에 로그인하지 않은 상태면 바로 보내질 수 있어요). 질문·상황 글은 저장하지 않고, 우리 조합 부서 이름과 최근 업무 3개만 이 기기에 기억합니다.</li>
+     <li>앱이 열린 횟수와 질문이 복사된 횟수만 숫자로 셉니다. 적은 글은 어디에도 보내지 않습니다.</li>
      <li>AI 답은 사람이 확인한 뒤에 쓰세요.</li></ul></div>
    <div class="box"><h3>${emo("📢")}알려 드릴 것</h3><ul>
-     <li>소속 조합에서 쓰도록 허용한 AI를 쓰세요.</li>     <li>자료를 요약하거나 쉽게 바꾸는 업무는 <b>공개해도 되는 원문</b>만 붙여 넣으세요. 원문이 없으면 AI가 원문부터 달라고 합니다.</li>
+     <li>소속 조합에서 쓰도록 허용한 AI를 쓰세요.</li>
+     <li><b>공개 자료로 바로 되는 일</b>: 비료·사료·교육 안내 문자, 마트 행사 문구, 응대 말씀, 공개된 영농 자료 풀기.<br><b>조합 안의 자료가 있어야 되는 일</b>: 회의록, 인수인계, 보고서·사업계획, 감사·점검, 상담 기록. 이런 일은 이 앱에서 틀과 말투까지만 만들고, 실제 숫자·이름·내부 문서는 조합이 허용한 AI에서만 다뤄 주세요.</li>     <li>자료를 요약하거나 쉽게 바꾸는 업무는 <b>공개해도 되는 원문</b>만 붙여 넣으세요. 원문이 없으면 AI가 원문부터 달라고 합니다.</li>
      <li>부서 묶음은 흔한 예시일 뿐 전국 공통 조직도가 아닙니다.</li>
      <li>실제 직원 사용과 AI의 실제 답 품질은 아직 확인 중입니다. 잘 안 되는 부분은 영상 댓글로 알려 주시면 고치겠습니다.</li></ul></div>
   </div></div>`;
 }
 
-window.__AI={DEPTS,TASKS,OUTS,AUDS,makePrompt,askPrompt,scrub,findAll,follows};
+window.__AI={DEPTS,TASKS,OUTS,AUDS,makePrompt,askPrompt,scrub,findAll,follows,doubts,isDate,SRC,INNER};
 route();
+/* v12: 한 번 연 것을 한 번으로 셈(같은 탭에서 새로 고쳐도 다시 세지 않음) */
+try{if(!sessionStorage.getItem("ainh-open")){sessionStorage.setItem("ainh-open","1");tally("open")}}catch(_){tally("open")}
 </script>
