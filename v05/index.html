@@ -282,6 +282,11 @@ pre.prompt .h{display:inline-block;font-size:13px;font-weight:800;color:var(--gr
 .ais a{display:inline-flex;align-items:center;gap:7px;min-height:46px;padding:0 18px;background:linear-gradient(180deg,#FFFFFF,#F2F4EF);border-radius:14px;text-decoration:none;font-weight:800;font-size:15px;box-shadow:inset 0 0 0 1px var(--line2),inset 0 -3px 0 rgba(29,35,30,.07),0 3px 8px rgba(20,45,30,.08);transition:transform .12s}
 .ais a:hover{color:var(--green)}
 .ais a:active{transform:translateY(2px)}
+/* v17: 제미나이는 붙여넣기 표시, 질문 상자 규칙 접기, 예시 그대로 안내 */
+.ais a .paste{font-size:12px;font-weight:700;color:var(--ink3);background:var(--mint);padding:2px 8px;border-radius:999px}
+.fold{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0;padding:8px 20px 14px;font-size:13px;color:var(--ink3)}
+.fold button{border:0;background:var(--mint);color:var(--green);font:inherit;font-weight:800;padding:6px 12px;border-radius:999px;cursor:pointer}
+.exnote{margin:8px 0 0;padding:10px 12px;border-radius:10px;background:#FFF7E3;box-shadow:inset 0 0 0 1.5px var(--gold);font-size:14px;color:var(--ink)}
 .ais svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .follows{list-style:none;margin:0;padding:6px;background:#fff;border-radius:var(--r-lg);box-shadow:var(--sh1)}
 .follows li+li{border-top:1px solid var(--line)}
@@ -1061,6 +1066,7 @@ function viewAsk(idq){
         <label class="sub2" for="extra">더 넣을 내용 <span class="muted">— 없으면 비워 두세요</span></label>
         <input class="t" id="extra" value="${esc(st.extra)}" placeholder="예: 날짜·장소·준비물. 모르는 건 적지 않아도 돼요">`:`<label class="lab" for="sit">${N()}어떤 상황인가요?${emo("✏️")}</label>
         <textarea id="sit" placeholder="누구에게 무엇을 안내·부탁하는지 한두 줄로. 이름·번호는 빼고 적어 주세요.">${esc(st.sit)}</textarea>
+        <p class="exnote" id="exnote" hidden>✏️ <b>지금은 예시 상황이에요.</b> 먼저 내 상황으로 한두 줄 바꿔 주세요. 그대로 복사하면 연습용 질문이 돼요.</p>
         <div class="minor"><button class="linkbtn" id="clrSit" type="button">예시 지우기</button><button class="linkbtn" id="exSit" type="button">예시 다시 넣기</button></div>`}
         <div class="warn" id="pii" role="status" hidden></div>
         <p class="safe"><b>실제 이름·번호·내부 자료는 쓰지 마세요.</b> 이름은 자동으로 가려지지 않아요.</p>
@@ -1085,10 +1091,11 @@ function viewAsk(idq){
       <div class="card" id="panel">
         <div class="cardhead">${APPICON}<b>AI에게 보낼 질문</b><small id="len"></small></div>
         <pre class="prompt" id="pr" aria-live="polite"></pre>
+        <p class="fold" id="foldw" hidden><button type="button" id="fold" aria-expanded="false">AI에게 주는 규칙 펼쳐 보기</button><span>읽지 않아도 돼요. 복사할 때 함께 들어가요.</span></p>
         <div class="cardfoot"><button class="copy" id="cp" type="button">${ICON.copy}질문 복사</button><span class="done" id="ok" role="status"></span></div>
       </div>
       <div class="next"><h3><span class="num">${ICON.go}</span>쓰는 AI를 누르면 질문이 들어간 채로 열려요${emo("📲")}</h3>
-        <div class="ais">${AIS.map(([nm,u],i)=>`<a href="${u}" data-ai="${i}" target="_blank" rel="noopener noreferrer">${nm}${ICON.out}</a>`).join("")}</div>
+        <div class="ais">${AIS.map(([nm,u,q],i)=>`<a href="${u}" data-ai="${i}" target="_blank" rel="noopener noreferrer">${nm}${q?"":`<span class="paste">붙여넣기</span>`}${ICON.out}</a>`).join("")}</div>
         <p class="hint"><b>챗지피티·클로드</b>는 대화창에 질문이 들어가 있어요. 확인하고 보내기만 누르세요. <b>제미나이</b>는 질문을 복사해 두니, 입력칸을 길게 눌러 [붙여넣기] 하세요. 소속 조합에서 쓰도록 허용한 AI를 쓰세요.</p></div>
       <div class="next"><h3>답을 받은 뒤에는 AI와 대화를 이어 가세요${emo("💬")}</h3>
         <p class="flow" style="margin:0 0 10px"><b>AI가 답할 때마다 맨 끝에 「▶ 다음에 이렇게 물어보세요」 질문 3개를 보여 줘요.</b> 질문 안에 그렇게 하라는 규칙을 넣어 두었어요.</p>
@@ -1119,7 +1126,14 @@ function viewAsk(idq){
   /* v10 직접 만들기: '무엇을'과 '더 넣을 내용'을 합쳐 상황으로, 적은 말을 보고 받을 모양을 골라 줌(직접 고르면 그대로 둠) */
   const syncSit=()=>{if(!custom)return;st.sit=[st.what.trim(),st.extra.trim()].filter(Boolean).join("\n");
     if(!st.outSet){const g=guessOut(st.name+" "+st.what);if(g!==st.out){st.out=g;$("#outs").querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.k===g));drawFollows()}}};
-  const render=txt=>{pr.innerHTML=esc(txt).replace(/^(\[[^\]\n]+\])$/gm,'<span class="h">$1</span>').replace(/\[지움\]/g,'<mark class="cut">[지움]</mark>')};
+  /* v17: [꼭 지킬 것]부터는 AI에게 주는 규칙이라 평소엔 접어 둠(복사에는 그대로 들어감) */
+  let unfold=false;
+  const fmt=x=>esc(x).replace(/^(\[[^\]\n]+\])$/gm,'<span class="h">$1</span>').replace(/\[지움\]/g,'<mark class="cut">[지움]</mark>');
+  const render=txt=>{const i=txt.indexOf("\n\n[꼭 지킬 것]");
+    pr.innerHTML=i<0?fmt(txt):fmt(txt.slice(0,i))+`<span class="rest"${unfold?"":" hidden"}>${fmt(txt.slice(i))}</span>`;
+    $("#foldw").hidden=i<0};
+  $("#fold").onclick=()=>{unfold=!unfold;const r=pr.querySelector(".rest");if(r)r.hidden=!unfold;
+    $("#fold").textContent=unfold?"규칙 접기":"AI에게 주는 규칙 펼쳐 보기";$("#fold").setAttribute("aria-expanded",unfold)};
   const short=s=>s.length>14?s.slice(0,6)+"…"+s.slice(-4):s;
   const drawFollows=()=>{$("#fl").innerHTML=follows(st.out).map(([k,v],i)=>`<li><button type="button" data-i="${i}"><span>${esc(k)}</span><small>복사</small></button></li>`).join("")};
   const draw=()=>{
@@ -1145,6 +1159,7 @@ function viewAsk(idq){
     if(!empty&&ok.dataset.blank){ok.textContent="";ok.classList.remove("stale");delete ok.dataset.blank}
     if(!cp.classList.contains("copied"))cp.innerHTML=empty?ICON.copy+"상황을 적으면 복사돼요":ICON.copy+(pra?"연습용 질문 복사":"질문 복사");
     cp.classList.toggle("wait",empty);cp.setAttribute("aria-disabled",empty);
+    const en=$("#exnote");if(en)en.hidden=!pra;
     const len=$("#len");len.textContent=pra?"연습용 — 예시 상황":r.text.length.toLocaleString()+"자";len.classList.toggle("prac",pra);
     const mc=$("#mCopy");if(mc&&!mc._t){mc.textContent=empty?"상황 먼저":pra?"연습용 복사":"질문 복사";mc.classList.toggle("wait",empty)}
     say(guideMsg(f),ready);
