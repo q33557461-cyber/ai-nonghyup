@@ -397,7 +397,7 @@ footer a{color:var(--green);font-weight:700;text-decoration:underline;text-under
   </nav>
 </div></header>
 <main id="app" tabindex="-1"></main>
-<footer><div class="wrap">AI첫걸음은 김상무가 농협 직원을 위해 만든 개인 교육용 도구입니다. 농협의 공식 서비스가 아닙니다. · v21 (2026-12-26)<br>사용법 영상과 새 소식: <a href="https://www.youtube.com/@nh-ai-note" target="_blank" rel="noopener">유튜브 「김상무의 농협 AI 실무노트」</a><br>강의 문의: <a href="mailto:ok7461@hanmail.net">ok7461@hanmail.net</a></div></footer>
+<footer><div class="wrap">AI첫걸음은 김상무가 농협 직원을 위해 만든 개인 교육용 도구입니다. 농협의 공식 서비스가 아닙니다. · v22 (2026-12-29)<br>사용법 영상과 새 소식: <a href="https://www.youtube.com/@nh-ai-note" target="_blank" rel="noopener">유튜브 「김상무의 농협 AI 실무노트」</a><br>강의 문의: <a href="mailto:ok7461@hanmail.net">ok7461@hanmail.net</a></div></footer>
 <div class="gpop" id="gpop" aria-hidden="true"><span class="mascot"></span><p class="bubble" id="gpopt"></p></div>
 <div class="mbar" id="mbar" hidden><button class="btn line" id="mView" type="button">질문 보기</button><button class="copy" id="mCopy" type="button">질문 복사</button></div>
 <script id="core">
@@ -1101,7 +1101,7 @@ function viewHome(){
       <div class="depts">${DEPTS.map(d=>`<a class="dept" href="#/d/${d.id}"><span class="ic">${emo(DEMO[d.id]||"📁")}</span><span class="cnt">업무 ${TASKS.filter(t=>t.d===d.id).length}</span><b>${d.n}</b><span>${d.h}</span></a>`).join("")}</div>
       <div class="own"><div>${emo("✍️")}<div><b>목록에 없는 업무인가요?</b><p>업무 이름과 상황만 적으면 같은 틀로 질문을 만들어 드려요.</p></div></div><a class="btn line" href="#/ask/custom">직접 적어서 만들기</a></div>
     </section>
-    <p class="note"><b>개인정보는 넣지 마세요.</b> 고객·조합원 이름, 전화번호, 계좌번호, 내부 자료는 빼고 상황만 적습니다. 앱은 번호처럼 보이는 것을 [지움]으로 바꾸지만 사람 이름은 찾지 못해요.</p>
+    <p class="note"><b>개인정보는 넣지 마세요.</b> 고객·조합원 이름, 전화번호, 계좌번호, 내부 자료는 빼고 상황만 적습니다. 번호처럼 보이는 것은 [지움]으로 가리고, 이름처럼 보이는 말도 한 번 알려 주지만 다 찾지는 못해요.</p>
   </div>`;
   bindSearch("#q","#res");
   wave($(".hero .guide .mascot")); /* v11: 처음 화면에서 뿅 나타난 뒤 손 흔들기 두 번 */
@@ -1284,6 +1284,7 @@ function viewAsk(idq){
     if(!pr.isConnected)return; /* 다른 화면으로 옮긴 뒤 늦게 도는 타이머는 무시 */
     const r=askPrompt({task:t,out:st.out,aud:st.aud,sit:st.sit,myDept:st.my,customName:st.name,nh:st.nh,src:st.src,keep:st.keep});
     if(pr.dataset.t!==r.text){pr.dataset.t=r.text;render(r.text);
+      if(ok.dataset.hold){ok.textContent="";ok.classList.remove("stale");delete ok.dataset.hold} /* v22: 글을 고치면 멈춤 안내를 거둠 */
       if(copied&&copied!==r.text){ok.textContent="질문이 바뀌었어요. 다시 [질문 복사]를 눌러 주세요.";ok.classList.add("stale")}}
     st.keep=r.kept.map(k=>k.orig); /* v20: 되살리기는 지금 적힌 글에만. 글에서 사라지면 잊음 */
     doubt=r.doubt.length;
@@ -1301,13 +1302,13 @@ function viewAsk(idq){
     $("#sumOut").innerHTML=`<small>받을 것</small>${esc(outName(t,st.out))}${nhOk(t,st.out)&&st.nh?" · 농협 기호":""}`;
     $("#sumAud").innerHTML=`<small>읽는 사람</small>${esc(AUDS[st.aud].n)}`;
     /* 빈 상황·예시 그대로·내 상황을 버튼과 머리말에 보여 줌 */
-    const cp=$("#cp"),empty=!!blank(),pra=practice();
+    const cp=$("#cp"),empty=!!blank(),pra=practice(),held=!empty&&doubt&&seen===r.text&&copied!==r.text; /* v22: 멈춘 동안 버튼 글씨도 바꿈 */
     if(!empty&&ok.dataset.blank){ok.textContent="";ok.classList.remove("stale");delete ok.dataset.blank}
-    if(!cp.classList.contains("copied"))cp.innerHTML=empty?ICON.copy+"상황을 적으면 복사돼요":ICON.copy+(pra?"연습용 질문 복사":"질문 복사");
+    if(!cp.classList.contains("copied"))cp.innerHTML=empty?ICON.copy+"상황을 적으면 복사돼요":ICON.copy+(held?"한 번 더 눌러 복사":pra?"연습용 질문 복사":"질문 복사");
     cp.classList.toggle("wait",empty);cp.setAttribute("aria-disabled",empty);
     const en=$("#exnote");if(en)en.hidden=!pra;
     const len=$("#len");len.textContent=pra?"연습용 — 예시 상황":r.text.length.toLocaleString()+"자";len.classList.toggle("prac",pra);
-    const mc=$("#mCopy");if(mc&&!mc._t){mc.textContent=empty?"상황 먼저":pra?"연습용 복사":"질문 복사";mc.classList.toggle("wait",empty)}
+    const mc=$("#mCopy");if(mc&&!mc._t){mc.textContent=empty?"상황 먼저":held?"한 번 더 눌러 복사":pra?"연습용 복사":"질문 복사";mc.classList.toggle("wait",empty)}
     say(guideMsg(f),ready);
   };
   const chipGroup=(sel,key)=>{if($(sel))$(sel).addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;st[key]=b.dataset.k;if(key==="out")st.outSet=true;$(sel).querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));if(key==="out")drawFollows();draw()})};
@@ -1341,10 +1342,10 @@ function viewAsk(idq){
     if(custom&&!st.what.trim())return ["#what","무엇을 알리거나 부탁하는지 한 줄만 적어 주세요."];
     if(!st.sit.trim())return ["#sit","상황을 한 줄이라도 적어 주세요. 누구에게 무엇을 하려는지면 됩니다."];return null};
   /* v20·v21: 이름·번호로 보이는 말이 남아 있으면 한 번 멈춰 보게 함 — 복사 버튼과 AI 버튼이 함께 씀 */
-  const hold=(txt,then)=>{if(!doubt||seen===txt)return false;seen=txt;ok.classList.add("stale");ok.textContent=`이름이나 번호로 보이는 말이 남아 있어요. 확인한 뒤 한 번 더 누르면 ${then}.`;
+  const hold=(txt,then)=>{if(!doubt||seen===txt)return false;seen=txt;$("#cp").classList.remove("copied");draw();ok.classList.add("stale");ok.dataset.hold="1";ok.textContent=`이름이나 번호로 보이는 말이 남아 있어요. 확인한 뒤 한 번 더 누르면 ${then}.`;
     $("#pii").scrollIntoView({block:"center"});say("잠깐만요 ✋ <b>이름이나 번호</b>로 보이는 말이 남아 있어요. 확인하고 한 번 더 눌러 주세요.",true);return true};
   const doCopy=async()=>{const b=blank();if(b){ok.classList.add("stale");ok.textContent=b[1];ok.dataset.blank="1";$(b[0]).focus();say(guideMsg(),true);return "blank"}
-    const txt=pr.dataset.t;if(hold(txt,"복사돼요"))return "hold";const good=await copyText(txt);if(good)copied=txt;ok.classList.remove("stale");
+    const txt=pr.dataset.t;if(hold(txt,"복사돼요"))return "hold";const good=await copyText(txt);if(good)copied=txt;ok.classList.remove("stale");delete ok.dataset.hold;
     if(!good)manual();else ok.textContent=practice()?"복사했어요. 예시 그대로라 연습용 질문이에요. 실제로 쓰실 땐 상황을 내 일로 바꿔 주세요.":"복사했어요. 이제 AI 대화창에 붙여 넣으세요.";
     if(good){tally("copy");if(!practice())tally("real");const cp=$("#cp");cp.classList.add("copied");cp.innerHTML=ICON.check+"복사했어요";clearTimeout(cp._t);cp._t=setTimeout(()=>{cp.classList.remove("copied");draw()},1800)}
     say(good?guideMsg():"복사가 안 됐어요 😥 질문을 <b>길게 눌러</b> 직접 복사해 주세요.",true);
@@ -1378,7 +1379,7 @@ function mobileBar(doCopy,draw){
   const bar=$("#mbar");bar.hidden=false;document.body.classList.add("hasbar");
   const v=$("#mView"),c=$("#mCopy");c._t=0;c.classList.remove("copied","wait");
   v.onclick=()=>{const el=$("#panel");const head=$(".top").offsetHeight;window.scrollTo({top:scrollY+el.getBoundingClientRect().top-head-8,behavior:"auto"})};
-  c.onclick=async()=>{const r=await doCopy();clearTimeout(c._t);c.textContent=r==="blank"?"먼저 적어 주세요":r==="hold"?"확인 후 한 번 더":r?"복사했어요":"복사 안 됨";c.classList.toggle("copied",r===true);
+  c.onclick=async()=>{const r=await doCopy();clearTimeout(c._t);c.textContent=r==="blank"?"먼저 적어 주세요":r==="hold"?"한 번 더 눌러 복사":r?"복사했어요":"복사 안 됨";c.classList.toggle("copied",r===true);
     c._t=setTimeout(()=>{c._t=0;c.classList.remove("copied");draw()},2200)};
 }
 
